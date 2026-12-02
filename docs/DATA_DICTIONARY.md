@@ -24,7 +24,7 @@
 | type | SPLIT/BONUS/REVERSE_SPLIT/CAPITAL_REDUCTION/MERGER/DIVIDEND/DELISTING | 사건 유형 |
 | ratio | float | 분할·병합·무상증자 비율(1주→n주) |
 | cash_per_share | int | 주당 배당금(세전) |
-| payment_date | YYYY-MM-DD | 배당 지급일(없으면 배당락+30영업일 가정) |
+| payment_date | YYYY-MM-DD | 배당 지급일(없으면 12월 결산 +70영업일, 분기·반기 +45영업일 가정) |
 | source | URL/문서 | 출처 |
 | note | text | 비고 |
 
