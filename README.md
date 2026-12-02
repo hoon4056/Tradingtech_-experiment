@@ -1,0 +1,62 @@
+# Trading Strategy Lab
+
+한국 증시(KOSPI·KOSDAQ)에서 실존하는 주식 매매기법을 **원형 그대로** 백테스트하고, 통과한 기법만 실시간 포워드 테스트로 승격해 검증하는 공개 실험실입니다.
+
+- 모든 실험은 [`METHODOLOGY.md`](METHODOLOGY.md)(v1.0)를 따릅니다.
+- 백테스트와 포워드 기록은 코드·데이터 해시·OpenTimestamps로 사후 조작을 차단합니다.
+- 실패한 실험도 [`MASTER_COMPARISON.md`](MASTER_COMPARISON.md)에 남깁니다.
+
+## 상태
+
+| 항목 | 값 |
+|---|---|
+| 방법론 | v1.0 (2026-12-02) |
+| 진행 중 실험 | 없음 |
+| 1호 예정 | EXP-2026-001 후지모토 시게루 분할 매수·매도 |
+| 엔진 | `engine/` (단위 테스트 44개) |
+
+## 구조
+
+```
+METHODOLOGY.md          실험 헌장
+MASTER_COMPARISON.md    모든 실험의 단일 비교표
+AUDIT.md                방법론 감사 기록(제미나이 Pro 3회)
+templates/              실험 설계서·보고서·노트북 템플릿
+engine/                 공통 비용·체결·지표·데이터 엔진
+tests/                  엔진 단위 테스트
+experiments/{EXP-ID}/   실험별 설계서·로그·지표·보고서
+forward/{EXP-ID}/       포워드 테스트 일별 기록
+docs/                   데이터 사전·지표 정의
+```
+
+## 빠른 시작
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python3 -m pytest -q
+
+# 데이터 확인(예: 삼성전자 원주가)
+python3 -c "from engine.data import fetch_ohlcv; print(fetch_ohlcv('005930','20260102','20260110').tail())"
+```
+
+## 새 실험 절차
+
+1. `experiments/EXP-YYYY-NNN-slug/spec.md`를 `templates/SPEC_TEMPLATE.md`로 작성한다.
+2. `python3 -c "from engine.ledger import freeze_spec; print(freeze_spec('experiments/EXP-YYYY-NNN-slug/spec.md'))"`로 스펙을 동결한다.
+3. 데이터 스냅샷·매니페스트를 만든다.
+4. 백테스트를 실행하고 `trade_log.csv`·`daily_equity.csv`·`metrics.json`을 만든다.
+5. `report.md`를 쓰고 `MASTER_COMPARISON.md`에 1행을 추가한다.
+6. 봉인 OOS를 1회만 열어 승격 여부를 판정한다.
+
+## 비용·체결 기준 요약
+
+- 위탁수수료 0.015%(편도, 원 미만 절사)
+- 증권거래세: 체결일·시장별 법정 세율(2026년 코스피 0.20%, 코스닥 0.20%)
+- 슬리피지: 시장가 주문에 0.03~0.15%(유동성 등급)
+- 체결: T일 종가 신호 → T+1일 시가. 장중 지정가는 보수적 관통 체결
+- 1주 정수, 현금 음수 불가, 롱 온리
+
+## 면책
+
+본 저장소는 투자 자문이 아니며, 과거 성과는 미래를 보장하지 않습니다. 모든 수치는 명시된 가정과 데이터에 기반한 연구 결과입니다.
