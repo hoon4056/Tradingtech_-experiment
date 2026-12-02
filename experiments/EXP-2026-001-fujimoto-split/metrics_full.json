@@ -1,0 +1,900 @@
+{
+  "meta": {
+    "exp_id": "EXP-2026-001",
+    "variant": "primary",
+    "window": "FULL",
+    "period": [
+      "2021-11-30",
+      "2026-11-30"
+    ],
+    "seed_per_stock": 10000000.0,
+    "universe": [
+      "005930",
+      "000660",
+      "005380",
+      "035420",
+      "051910",
+      "247540",
+      "196170"
+    ],
+    "rf_source": "fallback_zero",
+    "engine_commit": "ce85da39372c64b9729af77fd91561dc8b6aea63",
+    "spec_sha256": "f9c08714089b6c186ded062e28b7f210d9876e7abb8449d4d82b6560ccef3ae9",
+    "data_manifest_sha256": "18d3ca7babad7f8811157696053904f8a56775bcc73bb2f81145c5dd0209d6f0"
+  },
+  "returns": {
+    "total_return": 0.29890298571428575,
+    "cagr": 0.05370357373611201,
+    "alpha_vs_index": -0.03530681796894419,
+    "alpha_vs_bh": -0.19268473365441108,
+    "capm_alpha": 0.033620487151559734
+  },
+  "risk": {
+    "volatility": 0.1321622930495489,
+    "mdd": -0.2533623355061395,
+    "longest_recovery_days": {
+      "max_recovery_days": 488,
+      "ongoing_days": 276,
+      "unrecovered": true
+    },
+    "calmar": 0.2119635249999922
+  },
+  "efficiency": {
+    "closed_trades": 26,
+    "win_rate": 1.0,
+    "payoff_ratio": 0.0,
+    "profit_factor": 0.0,
+    "turnover": 0.17764479091310176,
+    "trades_per_year": 5.200711938663746,
+    "realized_pnl_total": 28965391.89,
+    "avg_cash_weight": 0.5524280277171484,
+    "missed_execution": 0,
+    "skipped_orders": 0,
+    "missed_rate": 0.0,
+    "order_fill_rate": 0.001678342089900759,
+    "day_expired_orders": 27362,
+    "total_cycles": 5,
+    "avg_cycle_days": 1039.6
+  },
+  "practicality": {
+    "trades_per_year": 5.200711938663746,
+    "avg_holding_days": 742.5714285714286,
+    "missed_rate": 0.0,
+    "difficulty": 2
+  },
+  "benchmark": {
+    "index_cagr": 0.0890103917050562,
+    "index_sharpe": 0.4414512657609906,
+    "index_calmar": 0.19023395586356795,
+    "index_volatility": 0.30444459291701026,
+    "bh_cagr": 0.2463883073905231,
+    "bh_sharpe": 0.7436101758137555,
+    "bh_calmar": 0.43180681944734983,
+    "strategy_sharpe": 0.4741277591460528,
+    "strategy_calmar": 0.2119635249999922,
+    "index_mdd": -0.46789959921189206,
+    "bh_mdd": -0.5705984627706076,
+    "index_total_return": 0.5315626712823744,
+    "bh_total_return": 2.007470385714286
+  },
+  "statistics": {
+    "bootstrap_cagr_ci": [
+      -0.06299736490035648,
+      0.18799489944263886
+    ],
+    "bootstrap_sharpe_ci": [
+      -0.42835207831807226,
+      1.4620295260176845
+    ],
+    "block_length": 244,
+    "monthly_t_stat": 0.9402282100852564,
+    "n_trials": 1
+  },
+  "verification": {
+    "cash_negative_count": 0,
+    "price_range_violations": 0,
+    "trade_equity_reconciled": true
+  },
+  "regime": [
+    {
+      "regime": "상승장",
+      "months": 19,
+      "strategy_avg": 0.0039233465072169875,
+      "bench_avg": 0.041723194078507886,
+      "hit_rate": 0.5263157894736842
+    },
+    {
+      "regime": "하락장",
+      "months": 8,
+      "strategy_avg": 0.019832573907766465,
+      "bench_avg": 0.017197412932984713,
+      "hit_rate": 0.625
+    },
+    {
+      "regime": "횡보장",
+      "months": 33,
+      "strategy_avg": 0.002645645897454072,
+      "bench_avg": -0.007556054545984722,
+      "hit_rate": 0.5454545454545454
+    }
+  ],
+  "sensitivity": {
+    "same_bar_dual_days": 0,
+    "signal_days": 8561,
+    "same_bar_dual_ratio": 0.0
+  },
+  "per_stock": {
+    "005930": {
+      "name": "삼성전자",
+      "market": "KOSPI",
+      "strategy": {
+        "total_return": 0.6918837,
+        "cagr": 0.11091378176494615,
+        "volatility": 0.1847676932490134,
+        "sharpe": 0.6790782460089076,
+        "sharpe_rf3": 0.5190906671931559,
+        "sortino": 1.0562978275173276,
+        "mdd": -0.301967523913766,
+        "longest_recovery": {
+          "max_recovery_days": 517,
+          "ongoing_days": 0,
+          "unrecovered": false
+        },
+        "calmar": 0.3673036766583555,
+        "years": 4.999315537303217,
+        "bench_cagr": 0.12960713716950978,
+        "alpha_vs_bench": -0.018693355404563627,
+        "capm_alpha": 0.08465845385571108,
+        "bench_mdd": -0.48461416087464537,
+        "corr": 0.39391321112192956,
+        "downside_capture": 0.48000658805031465,
+        "upside_capture": 0.5057004157301586
+      },
+      "index": {
+        "total_return": 0.8390812290199754,
+        "cagr": 0.12960713716950978,
+        "volatility": 0.3098316604643024,
+        "sharpe": 0.5607570974158105,
+        "sharpe_rf3": 0.4653487203571755,
+        "sortino": 0.791839289508814,
+        "mdd": -0.48461416087464537,
+        "longest_recovery": {
+          "max_recovery_days": 1293,
+          "ongoing_days": 161,
+          "unrecovered": true
+        },
+        "calmar": 0.2674439742651992,
+        "years": 4.999315537303217
+      },
+      "bh": {
+        "total_return": 1.7250485000000002,
+        "cagr": 0.22204379092215043,
+        "volatility": 0.4246265742596288,
+        "sharpe": 0.6975547845276956,
+        "sharpe_rf3": 0.627939414981354,
+        "sortino": 1.0548646290529742,
+        "mdd": -0.529868754871336,
+        "longest_recovery": {
+          "max_recovery_days": 734,
+          "ongoing_days": 165,
+          "unrecovered": true
+        },
+        "calmar": 0.41905432030252027,
+        "years": 4.999315537303217
+      },
+      "efficiency": {
+        "closed_trades": 5,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "profit_factor": 0.0,
+        "turnover": 0.21792552368692203,
+        "trades_per_year": 1.0001369112814895,
+        "realized_pnl_total": 6268265.0,
+        "avg_cash_weight": 0.37463482584880475,
+        "missed_rate": 0.0,
+        "missed_execution": 0,
+        "skipped_orders": 0,
+        "order_fill_rate": 0.0018001800180018,
+        "day_expired_orders": 4436,
+        "same_bar_dual_days": 0,
+        "filled_orders": 8,
+        "cycles": 1,
+        "avg_holding_days": 1496.0,
+        "max_position_weight": 0.9860593865195619
+      },
+      "verification": {
+        "cash_negative_count": 0,
+        "trade_equity_reconciled": true,
+        "equity_reconcile_max_abs": 0.0,
+        "price_range_violations": 0
+      },
+      "dividends": 650572.0,
+      "split_cash": 0.0
+    },
+    "000660": {
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "strategy": {
+        "total_return": 0.6329993,
+        "cagr": 0.10306989442315762,
+        "volatility": 0.1980890373331549,
+        "sharpe": 0.60889335148027,
+        "sharpe_rf3": 0.45966482129883973,
+        "sortino": 0.9839133756602109,
+        "mdd": -0.3277246168222975,
+        "longest_recovery": {
+          "max_recovery_days": 477,
+          "ongoing_days": 0,
+          "unrecovered": false
+        },
+        "calmar": 0.314501533093699,
+        "years": 4.999315537303217,
+        "bench_cagr": 0.12960713716950978,
+        "alpha_vs_bench": -0.026537242746352163,
+        "capm_alpha": 0.09664120761824421,
+        "bench_mdd": -0.48461416087464537,
+        "corr": 0.21582576636122983,
+        "downside_capture": 0.30013924444003043,
+        "upside_capture": 0.3419506825743124
+      },
+      "index": {
+        "total_return": 0.8390812290199754,
+        "cagr": 0.12960713716950978,
+        "volatility": 0.3098316604643024,
+        "sharpe": 0.5607570974158105,
+        "sharpe_rf3": 0.4653487203571755,
+        "sortino": 0.791839289508814,
+        "mdd": -0.48461416087464537,
+        "longest_recovery": {
+          "max_recovery_days": 1293,
+          "ongoing_days": 161,
+          "unrecovered": true
+        },
+        "calmar": 0.2674439742651992,
+        "years": 4.999315537303217
+      },
+      "bh": {
+        "total_return": 9.8242371,
+        "cagr": 0.6103036727972713,
+        "volatility": 0.5708621264802258,
+        "sharpe": 1.1445794250534265,
+        "sharpe_rf3": 1.0927971565947656,
+        "sortino": 1.7555149195247417,
+        "mdd": -0.6503985581415839,
+        "longest_recovery": {
+          "max_recovery_days": 627,
+          "ongoing_days": 161,
+          "unrecovered": true
+        },
+        "calmar": 0.9383533606549226,
+        "years": 4.999315537303217
+      },
+      "efficiency": {
+        "closed_trades": 5,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "profit_factor": 0.0,
+        "turnover": 0.19081830692481258,
+        "trades_per_year": 1.0001369112814895,
+        "realized_pnl_total": 6080386.99,
+        "avg_cash_weight": 0.610931420588291,
+        "missed_rate": 0.0,
+        "missed_execution": 0,
+        "skipped_orders": 0,
+        "order_fill_rate": 0.00266755585195065,
+        "day_expired_orders": 2991,
+        "same_bar_dual_days": 0,
+        "filled_orders": 8,
+        "cycles": 1,
+        "avg_holding_days": 908.0,
+        "max_position_weight": 0.9741263704660266
+      },
+      "verification": {
+        "cash_negative_count": 0,
+        "trade_equity_reconciled": true,
+        "equity_reconcile_max_abs": 0.0,
+        "price_range_violations": 0
+      },
+      "dividends": 249606.0,
+      "split_cash": 0.0
+    },
+    "005380": {
+      "name": "현대차",
+      "market": "KOSPI",
+      "strategy": {
+        "total_return": 0.5532371,
+        "cagr": 0.09207581054372227,
+        "volatility": 0.15418143127499623,
+        "sharpe": 0.6657164463922326,
+        "sharpe_rf3": 0.47399079148144546,
+        "sortino": 1.0627483518801337,
+        "mdd": -0.1913676630051453,
+        "longest_recovery": {
+          "max_recovery_days": 491,
+          "ongoing_days": 0,
+          "unrecovered": false
+        },
+        "calmar": 0.48114613042667836,
+        "years": 4.999315537303217,
+        "bench_cagr": 0.12960713716950978,
+        "alpha_vs_bench": -0.03753132662578751,
+        "capm_alpha": 0.07852118513263542,
+        "bench_mdd": -0.48461416087464537,
+        "corr": 0.2789775013203667,
+        "downside_capture": 0.265288796675214,
+        "upside_capture": 0.299821696785833
+      },
+      "index": {
+        "total_return": 0.8390812290199754,
+        "cagr": 0.12960713716950978,
+        "volatility": 0.3098316604643024,
+        "sharpe": 0.5607570974158105,
+        "sharpe_rf3": 0.4653487203571755,
+        "sortino": 0.791839289508814,
+        "mdd": -0.48461416087464537,
+        "longest_recovery": {
+          "max_recovery_days": 1293,
+          "ongoing_days": 161,
+          "unrecovered": true
+        },
+        "calmar": 0.2674439742651992,
+        "years": 4.999315537303217
+      },
+      "bh": {
+        "total_return": 0.6188127999999999,
+        "cagr": 0.10114637701934415,
+        "volatility": 0.3852167997312449,
+        "sharpe": 0.4489591647788532,
+        "sharpe_rf3": 0.3722217641595014,
+        "sortino": 0.6948327990228178,
+        "mdd": -0.6306270980110193,
+        "longest_recovery": {
+          "max_recovery_days": 502,
+          "ongoing_days": 182,
+          "unrecovered": true
+        },
+        "calmar": 0.16039015344941102,
+        "years": 4.999315537303217
+      },
+      "efficiency": {
+        "closed_trades": 5,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "profit_factor": 0.0,
+        "turnover": 0.15886614430666143,
+        "trades_per_year": 1.0001369112814895,
+        "realized_pnl_total": 4515816.99,
+        "avg_cash_weight": 0.543769506751996,
+        "missed_rate": 0.0,
+        "missed_execution": 0,
+        "skipped_orders": 0,
+        "order_fill_rate": 0.001451077943615257,
+        "day_expired_orders": 4817,
+        "same_bar_dual_days": 0,
+        "filled_orders": 7,
+        "cycles": 1,
+        "avg_holding_days": 1504.0,
+        "max_position_weight": 0.733025356134534
+      },
+      "verification": {
+        "cash_negative_count": 0,
+        "trade_equity_reconciled": true,
+        "equity_reconcile_max_abs": 0.0,
+        "price_range_violations": 0
+      },
+      "dividends": 1016554.0,
+      "split_cash": 0.0
+    },
+    "035420": {
+      "name": "NAVER",
+      "market": "KOSPI",
+      "strategy": {
+        "total_return": -0.48119,
+        "cagr": -0.12301156966044391,
+        "volatility": 0.3665312948066568,
+        "sharpe": -0.1875995630643459,
+        "sharpe_rf3": -0.26824898183191437,
+        "sortino": -0.28261737204143134,
+        "mdd": -0.5302674880579163,
+        "longest_recovery": {
+          "max_recovery_days": 1,
+          "ongoing_days": 1823,
+          "unrecovered": true
+        },
+        "calmar": -0.23198022211576447,
+        "years": 4.999315537303217,
+        "bench_cagr": 0.12960713716950978,
+        "alpha_vs_bench": -0.2526187068299537,
+        "capm_alpha": -0.15896891189763598,
+        "bench_mdd": -0.48461416087464537,
+        "corr": 0.438892598221813,
+        "downside_capture": 0.7158634478060217,
+        "upside_capture": 0.5979225917219472
+      },
+      "index": {
+        "total_return": 0.8390812290199754,
+        "cagr": 0.12960713716950978,
+        "volatility": 0.3098316604643024,
+        "sharpe": 0.5607570974158105,
+        "sharpe_rf3": 0.4653487203571755,
+        "sortino": 0.791839289508814,
+        "mdd": -0.48461416087464537,
+        "longest_recovery": {
+          "max_recovery_days": 1293,
+          "ongoing_days": 161,
+          "unrecovered": true
+        },
+        "calmar": 0.2674439742651992,
+        "years": 4.999315537303217
+      },
+      "bh": {
+        "total_return": -0.5393793,
+        "cagr": -0.14363389064461352,
+        "volatility": 0.38387208252759303,
+        "sharpe": -0.22626652121581425,
+        "sharpe_rf3": -0.30327273560796486,
+        "sortino": -0.3402158918964079,
+        "mdd": -0.5902233731355756,
+        "longest_recovery": {
+          "max_recovery_days": 1,
+          "ongoing_days": 1823,
+          "unrecovered": true
+        },
+        "calmar": -0.2433551383801612,
+        "years": 4.999315537303217
+      },
+      "efficiency": {
+        "closed_trades": 0,
+        "win_rate": 0.0,
+        "payoff_ratio": 0.0,
+        "profit_factor": 0.0,
+        "turnover": 0.14311034945281959,
+        "trades_per_year": 0.0,
+        "realized_pnl_total": 0.0,
+        "avg_cash_weight": 0.1270131516059946,
+        "missed_rate": 0.0,
+        "missed_execution": 0,
+        "skipped_orders": 0,
+        "order_fill_rate": 0.0004807692307692308,
+        "day_expired_orders": 6237,
+        "same_bar_dual_days": 0,
+        "filled_orders": 3,
+        "cycles": 0,
+        "avg_holding_days": 0.0,
+        "max_position_weight": 0.9271748555862995
+      },
+      "verification": {
+        "cash_negative_count": 0,
+        "trade_equity_reconciled": true,
+        "equity_reconcile_max_abs": 0.0,
+        "price_range_violations": 0
+      },
+      "dividends": 141208.0,
+      "split_cash": 0.0
+    },
+    "051910": {
+      "name": "LG화학",
+      "market": "KOSPI",
+      "strategy": {
+        "total_return": -0.5012282,
+        "cagr": -0.12989411493704994,
+        "volatility": 0.3471279627586047,
+        "sharpe": -0.23985643071553966,
+        "sharpe_rf3": -0.3250138915301782,
+        "sortino": -0.34747509685688227,
+        "mdd": -0.6529116389157403,
+        "longest_recovery": {
+          "max_recovery_days": 293,
+          "ongoing_days": 1322,
+          "unrecovered": true
+        },
+        "calmar": -0.19894593264221633,
+        "years": 4.999315537303217,
+        "bench_cagr": 0.12960713716950978,
+        "alpha_vs_bench": -0.2595012521065597,
+        "capm_alpha": -0.18479790679428146,
+        "bench_mdd": -0.48461416087464537,
+        "corr": 0.52162703099803,
+        "downside_capture": 0.8415378549729247,
+        "upside_capture": 0.7014088454358179
+      },
+      "index": {
+        "total_return": 0.8390812290199754,
+        "cagr": 0.12960713716950978,
+        "volatility": 0.3098316604643024,
+        "sharpe": 0.5607570974158105,
+        "sharpe_rf3": 0.4653487203571755,
+        "sortino": 0.791839289508814,
+        "mdd": -0.48461416087464537,
+        "longest_recovery": {
+          "max_recovery_days": 1293,
+          "ongoing_days": 161,
+          "unrecovered": true
+        },
+        "calmar": 0.2674439742651992,
+        "years": 4.999315537303217
+      },
+      "bh": {
+        "total_return": -0.6376922,
+        "cagr": -0.1837870831812679,
+        "volatility": 0.4502054930802461,
+        "sharpe": -0.24002705224432605,
+        "sharpe_rf3": -0.30568714822412385,
+        "sortino": -0.34666660868191884,
+        "mdd": -0.748297581400728,
+        "longest_recovery": {
+          "max_recovery_days": 454,
+          "ongoing_days": 1322,
+          "unrecovered": true
+        },
+        "calmar": -0.2456069453508581,
+        "years": 4.999315537303217
+      },
+      "efficiency": {
+        "closed_trades": 1,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "profit_factor": 0.0,
+        "turnover": 0.12860942840295278,
+        "trades_per_year": 0.2000273822562979,
+        "realized_pnl_total": 159318.5,
+        "avg_cash_weight": 0.2744292000321882,
+        "missed_rate": 0.0,
+        "missed_execution": 0,
+        "skipped_orders": 0,
+        "order_fill_rate": 0.000757002271006813,
+        "day_expired_orders": 5280,
+        "same_bar_dual_days": 0,
+        "filled_orders": 4,
+        "cycles": 0,
+        "avg_holding_days": 0.0,
+        "max_position_weight": 0.9048019920316289
+      },
+      "verification": {
+        "cash_negative_count": 0,
+        "trade_equity_reconciled": true,
+        "equity_reconcile_max_abs": 0.0,
+        "price_range_violations": 0
+      },
+      "dividends": 281295.0,
+      "split_cash": 0.0
+    },
+    "247540": {
+      "name": "에코프로비엠",
+      "market": "KOSDAQ",
+      "strategy": {
+        "total_return": 0.5835355,
+        "cagr": 0.09630407157512733,
+        "volatility": 0.2538059179444607,
+        "sharpe": 0.5010959213333033,
+        "sharpe_rf3": 0.38462686448195843,
+        "sortino": 0.7465341361905332,
+        "mdd": -0.3292982035988936,
+        "longest_recovery": {
+          "max_recovery_days": 231,
+          "ongoing_days": 0,
+          "unrecovered": false
+        },
+        "calmar": 0.292452465645491,
+        "years": 4.999315537303217,
+        "bench_cagr": -0.05272717980163388,
+        "alpha_vs_bench": 0.1490312513767612,
+        "capm_alpha": 0.1279945074001328,
+        "bench_mdd": -0.4817645043957657,
+        "corr": 0.21475582889496922,
+        "downside_capture": 0.22408463474641785,
+        "upside_capture": 0.29790302511541394
+      },
+      "index": {
+        "total_return": -0.23723372306162815,
+        "cagr": -0.05272717980163388,
+        "volatility": 0.31914543785776306,
+        "sharpe": -0.014922992454659095,
+        "sharpe_rf3": -0.10754702018541336,
+        "sortino": -0.02072871204213345,
+        "mdd": -0.4817645043957657,
+        "longest_recovery": {
+          "max_recovery_days": 1484,
+          "ongoing_days": 217,
+          "unrecovered": true
+        },
+        "calmar": -0.109445962333329,
+        "years": 4.999315537303217
+      },
+      "bh": {
+        "total_return": -0.2888748,
+        "cagr": -0.06591766331531079,
+        "volatility": 0.6859674727012911,
+        "sharpe": 0.23539472664861985,
+        "sharpe_rf3": 0.1923015231620553,
+        "sortino": 0.3628090022511685,
+        "mdd": -0.8296730167743034,
+        "longest_recovery": {
+          "max_recovery_days": 431,
+          "ongoing_days": 1224,
+          "unrecovered": true
+        },
+        "calmar": -0.07945017131157639,
+        "years": 4.999315537303217
+      },
+      "efficiency": {
+        "closed_trades": 5,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "profit_factor": 0.0,
+        "turnover": 0.17322315124263427,
+        "trades_per_year": 1.0001369112814895,
+        "realized_pnl_total": 5798468.0,
+        "avg_cash_weight": 0.7741583343849773,
+        "missed_rate": 0.0,
+        "missed_execution": 0,
+        "skipped_orders": 0,
+        "order_fill_rate": 0.004972032318210068,
+        "day_expired_orders": 1601,
+        "same_bar_dual_days": 0,
+        "filled_orders": 8,
+        "cycles": 1,
+        "avg_holding_days": 477.0,
+        "max_position_weight": 0.940945710034611
+      },
+      "verification": {
+        "cash_negative_count": 0,
+        "trade_equity_reconciled": true,
+        "equity_reconcile_max_abs": 0.0,
+        "price_range_violations": 0
+      },
+      "dividends": 36887.0,
+      "split_cash": 0.0
+    },
+    "196170": {
+      "name": "알테오젠",
+      "market": "KOSDAQ",
+      "strategy": {
+        "total_return": 0.6130834999999999,
+        "cagr": 0.10036572926927945,
+        "volatility": 0.33782339971081743,
+        "sharpe": 0.45737090116068013,
+        "sharpe_rf3": 0.3698679753373491,
+        "sortino": 0.7614840197336104,
+        "mdd": -0.5101824209790226,
+        "longest_recovery": {
+          "max_recovery_days": 402,
+          "ongoing_days": 0,
+          "unrecovered": false
+        },
+        "calmar": 0.1967251813119728,
+        "years": 4.999315537303217,
+        "bench_cagr": -0.05272717980163388,
+        "alpha_vs_bench": 0.15309290907091333,
+        "capm_alpha": 0.15558591687223203,
+        "bench_mdd": -0.4817645043957657,
+        "corr": 0.21330141529058247,
+        "downside_capture": 0.307028881023834,
+        "upside_capture": 0.39680520881227205
+      },
+      "index": {
+        "total_return": -0.23723372306162815,
+        "cagr": -0.05272717980163388,
+        "volatility": 0.31914543785776306,
+        "sharpe": -0.014922992454659095,
+        "sharpe_rf3": -0.10754702018541336,
+        "sortino": -0.02072871204213345,
+        "mdd": -0.4817645043957657,
+        "longest_recovery": {
+          "max_recovery_days": 1484,
+          "ongoing_days": 217,
+          "unrecovered": true
+        },
+        "calmar": -0.109445962333329,
+        "years": 4.999315537303217
+      },
+      "bh": {
+        "total_return": 3.3501405999999996,
+        "cagr": 0.3418937880580428,
+        "volatility": 0.6981290102845727,
+        "sharpe": 0.7788820623362148,
+        "sharpe_rf3": 0.7365395504926923,
+        "sortino": 1.2481662082883045,
+        "mdd": -0.6304890910953098,
+        "longest_recovery": {
+          "max_recovery_days": 648,
+          "ongoing_days": 377,
+          "unrecovered": true
+        },
+        "calmar": 0.5422675711392434,
+        "years": 4.999315537303217
+      },
+      "efficiency": {
+        "closed_trades": 5,
+        "win_rate": 1.0,
+        "payoff_ratio": 0.0,
+        "profit_factor": 0.0,
+        "turnover": 0.1945021174309784,
+        "trades_per_year": 1.0001369112814895,
+        "realized_pnl_total": 6143136.41,
+        "avg_cash_weight": 0.6481104386892261,
+        "missed_rate": 0.0,
+        "missed_execution": 0,
+        "skipped_orders": 0,
+        "order_fill_rate": 0.00398406374501992,
+        "day_expired_orders": 2000,
+        "same_bar_dual_days": 0,
+        "filled_orders": 8,
+        "cycles": 1,
+        "avg_holding_days": 813.0,
+        "max_position_weight": 0.9270535678122381
+      },
+      "verification": {
+        "cash_negative_count": 0,
+        "trade_equity_reconciled": true,
+        "equity_reconcile_max_abs": 0.0,
+        "price_range_violations": 0
+      },
+      "dividends": 0.0,
+      "split_cash": 29120.0
+    }
+  },
+  "per_stock_regime": {
+    "005930": [
+      {
+        "regime": "상승장",
+        "months": 19,
+        "strategy_avg": 0.021402948012858195,
+        "bench_avg": 0.05204842419336729,
+        "hit_rate": 0.47368421052631576
+      },
+      {
+        "regime": "하락장",
+        "months": 8,
+        "strategy_avg": 0.02012155978368195,
+        "bench_avg": 0.017342845393056763,
+        "hit_rate": 0.375
+      },
+      {
+        "regime": "횡보장",
+        "months": 33,
+        "strategy_avg": 0.0018466580355747445,
+        "bench_avg": -0.007113061162711736,
+        "hit_rate": 0.42424242424242425
+      }
+    ],
+    "000660": [
+      {
+        "regime": "상승장",
+        "months": 19,
+        "strategy_avg": 0.004940186097863146,
+        "bench_avg": 0.05204842419336729,
+        "hit_rate": 0.15789473684210525
+      },
+      {
+        "regime": "하락장",
+        "months": 8,
+        "strategy_avg": 0.019480158253065247,
+        "bench_avg": 0.017342845393056763,
+        "hit_rate": 0.25
+      },
+      {
+        "regime": "횡보장",
+        "months": 33,
+        "strategy_avg": 0.009833575144701751,
+        "bench_avg": -0.007113061162711736,
+        "hit_rate": 0.3333333333333333
+      }
+    ],
+    "005380": [
+      {
+        "regime": "상승장",
+        "months": 19,
+        "strategy_avg": 0.0184461569085429,
+        "bench_avg": 0.05204842419336729,
+        "hit_rate": 0.47368421052631576
+      },
+      {
+        "regime": "하락장",
+        "months": 8,
+        "strategy_avg": -0.002830422233414842,
+        "bench_avg": 0.017342845393056763,
+        "hit_rate": 0.375
+      },
+      {
+        "regime": "횡보장",
+        "months": 33,
+        "strategy_avg": 0.005498320263056431,
+        "bench_avg": -0.007113061162711736,
+        "hit_rate": 0.5151515151515151
+      }
+    ],
+    "035420": [
+      {
+        "regime": "상승장",
+        "months": 19,
+        "strategy_avg": -0.005140253737847527,
+        "bench_avg": 0.05204842419336729,
+        "hit_rate": 0.3157894736842105
+      },
+      {
+        "regime": "하락장",
+        "months": 8,
+        "strategy_avg": 0.03523195708411994,
+        "bench_avg": 0.017342845393056763,
+        "hit_rate": 0.625
+      },
+      {
+        "regime": "횡보장",
+        "months": 33,
+        "strategy_avg": -0.016920753127914606,
+        "bench_avg": -0.007113061162711736,
+        "hit_rate": 0.3939393939393939
+      }
+    ],
+    "051910": [
+      {
+        "regime": "상승장",
+        "months": 19,
+        "strategy_avg": 0.0032419502894302774,
+        "bench_avg": 0.05204842419336729,
+        "hit_rate": 0.3684210526315789
+      },
+      {
+        "regime": "하락장",
+        "months": 8,
+        "strategy_avg": 0.01741683358477826,
+        "bench_avg": 0.017342845393056763,
+        "hit_rate": 0.375
+      },
+      {
+        "regime": "횡보장",
+        "months": 33,
+        "strategy_avg": -0.018173622989934253,
+        "bench_avg": -0.007113061162711736,
+        "hit_rate": 0.3333333333333333
+      }
+    ],
+    "247540": [
+      {
+        "regime": "상승장",
+        "months": 17,
+        "strategy_avg": 0.011563169553795674,
+        "bench_avg": 0.0251848633916411,
+        "hit_rate": 0.11764705882352941
+      },
+      {
+        "regime": "하락장",
+        "months": 15,
+        "strategy_avg": 0.006035650842378078,
+        "bench_avg": 0.001487764808906933,
+        "hit_rate": 0.06666666666666667
+      },
+      {
+        "regime": "횡보장",
+        "months": 28,
+        "strategy_avg": 0.01689863825297858,
+        "bench_avg": -0.017404604612940862,
+        "hit_rate": 0.25
+      }
+    ],
+    "196170": [
+      {
+        "regime": "상승장",
+        "months": 17,
+        "strategy_avg": 0.03794488771657196,
+        "bench_avg": 0.0251848633916411,
+        "hit_rate": 0.29411764705882354
+      },
+      {
+        "regime": "하락장",
+        "months": 15,
+        "strategy_avg": 0.015665042957426427,
+        "bench_avg": 0.001487764808906933,
+        "hit_rate": 0.2
+      },
+      {
+        "regime": "횡보장",
+        "months": 28,
+        "strategy_avg": -0.0060907162715465825,
+        "bench_avg": -0.017404604612940862,
+        "hit_rate": 0.32142857142857145
+      }
+    ]
+  }
+}

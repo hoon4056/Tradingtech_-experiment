@@ -212,7 +212,8 @@ def build_trade_log(out: RunOutput) -> pd.DataFrame:
 
     현금은 엔진 일별 잔고(daily)에서 직접 가져와 체결·배당·기업행위가 모두 반영되게 한다.
     """
-    actions = load_corporate_actions(out.ticker)
+    win_start, win_end = out.daily["date"].iloc[0], out.daily["date"].iloc[-1]
+    actions = [a for a in load_corporate_actions(out.ticker) if win_start <= a.date <= win_end]
     daily = out.daily.set_index("date")
     events = []
     for a in actions:
@@ -433,7 +434,7 @@ def main() -> None:
         raise SystemExit("OOS 개봉은 --unseal 플래그가 필요하다(1회 개봉 원칙).")
 
     reentry = args.variant == "reentry"
-    suffix = "" if not reentry else "_reentry"
+    suffix = ("_reentry" if reentry else "") + "_" + args.window.lower()
     outputs = []
     for ticker, name, market in UNIVERSE:
         outputs.append(run_one(ticker, name, market, args.window, reentry))
@@ -468,8 +469,13 @@ def main() -> None:
         years = (dates[-1] - dates[0]).days / 365.25
         eff = trade_stats(trades, out.daily["equity"], years)
         eff["avg_cash_weight"] = float(out.daily["cash_weight"].mean())
-        eff["missed_rate"] = len(out.missed) / max(1, len(out.fills) + len(out.missed))
-        eff["order_fill_rate"] = len(out.fills) / max(1, len(out.fills) + len(out.missed) + len(out.expired))
+        # 미체결(§3.5): 실행 실패·이월만기만. SKIPPED_LOT_TOO_SMALL·SKIPPED_NO_CASH는 '건너뜀'으로 별도 집계.
+        exec_fail = [m for m in out.missed if m["reason"] not in ("SKIPPED_LOT_TOO_SMALL", "SKIPPED_NO_CASH", "SKIPPED_ZERO_QTY")]
+        skips = [m for m in out.missed if m["reason"] in ("SKIPPED_LOT_TOO_SMALL", "SKIPPED_NO_CASH", "SKIPPED_ZERO_QTY")]
+        eff["missed_rate"] = len(exec_fail) / max(1, len(out.fills) + len(exec_fail))
+        eff["missed_execution"] = len(exec_fail)
+        eff["skipped_orders"] = len(skips)
+        eff["order_fill_rate"] = len(out.fills) / max(1, len(out.fills) + len(exec_fail) + len(out.expired))
         eff["day_expired_orders"] = len(out.expired)
         eff["same_bar_dual_days"] = out_same_bar.get(out.ticker, 0)
         eff["filled_orders"] = len(out.fills)
@@ -515,11 +521,25 @@ def main() -> None:
 
     dates_agg = list(agg["date"])
     agg_metrics = series_metrics(agg["equity"], dates_agg, agg["bench_index_nav"])
+    idx_agg_metrics = series_metrics(agg["bench_index_nav"], dates_agg)
     bh_agg_metrics = series_metrics(agg["bh_equity"], dates_agg)
     years = (dates_agg[-1] - dates_agg[0]).days / 365.25
     agg_eff = trade_stats(trades_all, agg["equity"], years)
     agg_eff["avg_cash_weight"] = float(agg["cash_weight"].mean())
     agg_eff["closed_trades"] = int((trades_all["side"] == "SELL").sum()) if not trades_all.empty else 0
+    _fail = sum(1 for o in outputs for m in o.missed if m["reason"] not in ("SKIPPED_LOT_TOO_SMALL", "SKIPPED_NO_CASH", "SKIPPED_ZERO_QTY"))
+    _skip = sum(1 for o in outputs for m in o.missed if m["reason"] in ("SKIPPED_LOT_TOO_SMALL", "SKIPPED_NO_CASH", "SKIPPED_ZERO_QTY"))
+    _fills = sum(len(o.fills) for o in outputs)
+    _expired = sum(len(o.expired) for o in outputs)
+    agg_eff["missed_execution"] = _fail
+    agg_eff["skipped_orders"] = _skip
+    agg_eff["missed_rate"] = _fail / max(1, _fills + _fail)
+    agg_eff["order_fill_rate"] = _fills / max(1, _fills + _fail + _expired)
+    agg_eff["day_expired_orders"] = _expired
+    agg_eff["total_cycles"] = sum(len(o.cycles) for o in outputs)
+    _cd = [(pd.Timestamp(c["exit_date"]) - pd.Timestamp(c["entry_date"])).days
+           for o in outputs for c in o.cycles if c.get("exit_date") and c.get("entry_date")]
+    agg_eff["avg_cycle_days"] = float(np.mean(_cd)) if _cd else 0.0
 
     # 부트스트랩
     rets = M.daily_returns(agg["equity"].tolist())
@@ -599,14 +619,15 @@ def main() -> None:
         },
         "benchmark": {
             "index_cagr": agg_metrics["bench_cagr"],
-            "index_sharpe": agg_metrics["sharpe"],
-            "index_calmar": agg_metrics["calmar"],
+            "index_sharpe": idx_agg_metrics["sharpe"],
+            "index_calmar": idx_agg_metrics["calmar"],
+            "index_volatility": idx_agg_metrics["volatility"],
             "bh_cagr": bh_agg_metrics["cagr"],
             "bh_sharpe": bh_agg_metrics["sharpe"],
             "bh_calmar": bh_agg_metrics["calmar"],
             "strategy_sharpe": agg_metrics["sharpe"],
             "strategy_calmar": agg_metrics["calmar"],
-            "index_mdd": agg_metrics["bench_mdd"],
+            "index_mdd": idx_agg_metrics["mdd"],
             "bh_mdd": bh_agg_metrics["mdd"],
             "index_total_return": float(agg["bench_index_nav"].iloc[-1] / agg["bench_index_nav"].iloc[0] - 1),
             "bh_total_return": bh_agg_metrics["total_return"],
@@ -632,7 +653,7 @@ def main() -> None:
         "per_stock": per_stock,
         "per_stock_regime": per_stock_regime,
     }
-    (HERE / f"metrics{suffix}_{args.window.lower()}.json").write_text(
+    (HERE / f"metrics{suffix}.json").write_text(
         json.dumps(_clean(metrics_out), ensure_ascii=False, indent=2)
     )
 

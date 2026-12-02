@@ -21,7 +21,8 @@
 |---|---|---|
 | date | YYYY-MM-DD | 권리락일(ex-date) |
 | ticker | 6자리 | 종목코드 |
-| type | SPLIT/BONUS/REVERSE_SPLIT/CAPITAL_REDUCTION/MERGER/DIVIDEND/DELISTING | 사건 유형 |
+| type | SPLIT/BONUS/REVERSE_SPLIT/CAPITAL_REDUCTION/MERGER/RIGHTS/DIVIDEND/DELISTING | 사건 유형 |
+| | | RIGHTS(유상증자)는 수량 변경 없이 원장에만 기록하고, 신주인수권 가치는 0으로 본다(방법론 §2.4) |
 | ratio | float | 분할·병합·무상증자 비율(1주→n주) |
 | cash_per_share | int | 주당 배당금(세전) |
 | payment_date | YYYY-MM-DD | 배당 지급일(없으면 12월 결산 +70영업일, 분기·반기 +45영업일 가정) |
@@ -89,3 +90,15 @@
 | rate | CD 91일물 연율(소수) |
 
 - 없으면 한국은행 기준금리, 그것도 없으면 0%로 두고 `metrics.meta.rf_source`에 `cd91`/`bok_base`/`fallback_zero`를 기록한다.
+
+## 7. 실험 산출물 파일 규칙 (EXP-2026-001 이후)
+
+| 파일 | 내용 |
+|---|---|
+| `trade_log.csv` / `daily_equity.csv` / `cash_flows.csv` / `metrics.json` | **전체 기간(IS+OOS 연속)** 실행 결과 |
+| `*_is.csv` / `*_oos.csv` / `*_full.csv` | 구간별 실행 결과(IS 4년 / 봉인 OOS 1년 / 전체 5년) |
+| `*_reentry_*.csv` | 변형(`EXP-2026-001R`, 재진입) 실행 결과 |
+| `metrics_*.json` | 구간별 지표(집계 + 종목별 + 국면별 + 민감도) |
+
+- **종목코드는 CSV에서 `A005930` 형식(KRX 단축코드)** 으로 적는다. `005930`으로 적으면 스프레드시트가 앞자리 0을 지워 5930으로 읽기 때문이다. JSON·보고서에서는 6자리 코드를 쓴다.
+- 파일 인코딩은 UTF-8(BOM)이며 금액 단위는 원이다.
