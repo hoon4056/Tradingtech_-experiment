@@ -6,7 +6,7 @@ from datetime import date, timedelta
 from typing import Literal
 
 ActionType = Literal[
-    "SPLIT", "BONUS", "REVERSE_SPLIT", "CAPITAL_REDUCTION", "MERGER", "DIVIDEND", "DELISTING"
+    "SPLIT", "BONUS", "REVERSE_SPLIT", "CAPITAL_REDUCTION", "MERGER", "RIGHTS", "DIVIDEND", "DELISTING"
 ]
 
 

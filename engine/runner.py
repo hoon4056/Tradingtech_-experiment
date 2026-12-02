@@ -6,7 +6,7 @@
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from typing import Protocol, Sequence
 
@@ -57,7 +57,22 @@ class BacktestResult:
     daily: list[dict] = field(default_factory=list)
     fills: list[Fill] = field(default_factory=list)
     missed: list[dict] = field(default_factory=list)
+    expired: list[dict] = field(default_factory=list)
     cash_flows: list[dict] = field(default_factory=list)
+
+
+def _resolve_quantity(order: Order, position: Position) -> Order:
+    """체결 직전 수량 확정: 부분 매도(qty_pct)를 현재 보유 수량 기준으로 계산한다."""
+    if order.qty_pct is None or order.side != "SELL":
+        return order
+    held = max(0, int(position.quantity))
+    if held <= 0:
+        return replace(order, quantity=0)
+    if order.qty_pct >= 1.0:
+        qty = held
+    else:
+        qty = int(held * order.qty_pct)
+    return replace(order, quantity=qty)
 
 
 class BacktestEngine:
@@ -151,34 +166,41 @@ class BacktestEngine:
             self._apply_actions(bar, result)
             self._pay_dividends(bar.date, result)
 
-            # 같은 봉에서 매수·매도 지정가가 동시에 대기하면 매도만 체결하고 매수는 이연한다(§3.3).
-            has_sell_limit = any(
-                p.order.side == "SELL" and p.order.order_type == "LIMIT" for p in pending
-            )
-
+            # §3.3 같은 봉 왕복 금지: 전략에 불리한 쪽(매수=불리한 가격)을 먼저 처리하고,
+            # 매수가 체결된 봉에서는 매도(이익 실현)를 다음 봉으로 이연한다.
+            ordered = sorted(pending, key=lambda p: 0 if p.order.side == "BUY" else 1)
             still_pending: list[PendingOrder] = []
-            for item in pending:
-                if item.order.order_type == "LIMIT":
-                    if item.order.side == "BUY" and has_sell_limit:
-                        still_pending.append(item)
-                        continue
-                    outcome = fill_limit_touch(item.order, bar, self.cash, self.position, self.ctx)
-                elif item.order.order_type == "MOC":
-                    outcome = fill_at_close(item.order, bar, self.cash, self.position, self.ctx)
+            buy_filled = False
+            for item in ordered:
+                order = _resolve_quantity(item.order, self.position)
+                if order.quantity <= 0:
+                    result.missed.append({"date": bar.date, "reason": "SKIPPED_ZERO_QTY", "order": item.order})
+                    continue
+                if order.side == "SELL" and buy_filled:
+                    still_pending.append(item)
+                    continue
+                if order.order_type == "LIMIT":
+                    outcome = fill_limit_touch(order, bar, self.cash, self.position, self.ctx)
+                elif order.order_type == "MOC":
+                    outcome = fill_at_close(order, bar, self.cash, self.position, self.ctx)
                 else:
-                    outcome = fill_market_open(item.order, bar, self.cash, self.position, self.ctx)
+                    outcome = fill_market_open(order, bar, self.cash, self.position, self.ctx)
 
                 if outcome.status == "FILLED" and outcome.fill:
                     fill = outcome.fill
                     self.cash += fill.net_cash_flow
                     if fill.side == "BUY":
                         self.position.apply_buy(fill.quantity, fill.price)
+                        buy_filled = True
                     else:
                         self.position.apply_sell(fill.quantity)
                     result.fills.append(fill)
+                    hook = getattr(strategy, "on_fill", None)
+                    if hook is not None:
+                        hook(fill)
                 elif outcome.status == "PENDING":
                     item.days_pending += 1
-                    if item.days_pending >= self.max_carry_days:
+                    if item.order.validity == "GTC" and item.days_pending >= self.max_carry_days:
                         result.missed.append({"date": bar.date, "reason": "CARRY_EXPIRED", "order": item.order})
                     else:
                         still_pending.append(item)
@@ -186,7 +208,14 @@ class BacktestEngine:
                     result.missed.append({"date": bar.date, "reason": outcome.status, "order": item.order})
                 else:
                     result.missed.append({"date": bar.date, "reason": outcome.status, "order": item.order})
-            pending = still_pending
+            # DAY 주문은 이 거래일에 체결되지 않으면 만료된다(전략이 다음날 재산정해 다시 낸다).
+            remaining: list[PendingOrder] = []
+            for item in still_pending:
+                if item.order.validity == "DAY":
+                    result.expired.append({"date": bar.date, "reason": "DAY_EXPIRED", "order": item.order})
+                else:
+                    remaining.append(item)
+            pending = remaining
 
             equity = self.cash + self.position.quantity * bar.close
             state = DayState(

@@ -48,6 +48,15 @@ class Order:
     limit_price: int | None = None
     reason: str = ""
     created_on: date | None = None
+    # "DAY": 다음 거래일 하루만 유효(미체결 시 만료, 전략이 매일 재산정해 다시 낸다)
+    # "GTC": 미체결 시 최대 5거래일 이월(§3.5)
+    validity: Literal["DAY", "GTC"] = "GTC"
+    # BUY: 1회 주문에 투입할 최대 금액(원). 체결가 기준으로 정수 수량을 산정한다.
+    budget: float | None = None
+    # SELL: 체결 시점 보유 수량 대비 매도 비율(부분 익절). 1.0이면 전량.
+    qty_pct: float | None = None
+    # 1회 주문 배정액(원). 1주 가격×1.05보다 작으면 고가주 규칙으로 건너뛴다(§3.7).
+    min_lot_value: float | None = None
 
 
 @dataclass
@@ -109,7 +118,18 @@ def _is_locked(bar: Bar, price: int) -> bool:
 
 
 def _lot_too_small(order: Order, price: int, ctx: ExecutionContext) -> bool:
-    return ctx.min_lot_value > 0 and ctx.min_lot_value < price * 1.05
+    limit = order.min_lot_value if order.min_lot_value is not None else ctx.min_lot_value
+    return limit > 0 and limit < price * 1.05
+
+
+def _budget_quantity(price: int, budget: float | None, ctx: ExecutionContext) -> int | None:
+    """예산 한도 내 정수 수량. budget이 없으면 None(현금 한도만 적용)."""
+    if budget is None:
+        return None
+    unit = price * (1 + ctx.commission_rate)
+    if unit <= 0:
+        return 0
+    return max(0, int(budget // unit))
 
 
 def fill_market_open(
@@ -143,6 +163,9 @@ def fill_market_open(
 
     if order.side == "BUY":
         affordable = costs.max_buyable_quantity(cash, price, ctx.commission_rate)
+        budget_qty = _budget_quantity(price, order.budget, ctx)
+        if budget_qty is not None:
+            affordable = min(affordable, budget_qty)
         if affordable <= 0:
             return FillResult("REJECTED_NO_CASH", requested_quantity=qty)
         qty = min(qty, affordable)
@@ -224,6 +247,9 @@ def fill_limit_touch(
             return FillResult("REJECTED_LIMIT_DOWN", requested_quantity=qty)
 
         affordable = costs.max_buyable_quantity(cash, price, ctx.commission_rate)
+        budget_qty = _budget_quantity(price, order.budget, ctx)
+        if budget_qty is not None:
+            affordable = min(affordable, budget_qty)
         if affordable <= 0:
             return FillResult("REJECTED_NO_CASH", requested_quantity=qty)
         qty = min(qty, affordable)
@@ -273,6 +299,9 @@ def fill_at_close(
     price = config.apply_slippage(base, order.side, ctx.slippage_rate, tick, lower, upper)
     if order.side == "BUY":
         affordable = costs.max_buyable_quantity(cash, price, ctx.commission_rate)
+        budget_qty = _budget_quantity(price, order.budget, ctx)
+        if budget_qty is not None:
+            affordable = min(affordable, budget_qty)
         if affordable <= 0:
             return FillResult("REJECTED_NO_CASH", requested_quantity=qty)
         qty = min(qty, affordable)
