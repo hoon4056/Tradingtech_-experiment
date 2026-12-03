@@ -4,7 +4,7 @@
     "window": "IS",
     "mode": "cash_pool",
     "spec_sha256": "e8fa534192afa70f02930f1a9f304fe54fb2c7c44cec6ca74eab6a67f3b2d00d",
-    "engine_commit": "a52088f09cb51f3dc394859e5c9bdb7fa7b6a89f",
+    "engine_commit": "a5d39a4d9263df563c405d917c21a99e5c98e908",
     "data_manifest_sha256": "c30364a4bdc90fa4aa4202ad2be92d855311700011c49e9e03f62b2566210f17",
     "period": [
       "2021-12-01",

@@ -4,7 +4,7 @@
     "window": "FULL",
     "mode": "segmented",
     "spec_sha256": "e8fa534192afa70f02930f1a9f304fe54fb2c7c44cec6ca74eab6a67f3b2d00d",
-    "engine_commit": "a52088f09cb51f3dc394859e5c9bdb7fa7b6a89f",
+    "engine_commit": "a5d39a4d9263df563c405d917c21a99e5c98e908",
     "data_manifest_sha256": "c30364a4bdc90fa4aa4202ad2be92d855311700011c49e9e03f62b2566210f17",
     "period": [
       "2021-12-01",
@@ -100,14 +100,14 @@
   },
   "statistics": {
     "bootstrap_cagr_ci": [
-      NaN,
-      NaN
+      -0.13050372047442393,
+      0.11616408777192713
     ],
     "bootstrap_sharpe_ci": [
-      NaN,
-      NaN
+      -0.8210092118362963,
+      0.9062771317302876
     ],
-    "block_length": 1730,
+    "block_length": 244,
     "monthly": {
       "months": 60,
       "t_stat": 0.024758751075788035,
