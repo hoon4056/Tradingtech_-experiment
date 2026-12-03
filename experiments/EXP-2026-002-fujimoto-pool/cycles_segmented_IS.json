@@ -10,10 +10,10 @@
   {
     "entry_signal_day": "2024-06-03",
     "entry_day": "2024-06-04",
-    "exit_day": "2025-09-18",
-    "slot": 3206017.966666667,
-    "buy_amount": 2857927.0,
-    "sell_amount": 4724624.0
+    "exit_day": "2025-09-19",
+    "slot": 2890234.8333333335,
+    "buy_amount": 2516277.0,
+    "sell_amount": 4150146.0
   },
   {
     "entry_signal_day": "2021-11-30",
@@ -27,9 +27,9 @@
     "entry_signal_day": "2025-05-23",
     "entry_day": "2025-05-26",
     "exit_day": "2025-10-28",
-    "slot": 2983758.3333333335,
-    "buy_amount": 1928539.0,
-    "sell_amount": 3139316.0
+    "slot": 2706534.033333333,
+    "buy_amount": 1757113.0,
+    "sell_amount": 2841907.0
   },
   {
     "entry_signal_day": "2021-11-30",
@@ -51,9 +51,9 @@
     "entry_signal_day": "2023-03-30",
     "entry_day": "2023-03-31",
     "exit_day": "2023-07-25",
-    "slot": 3148300.1333333333,
-    "buy_amount": 1971295.0,
-    "sell_amount": 3377724.0
+    "slot": 2887901.3666666667,
+    "buy_amount": 1752262.0,
+    "sell_amount": 2940665.0
   },
   {
     "entry_signal_day": "2021-11-30",
@@ -75,7 +75,7 @@
     "entry_signal_day": "2023-02-23",
     "entry_day": "2023-02-24",
     "exit_day": "2023-03-23",
-    "slot": 2993201.3,
+    "slot": 2814544.966666667,
     "buy_amount": 1725758.0,
     "sell_amount": 2952142.0
   },
@@ -83,16 +83,8 @@
     "entry_signal_day": "2023-03-30",
     "entry_day": "2023-03-31",
     "exit_day": "2023-07-06",
-    "slot": 3148300.1333333333,
-    "buy_amount": 1934290.0,
-    "sell_amount": 3402669.0
-  },
-  {
-    "entry_signal_day": "2021-11-30",
-    "entry_day": "2021-12-01",
-    "exit_day": "2025-03-26",
-    "slot": 3333333.3333333335,
-    "buy_amount": 3318646.0,
-    "sell_amount": 5715617.0
+    "slot": 2887901.3666666667,
+    "buy_amount": 1450717.0,
+    "sell_amount": 2702178.0
   }
 ]

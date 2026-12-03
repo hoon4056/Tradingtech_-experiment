@@ -487,7 +487,7 @@ def _avg_holding(trades: pd.DataFrame) -> float:
 def _bootstrap(daily: pd.DataFrame, dates: list[date], avg_holding: float = 60.0) -> dict:
     eq = daily["equity"].astype(float).tolist()
     rets = M.daily_returns(eq)
-    block = M.dynamic_block_length(avg_holding)
+    block = min(M.dynamic_block_length(avg_holding), max(20, len(rets) // 5))
     lo, hi = M.bootstrap_ci(rets, M.cagr_from_returns, n_boot=2000, block=block)
     s_lo, s_hi = M.bootstrap_ci(rets, lambda r: float(np.mean(r) / np.std(r) * np.sqrt(252)) if np.std(r) else 0.0,
                                 n_boot=1000, block=block)

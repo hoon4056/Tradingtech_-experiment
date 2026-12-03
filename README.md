@@ -11,19 +11,21 @@
 
 | 항목 | 값 |
 |---|---|
-| 방법론 | v1.0.1 (2026-12-03, 보고 규격 개정 — 논문형 해설 리포트 의무화) |
+| 방법론 | v1.0.2 (2026-12-03, 해설 리포트에 핵심 요약·목차 필수, 본문 4,000~7,000자) |
 | 진행 중 실험 | 없음 |
 | 1호 실험 | EXP-2026-001 후지모토 시게루 분할 매수·매도 — **기각**(§8.1 조건 1·3·7 미달) · [해설 리포트](experiments/EXP-2026-001-fujimoto-split/research_report.md) · [기술 보고서](experiments/EXP-2026-001-fujimoto-split/report.md) |
 | 1호 변형 | EXP-2026-001R 재진입 허용 — **기각** · 같은 해설 리포트 9·10장 |
-| 엔진 | `engine/` (단위 테스트 54개 통과) |
+| 2호 실험 | EXP-2026-002 후지모토 분할매매 — 공용 현금풀·30종목 — **기각**(IS CAGR −1.76% < B&H −0.01%) · [해설 리포트](experiments/EXP-2026-002-fujimoto-pool/research_report.md) · [기술 보고서](experiments/EXP-2026-002-fujimoto-pool/report.md) |
+| 엔진 | `engine/` (단위 테스트 64개 통과 — 단일 종목 54 + 포트폴리오 10) |
 
 ## 읽는 순서
 
 숫자와 용어가 낯설다면 **해설 리포트**부터 읽으세요. 실험 하나를 논문 한 편처럼 배경부터 결론까지 줄글로 풀어 쓴 글입니다.
 
-1. [EXP-2026-001 해설 리포트](experiments/EXP-2026-001-fujimoto-split/research_report.md) — 후지모토 기법을 왜 시험했고, 왜 4년 동안 연 6.89%에 그쳤는지
-2. [EXP-2026-001 기술 보고서](experiments/EXP-2026-001-fujimoto-split/report.md) — 표·수치·감사 기록의 원장
-3. [방법론](METHODOLOGY.md) — 모든 실험이 따르는 규칙(헌장)
+1. [EXP-2026-002 해설 리포트](experiments/EXP-2026-002-fujimoto-pool/research_report.md) — 30종목·공용 현금풀로 넓혀도 왜 지수를 못 이겼는지 (요약·목차 포함)
+2. [EXP-2026-001 해설 리포트](experiments/EXP-2026-001-fujimoto-split/research_report.md) — 후지모토 기법을 7종목에 적용한 첫 기록
+3. [EXP-2026-002 기술 보고서](experiments/EXP-2026-002-fujimoto-pool/report.md) · [EXP-2026-001 기술 보고서](experiments/EXP-2026-001-fujimoto-split/report.md) — 표·수치·감사 기록의 원장
+4. [방법론](METHODOLOGY.md) — 모든 실험이 따르는 규칙(헌장)
 
 ## 구조
 

@@ -1,0 +1,90 @@
+[
+  {
+    "entry_signal_day": "2021-11-30",
+    "entry_day": "2021-12-01",
+    "exit_day": "2024-05-29",
+    "slot": 5000000.0,
+    "buy_amount": 4511775.0,
+    "sell_amount": 7329281.0
+  },
+  {
+    "entry_signal_day": "2024-06-05",
+    "entry_day": "2024-06-07",
+    "exit_day": "2025-09-24",
+    "slot": 4030801.75,
+    "buy_amount": 3810570.0,
+    "sell_amount": 6322553.0
+  },
+  {
+    "entry_signal_day": "2021-11-30",
+    "entry_day": "2021-12-01",
+    "exit_day": "2025-05-21",
+    "slot": 5000000.0,
+    "buy_amount": 3269239.0,
+    "sell_amount": 5290287.0
+  },
+  {
+    "entry_signal_day": "2025-05-28",
+    "entry_day": "2025-05-29",
+    "exit_day": "2025-10-15",
+    "slot": 3627187.05,
+    "buy_amount": 2329049.0,
+    "sell_amount": 3784651.0
+  },
+  {
+    "entry_signal_day": "2021-11-30",
+    "entry_day": "2021-12-01",
+    "exit_day": "2023-07-21",
+    "slot": 5000000.0,
+    "buy_amount": 3204480.0,
+    "sell_amount": 5343491.0
+  },
+  {
+    "entry_signal_day": "2021-11-30",
+    "entry_day": "2021-12-01",
+    "exit_day": "2023-03-23",
+    "slot": 5000000.0,
+    "buy_amount": 3925288.0,
+    "sell_amount": 6418374.0
+  },
+  {
+    "entry_signal_day": "2023-03-30",
+    "entry_day": "2023-03-31",
+    "exit_day": "2023-07-25",
+    "slot": 4035748.45,
+    "buy_amount": 2409361.0,
+    "sell_amount": 3946499.0
+  },
+  {
+    "entry_signal_day": "2021-11-30",
+    "entry_day": "2021-12-01",
+    "exit_day": "2024-01-29",
+    "slot": 5000000.0,
+    "buy_amount": 3721857.0,
+    "sell_amount": 6009609.0
+  },
+  {
+    "entry_signal_day": "2021-11-30",
+    "entry_day": "2021-12-01",
+    "exit_day": "2023-02-16",
+    "slot": 5000000.0,
+    "buy_amount": 3970995.0,
+    "sell_amount": 6440291.0
+  },
+  {
+    "entry_signal_day": "2023-02-23",
+    "entry_day": "2023-02-24",
+    "exit_day": "2023-03-23",
+    "slot": 3871573.8,
+    "buy_amount": 2465369.0,
+    "sell_amount": 4108650.0
+  },
+  {
+    "entry_signal_day": "2023-03-30",
+    "entry_day": "2023-03-31",
+    "exit_day": "2023-07-06",
+    "slot": 4035748.45,
+    "buy_amount": 2417862.0,
+    "sell_amount": 4054266.0
+  }
+]

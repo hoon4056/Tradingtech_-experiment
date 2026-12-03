@@ -1,0 +1,82 @@
+[
+  {
+    "entry_signal_day": "2025-11-28",
+    "entry_day": "2025-12-01",
+    "exit_day": "2026-02-25",
+    "slot": 3333333.3333333335,
+    "buy_amount": 2144421.0,
+    "sell_amount": 3554248.0
+  },
+  {
+    "entry_signal_day": "2026-03-05",
+    "entry_day": "2026-03-06",
+    "exit_day": "2026-06-19",
+    "slot": 3612788.966666667,
+    "buy_amount": 2234735.0,
+    "sell_amount": 3753917.0
+  },
+  {
+    "entry_signal_day": "2025-11-28",
+    "entry_day": "2025-12-01",
+    "exit_day": "2026-02-26",
+    "slot": 3333333.3333333335,
+    "buy_amount": 1629244.0,
+    "sell_amount": 3043444.0
+  },
+  {
+    "entry_signal_day": "2026-03-06",
+    "entry_day": "2026-03-09",
+    "exit_day": "2026-05-11",
+    "slot": 3656202.8,
+    "buy_amount": 1704255.0,
+    "sell_amount": 3656123.0
+  },
+  {
+    "entry_signal_day": "2025-11-28",
+    "entry_day": "2025-12-01",
+    "exit_day": "2026-04-21",
+    "slot": 3333333.3333333335,
+    "buy_amount": 2114317.0,
+    "sell_amount": 3617209.0
+  },
+  {
+    "entry_signal_day": "2025-11-28",
+    "entry_day": "2025-12-01",
+    "exit_day": "2026-01-21",
+    "slot": 3333333.3333333335,
+    "buy_amount": 2092313.0,
+    "sell_amount": 3516928.0
+  },
+  {
+    "entry_signal_day": "2025-11-28",
+    "entry_day": "2025-12-01",
+    "exit_day": "2026-05-12",
+    "slot": 3333333.3333333335,
+    "buy_amount": 2147822.0,
+    "sell_amount": 3527904.0
+  },
+  {
+    "entry_signal_day": "2026-05-19",
+    "entry_day": "2026-05-20",
+    "exit_day": "2026-06-01",
+    "slot": 3698336.8333333335,
+    "buy_amount": 2275541.0,
+    "sell_amount": 3940515.0
+  },
+  {
+    "entry_signal_day": "2025-11-28",
+    "entry_day": "2025-12-01",
+    "exit_day": "2026-04-01",
+    "slot": 3333333.3333333335,
+    "buy_amount": 2147922.0,
+    "sell_amount": 3498716.0
+  },
+  {
+    "entry_signal_day": "2025-11-28",
+    "entry_day": "2025-12-01",
+    "exit_day": "2026-01-29",
+    "slot": 3333333.3333333335,
+    "buy_amount": 2085912.0,
+    "sell_amount": 3403614.0
+  }
+]

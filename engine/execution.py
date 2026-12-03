@@ -107,6 +107,14 @@ class Position:
             self.average_price = 0.0
 
 
+def _clamp_to_bar(price: int, bar: Bar) -> int:
+    """슬리피지·호가 반올림이 당일 실제 거래 범위를 벗어나지 않게 한다(검증 §7-6)."""
+    low, high = int(bar.low), int(bar.high)
+    if high >= low:
+        price = min(max(price, low), high)
+    return price
+
+
 def _bands(bar: Bar, ctx: ExecutionContext) -> tuple[int, int]:
     prev = bar.prev_close if bar.prev_close is not None else bar.open
     tick = config.tick_size(prev, ctx.market, bar.date, ctx.instrument)
@@ -159,7 +167,7 @@ def fill_market_open(
         if base <= lower or _is_locked(bar, lower):
             return FillResult("REJECTED_LIMIT_DOWN", requested_quantity=qty)
 
-    price = config.apply_slippage(base, order.side, ctx.slippage_rate, tick, lower, upper)
+    price = _clamp_to_bar(config.apply_slippage(base, order.side, ctx.slippage_rate, tick, lower, upper), bar)
 
     if order.side == "BUY":
         affordable = costs.max_buyable_quantity(cash, price, ctx.commission_rate)
@@ -236,7 +244,8 @@ def fill_limit_touch(
 
     if order.side == "BUY":
         if bar.open <= limit:
-            price = min(limit, config.apply_slippage(bar.open, "BUY", ctx.slippage_rate, tick, lower, upper))
+            price = min(limit, _clamp_to_bar(
+                config.apply_slippage(bar.open, "BUY", ctx.slippage_rate, tick, lower, upper), bar))
         elif bar.low < limit:
             price = config.round_to_tick(limit, tick, "nearest")
         else:
@@ -259,7 +268,8 @@ def fill_limit_touch(
         return FillResult("FILLED", fill, requested_quantity=order.quantity)
 
     if bar.open >= limit:
-        price = max(limit, config.apply_slippage(bar.open, "SELL", ctx.slippage_rate, tick, lower, upper))
+        price = max(limit, _clamp_to_bar(
+            config.apply_slippage(bar.open, "SELL", ctx.slippage_rate, tick, lower, upper), bar))
     elif bar.high > limit:
         price = config.round_to_tick(limit, tick, "nearest")
     else:
@@ -296,7 +306,7 @@ def fill_at_close(
         return FillResult("REJECTED_LIMIT_UP", requested_quantity=qty)
     if order.side == "SELL" and (base <= lower or _is_locked(bar, lower)):
         return FillResult("REJECTED_LIMIT_DOWN", requested_quantity=qty)
-    price = config.apply_slippage(base, order.side, ctx.slippage_rate, tick, lower, upper)
+    price = _clamp_to_bar(config.apply_slippage(base, order.side, ctx.slippage_rate, tick, lower, upper), bar)
     if order.side == "BUY":
         affordable = costs.max_buyable_quantity(cash, price, ctx.commission_rate)
         budget_qty = _budget_quantity(price, order.budget, ctx)

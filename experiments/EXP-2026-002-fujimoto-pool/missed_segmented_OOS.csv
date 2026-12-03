@@ -1,0 +1,2 @@
+date,ticker,reason,order
+2026-07-10,028300,REJECTED_LIMIT_DOWN,"Order(side='BUY', quantity=1000000000, order_type='LIMIT', limit_price=40250, reason='ADD_15', created_on=datetime.date(2026, 7, 9), validity='DAY', budget=333333.3333333334, qty_pct=None, min_lot_value=333333.3333333334)"

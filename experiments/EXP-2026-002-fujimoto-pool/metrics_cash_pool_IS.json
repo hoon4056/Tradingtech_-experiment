@@ -3,9 +3,9 @@
     "exp_id": "EXP-2026-002",
     "window": "IS",
     "mode": "cash_pool",
-    "spec_sha256": "",
-    "engine_commit": "",
-    "data_manifest_sha256": "",
+    "spec_sha256": "e8fa534192afa70f02930f1a9f304fe54fb2c7c44cec6ca74eab6a67f3b2d00d",
+    "engine_commit": "a52088f09cb51f3dc394859e5c9bdb7fa7b6a89f",
+    "data_manifest_sha256": "c30364a4bdc90fa4aa4202ad2be92d855311700011c49e9e03f62b2566210f17",
     "period": [
       "2021-12-01",
       "2025-11-30"
@@ -69,13 +69,13 @@
   "benchmark": {
     "index_cagr": 0.05297276759261038,
     "index_mdd": -0.3115390862824008,
-    "bh_cagr": -0.00018242197338480537,
+    "bh_cagr": -0.00010091336835937881,
     "bh_mdd": -0.47046845648475333,
-    "bh_alpha": -0.017463059597538577,
-    "bh_alpha_capm": -0.025486151163944766,
-    "bh_sharpe": 0.13685041889421942,
-    "bh_vol": 0.27613225605385017,
-    "bh_calmar": -0.0003877453862642058,
+    "bh_alpha": -0.017544568202564004,
+    "bh_alpha_capm": -0.02552345622906494,
+    "bh_sharpe": 0.13715340608239543,
+    "bh_vol": 0.27613045078732645,
+    "bh_calmar": -0.00021449550329767782,
     "index_sharpe": 0.3691141508235314,
     "index_vol": 0.1965065451131611,
     "index_calmar": 0.17003570314317532
@@ -100,14 +100,14 @@
   },
   "statistics": {
     "bootstrap_cagr_ci": [
-      NaN,
-      NaN
+      -0.12375604026354212,
+      0.09454310423293583
     ],
     "bootstrap_sharpe_ci": [
-      NaN,
-      NaN
+      -0.8010203925801647,
+      0.7827816573577335
     ],
-    "block_length": 1275,
+    "block_length": 195,
     "monthly": {
       "months": 48,
       "t_stat": -0.037427946630014704,
