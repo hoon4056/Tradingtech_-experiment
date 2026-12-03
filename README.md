@@ -2,7 +2,8 @@
 
 한국 증시(KOSPI·KOSDAQ)에서 실존하는 주식 매매기법을 **원형 그대로** 백테스트하고, 통과한 기법만 실시간 포워드 테스트로 승격해 검증하는 공개 실험실입니다.
 
-- 모든 실험은 [`METHODOLOGY.md`](METHODOLOGY.md)(v1.0)를 따릅니다.
+- 모든 실험은 [`METHODOLOGY.md`](METHODOLOGY.md)(v1.0.1)를 따릅니다.
+- 모든 실험은 결과 원장인 `report.md`와 함께, **논문처럼 줄글로 풀어 쓴 해설 리포트 `research_report.md`**를 남깁니다.
 - 백테스트와 포워드 기록은 코드·데이터 해시·OpenTimestamps로 사후 조작을 차단합니다.
 - 실패한 실험도 [`MASTER_COMPARISON.md`](MASTER_COMPARISON.md)에 남깁니다.
 
@@ -10,11 +11,19 @@
 
 | 항목 | 값 |
 |---|---|
-| 방법론 | v1.0 (2026-12-02) |
+| 방법론 | v1.0.1 (2026-12-03, 보고 규격 개정 — 논문형 해설 리포트 의무화) |
 | 진행 중 실험 | 없음 |
-| 1호 실험 | EXP-2026-001 후지모토 시게루 분할 매수·매도 — **기각**(§8.1 조건 1·3 미달) · [보고서](experiments/EXP-2026-001-fujimoto-split/report.md) |
-| 1호 변형 | EXP-2026-001R 재진입 허용 — **기각** |
+| 1호 실험 | EXP-2026-001 후지모토 시게루 분할 매수·매도 — **기각**(§8.1 조건 1·3·7 미달) · [해설 리포트](experiments/EXP-2026-001-fujimoto-split/research_report.md) · [기술 보고서](experiments/EXP-2026-001-fujimoto-split/report.md) |
+| 1호 변형 | EXP-2026-001R 재진입 허용 — **기각** · 같은 해설 리포트 9·10장 |
 | 엔진 | `engine/` (단위 테스트 54개 통과) |
+
+## 읽는 순서
+
+숫자와 용어가 낯설다면 **해설 리포트**부터 읽으세요. 실험 하나를 논문 한 편처럼 배경부터 결론까지 줄글로 풀어 쓴 글입니다.
+
+1. [EXP-2026-001 해설 리포트](experiments/EXP-2026-001-fujimoto-split/research_report.md) — 후지모토 기법을 왜 시험했고, 왜 4년 동안 연 6.89%에 그쳤는지
+2. [EXP-2026-001 기술 보고서](experiments/EXP-2026-001-fujimoto-split/report.md) — 표·수치·감사 기록의 원장
+3. [방법론](METHODOLOGY.md) — 모든 실험이 따르는 규칙(헌장)
 
 ## 구조
 
@@ -22,10 +31,10 @@
 METHODOLOGY.md          실험 헌장
 MASTER_COMPARISON.md    모든 실험의 단일 비교표
 AUDIT.md                방법론 감사 기록(제미나이 Pro 3회)
-templates/              실험 설계서·보고서·노트북 템플릿
+templates/              실험 설계서·기술 보고서·해설 리포트·노트북 템플릿
 engine/                 공통 비용·체결·지표·데이터 엔진
 tests/                  엔진 단위 테스트
-experiments/{EXP-ID}/   실험별 설계서·로그·지표·보고서
+experiments/{EXP-ID}/   실험별 설계서·로그·지표·기술 보고서(report.md)·해설 리포트(research_report.md)
 forward/{EXP-ID}/       포워드 테스트 일별 기록
 docs/                   데이터 사전·지표 정의
 ```
@@ -47,7 +56,7 @@ python3 -c "from engine.data import fetch_ohlcv; print(fetch_ohlcv('005930','202
 2. `python3 -c "from engine.ledger import freeze_spec; print(freeze_spec('experiments/EXP-YYYY-NNN-slug/spec.md'))"`로 스펙을 동결한다.
 3. 데이터 스냅샷·매니페스트를 만든다.
 4. 백테스트를 실행하고 `trade_log.csv`·`daily_equity.csv`·`metrics.json`을 만든다.
-5. `report.md`를 쓰고 `MASTER_COMPARISON.md`에 1행을 추가한다.
+5. `report.md`(기술 보고서)와 `research_report.md`(논문형 줄글 해설)를 함께 쓰고 `MASTER_COMPARISON.md`에 1행을 추가한다.
 6. 봉인 OOS를 1회만 열어 승격 여부를 판정한다.
 
 ## 비용·체결 기준 요약
