@@ -2,7 +2,7 @@
 
 한국 증시(KOSPI·KOSDAQ)에서 실존하는 주식 매매기법을 **원형 그대로** 백테스트하고, 통과한 기법만 실시간 포워드 테스트로 승격해 검증하는 공개 실험실입니다.
 
-- 모든 실험은 [`METHODOLOGY.md`](METHODOLOGY.md)(v1.0.1)를 따릅니다.
+- 모든 실험은 [`METHODOLOGY.md`](METHODOLOGY.md)(v1.0.2)를 따릅니다.
 - 모든 실험은 결과 원장인 `report.md`와 함께, **논문처럼 줄글로 풀어 쓴 해설 리포트 `research_report.md`**를 남깁니다.
 - 백테스트와 포워드 기록은 코드·데이터 해시·OpenTimestamps로 사후 조작을 차단합니다.
 - 실패한 실험도 [`MASTER_COMPARISON.md`](MASTER_COMPARISON.md)에 남깁니다.
@@ -17,7 +17,7 @@
 | 1호 변형 | EXP-2026-001R 재진입 허용 — **기각** · 같은 해설 리포트 9·10장 |
 | 2호 실험 | EXP-2026-002 후지모토 분할매매 — 공용 현금풀·30종목 — **기각**(IS CAGR −1.76% < B&H −0.01%) · [해설 리포트](experiments/EXP-2026-002-fujimoto-pool/research_report.md) · [기술 보고서](experiments/EXP-2026-002-fujimoto-pool/report.md) |
 | 3호 실험 | EXP-2026-003 래리 윌리엄스 변동성 돌파(K=0.5)·30종목 — **기각**(IS CAGR −23.61% < B&H −0.01%, 원인은 비용: 신호 +0.10%/거래 vs 비용 0.52%/거래) · [해설 리포트](experiments/EXP-2026-003-williams-breakout/research_report.md) · [기술 보고서](experiments/EXP-2026-003-williams-breakout/report.md) |
-| 엔진 | `engine/` (단위 테스트 75개 통과 — 단일 종목 54 + 포트폴리오 10 + 매수 스톱·변동성 돌파 11) |
+| 엔진 | `engine/` (단위 테스트 76개 통과 — 단일 종목 54 + 포트폴리오 10 + 매수 스톱·변동성 돌파 11 + 스키마 1) |
 
 ## 읽는 순서
 
