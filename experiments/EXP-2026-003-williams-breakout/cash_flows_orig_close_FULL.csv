@@ -1,0 +1,3 @@
+date,ticker,type,amount,tax_withheld,note
+2023-04-05,247540,DIVIDEND,5259,957,배당 지급(세후)
+2026-06-01,247540,DIVIDEND,1173,213,배당 지급(세후)

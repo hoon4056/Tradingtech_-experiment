@@ -1,0 +1,1214 @@
+{
+  "primary_IS": {
+    "variant": "primary",
+    "window": "IS",
+    "trades": 9165,
+    "gross_mean_pct": -0.0015933761459816617,
+    "gross_median_pct": -0.004076086956521739,
+    "net_mean_pct": -0.006586814148795552,
+    "net_median_pct": -0.008866085834140044,
+    "gross_win_rate": 0.4032733224222586,
+    "net_win_rate": 0.3292962356792144,
+    "gross_pf": 0.8210820877951983,
+    "net_pf": 0.5060377783794873,
+    "gross_payoff": 1.2149615633527975,
+    "net_payoff": 1.030687284194403,
+    "cost_pct_mean": 0.00499343800281389,
+    "cost_lines": {
+      "buy_commission": 2321803.0,
+      "sell_commission": 2317006.0,
+      "tax": 30972566.0,
+      "buy_slippage": 21768745.0,
+      "sell_slippage": 23485040.0
+    },
+    "total_cost": 80865160.0,
+    "nominal_slippage": 15491944.4875,
+    "realized_slippage": 45253785.0,
+    "tick_rounding_excess": 29761840.5125,
+    "buy_slippage_median_pct": 0.0012804097311139564,
+    "gross_return_buckets": {
+      "<=-3%": 0.10234588106928533,
+      "-3~-1%": 0.268303327877796,
+      "-1~0%": 0.2260774686306601,
+      "0~1%": 0.1474086197490453,
+      "1~3%": 0.15384615384615385,
+      ">3%": 0.10201854882705946
+    },
+    "best_trades": [
+      {
+        "name": "한국비엔씨",
+        "entry_date": "2021-12-15",
+        "exit_date": "2021-12-16",
+        "gross_return": 0.32917705735660846,
+        "net_return": 0.3207833541147132,
+        "net_pnl": 1029073.0
+      },
+      {
+        "name": "한국비엔씨",
+        "entry_date": "2022-07-11",
+        "exit_date": "2022-07-12",
+        "gross_return": 0.30804077010192527,
+        "net_return": 0.2978919329320795,
+        "net_pnl": 702313.0
+      },
+      {
+        "name": "신풍제약",
+        "entry_date": "2023-07-27",
+        "exit_date": "2023-07-28",
+        "gross_return": 0.35306122448979593,
+        "net_return": 0.348642266824085,
+        "net_pnl": 620130.0
+      }
+    ],
+    "worst_trades": [
+      {
+        "name": "HLB",
+        "entry_date": "2024-05-16",
+        "exit_date": "2024-05-21",
+        "gross_return": -0.5389546351084813,
+        "net_return": -0.5414821076359538,
+        "net_pnl": -768688.0
+      },
+      {
+        "name": "에코프로",
+        "entry_date": "2022-01-26",
+        "exit_date": "2022-01-27",
+        "gross_return": -0.24603174603174602,
+        "net_return": -0.250296118447379,
+        "net_pnl": -750588.0
+      },
+      {
+        "name": "위메이드",
+        "entry_date": "2022-02-10",
+        "exit_date": "2022-02-11",
+        "gross_return": -0.22084942084942086,
+        "net_return": -0.22445224106093672,
+        "net_pnl": -668531.0
+      }
+    ],
+    "by_year": {
+      "2021": {
+        "trades": 202.0,
+        "gross": -1905300.0,
+        "costs": 3904839.0,
+        "net": -5810139.0
+      },
+      "2022": {
+        "trades": 2286.0,
+        "gross": -24260115.0,
+        "costs": 33845867.0,
+        "net": -58105982.0
+      },
+      "2023": {
+        "trades": 2309.0,
+        "gross": -959955.0,
+        "costs": 18941843.0,
+        "net": -19901798.0
+      },
+      "2024": {
+        "trades": 2270.0,
+        "gross": -5232945.0,
+        "costs": 13790176.0,
+        "net": -19023121.0
+      },
+      "2025": {
+        "trades": 2098.0,
+        "gross": 726690.0,
+        "costs": 10382435.0,
+        "net": -9655745.0
+      }
+    },
+    "by_market": {
+      "KOSDAQ": {
+        "trades": 3129,
+        "gross": -12884845.0,
+        "net": -40355890.0
+      },
+      "KOSPI": {
+        "trades": 6036,
+        "gross": -18746780.0,
+        "net": -72140895.0
+      }
+    },
+    "worst_tickers": [
+      {
+        "name": "다날",
+        "trades": 318,
+        "gross": -4375635,
+        "net": -7476810.0,
+        "avg_gross_return": -0.00684499557931795
+      },
+      {
+        "name": "덱스터",
+        "trades": 322,
+        "gross": -3139690,
+        "net": -6305336.0,
+        "avg_gross_return": -0.005044203468585997
+      },
+      {
+        "name": "씨젠",
+        "trades": 324,
+        "gross": -2944150,
+        "net": -6074663.0,
+        "avg_gross_return": -0.004516779175980043
+      },
+      {
+        "name": "펄어비스",
+        "trades": 304,
+        "gross": -2757600,
+        "net": -5237357.0,
+        "avg_gross_return": -0.004827938653981376
+      },
+      {
+        "name": "하이브",
+        "trades": 306,
+        "gross": -1884800,
+        "net": -4880723.0,
+        "avg_gross_return": -0.0035977367688368052
+      }
+    ],
+    "best_tickers": [
+      {
+        "name": "LG화학",
+        "trades": 300,
+        "gross": -408500,
+        "net": -2742503.0,
+        "avg_gross_return": -0.0016997820170083406
+      },
+      {
+        "name": "두산에너빌리티",
+        "trades": 306,
+        "gross": 636690,
+        "net": -2232970.0,
+        "avg_gross_return": 0.003297241066702131
+      },
+      {
+        "name": "엘앤에프",
+        "trades": 294,
+        "gross": 1976750,
+        "net": -649816.0,
+        "avg_gross_return": 0.004527054862704007
+      },
+      {
+        "name": "에코프로비엠",
+        "trades": 303,
+        "gross": 2252500,
+        "net": 46605.0,
+        "avg_gross_return": 0.00397059720719851
+      },
+      {
+        "name": "에코프로",
+        "trades": 303,
+        "gross": 2357900,
+        "net": 55585.0,
+        "avg_gross_return": 0.0020366905212331164
+      }
+    ],
+    "days_held_median": 1.0
+  },
+  "primary_OOS": {
+    "variant": "primary",
+    "window": "OOS",
+    "trades": 2195,
+    "gross_mean_pct": -0.0013421486469382725,
+    "gross_median_pct": -0.00399400898652022,
+    "net_mean_pct": -0.0062192154020637765,
+    "net_median_pct": -0.009159529257927427,
+    "gross_win_rate": 0.42779043280182233,
+    "net_win_rate": 0.36719817767653756,
+    "gross_pf": 0.9563614401208111,
+    "net_pf": 0.6834441828013145,
+    "gross_payoff": 1.2792225439741625,
+    "net_payoff": 1.177796488723357,
+    "cost_pct_mean": 0.004877066755125505,
+    "cost_lines": {
+      "buy_commission": 997918.9331959602,
+      "sell_commission": 994882.0,
+      "tax": 13039374.0,
+      "buy_slippage": 8160280.418100699,
+      "sell_slippage": 8490368.0
+    },
+    "total_cost": 31682823.35129666,
+    "nominal_slippage": 6641719.252,
+    "realized_slippage": 16650648.4181007,
+    "tick_rounding_excess": 10008929.1661007,
+    "buy_slippage_median_pct": 0.0011750881316098707,
+    "gross_return_buckets": {
+      "<=-3%": 0.17403189066059224,
+      "-3~-1%": 0.23143507972665148,
+      "-1~0%": 0.16674259681093395,
+      "0~1%": 0.12209567198177676,
+      "1~3%": 0.1562642369020501,
+      ">3%": 0.14943052391799544
+    },
+    "best_trades": [
+      {
+        "name": "다날",
+        "entry_date": "2026-04-06",
+        "exit_date": "2026-04-07",
+        "gross_return": 0.38524590163934425,
+        "net_return": 0.37883958294077,
+        "net_pnl": 1206301.0
+      },
+      {
+        "name": "한국비엔씨",
+        "entry_date": "2026-09-28",
+        "exit_date": "2026-09-29",
+        "gross_return": 0.3211009174311927,
+        "net_return": 0.3144415148011678,
+        "net_pnl": 945109.0
+      },
+      {
+        "name": "HLB",
+        "entry_date": "2026-07-15",
+        "exit_date": "2026-07-16",
+        "gross_return": 0.2472952086553323,
+        "net_return": 0.24137287082330822,
+        "net_pnl": 757416.0
+      }
+    ],
+    "worst_trades": [
+      {
+        "name": "HLB",
+        "entry_date": "2026-07-09",
+        "exit_date": "2026-07-13",
+        "gross_return": -0.43159922928709055,
+        "net_return": -0.4358611473677668,
+        "net_pnl": -1402514.0
+      },
+      {
+        "name": "LG전자",
+        "entry_date": "2026-06-02",
+        "exit_date": "2026-06-04",
+        "gross_return": -0.17721518987341772,
+        "net_return": -0.18143514713134967,
+        "net_pnl": -551835.0
+      },
+      {
+        "name": "엘앤에프",
+        "entry_date": "2026-03-03",
+        "exit_date": "2026-03-04",
+        "gross_return": -0.14251012145748987,
+        "net_return": -0.14612235717498875,
+        "net_pnl": -487245.0
+      }
+    ],
+    "by_year": {
+      "2025": {
+        "trades": 175.0,
+        "gross": -2406130.0,
+        "costs": 2356984.5505560916,
+        "net": -4763114.550556092
+      },
+      "2026": {
+        "trades": 2020.0,
+        "gross": -1723432.0,
+        "costs": 29325838.800740566,
+        "net": -31049270.800740566
+      }
+    },
+    "by_market": {
+      "KOSDAQ": {
+        "trades": 747,
+        "gross": -5545302.0,
+        "net": -16013177.351296658
+      },
+      "KOSPI": {
+        "trades": 1448,
+        "gross": 1415740.0,
+        "net": -19799208.0
+      }
+    },
+    "worst_tickers": [
+      {
+        "name": "다날",
+        "trades": 78,
+        "gross": -2509980,
+        "net": -3678373.0,
+        "avg_gross_return": -0.01004646971877169
+      },
+      {
+        "name": "NAVER",
+        "trades": 71,
+        "gross": -2073200,
+        "net": -3284877.0,
+        "avg_gross_return": -0.009620704372517937
+      },
+      {
+        "name": "HMM",
+        "trades": 78,
+        "gross": -1557820,
+        "net": -2952078.0,
+        "avg_gross_return": -0.006312434508236823
+      },
+      {
+        "name": "위메이드",
+        "trades": 70,
+        "gross": -1561710,
+        "net": -2581820.0,
+        "avg_gross_return": -0.007106342018232982
+      },
+      {
+        "name": "카카오",
+        "trades": 73,
+        "gross": -1291800,
+        "net": -2459605.0,
+        "avg_gross_return": -0.005859884812312838
+      }
+    ],
+    "best_tickers": [
+      {
+        "name": "엘앤에프",
+        "trades": 72,
+        "gross": 1167400,
+        "net": 233720.0,
+        "avg_gross_return": 0.005136962778185881
+      },
+      {
+        "name": "SK하이닉스",
+        "trades": 79,
+        "gross": 1478000,
+        "net": 656642.0,
+        "avg_gross_return": 0.006970600994599502
+      },
+      {
+        "name": "삼성SDI",
+        "trades": 67,
+        "gross": 1875000,
+        "net": 871375.0,
+        "avg_gross_return": 0.009202185168926439
+      },
+      {
+        "name": "에코프로",
+        "trades": 69,
+        "gross": 2042900,
+        "net": 1157240.0,
+        "avg_gross_return": 0.009511091183953584
+      },
+      {
+        "name": "LG전자",
+        "trades": 74,
+        "gross": 2342800,
+        "net": 1317314.0,
+        "avg_gross_return": 0.009506702242747583
+      }
+    ],
+    "days_held_median": 1.0
+  },
+  "primary_FULL": {
+    "variant": "primary",
+    "window": "FULL",
+    "trades": 11312,
+    "gross_mean_pct": -0.0015696089282853216,
+    "gross_median_pct": -0.004073321632942009,
+    "net_mean_pct": -0.00652895994768244,
+    "net_median_pct": -0.008880893187524778,
+    "gross_win_rate": 0.4073550212164074,
+    "net_win_rate": 0.33601485148514854,
+    "gross_pf": 0.840318126120326,
+    "net_pf": 0.5297418664600784,
+    "gross_payoff": 1.2225461626542242,
+    "net_payoff": 1.0468011467986447,
+    "cost_pct_mean": 0.004959351019397119,
+    "cost_lines": {
+      "buy_commission": 2646564.619060101,
+      "sell_commission": 2640932.0,
+      "tax": 35222508.0,
+      "buy_slippage": 24437604.4181007,
+      "sell_slippage": 26262217.0
+    },
+    "total_cost": 91209826.0371608,
+    "nominal_slippage": 17659178.159,
+    "realized_slippage": 50699821.4181007,
+    "tick_rounding_excess": 33040643.259100698,
+    "buy_slippage_median_pct": 0.0012658227848101266,
+    "gross_return_buckets": {
+      "<=-3%": 0.11571782178217822,
+      "-3~-1%": 0.2613154172560113,
+      "-1~0%": 0.21561173974540312,
+      "0~1%": 0.14268033946251768,
+      "1~3%": 0.15426096181046675,
+      ">3%": 0.11041371994342292
+    },
+    "best_trades": [
+      {
+        "name": "한국비엔씨",
+        "entry_date": "2021-12-15",
+        "exit_date": "2021-12-16",
+        "gross_return": 0.32917705735660846,
+        "net_return": 0.3207833541147132,
+        "net_pnl": 1029073.0
+      },
+      {
+        "name": "한국비엔씨",
+        "entry_date": "2022-07-11",
+        "exit_date": "2022-07-12",
+        "gross_return": 0.30804077010192527,
+        "net_return": 0.2978919329320795,
+        "net_pnl": 702313.0
+      },
+      {
+        "name": "신풍제약",
+        "entry_date": "2023-07-27",
+        "exit_date": "2023-07-28",
+        "gross_return": 0.35306122448979593,
+        "net_return": 0.348642266824085,
+        "net_pnl": 620130.0
+      }
+    ],
+    "worst_trades": [
+      {
+        "name": "HLB",
+        "entry_date": "2024-05-16",
+        "exit_date": "2024-05-21",
+        "gross_return": -0.5389546351084813,
+        "net_return": -0.5414821076359538,
+        "net_pnl": -768688.0
+      },
+      {
+        "name": "에코프로",
+        "entry_date": "2022-01-26",
+        "exit_date": "2022-01-27",
+        "gross_return": -0.24603174603174602,
+        "net_return": -0.250296118447379,
+        "net_pnl": -750588.0
+      },
+      {
+        "name": "위메이드",
+        "entry_date": "2022-02-10",
+        "exit_date": "2022-02-11",
+        "gross_return": -0.22084942084942086,
+        "net_return": -0.22445224106093672,
+        "net_pnl": -668531.0
+      }
+    ],
+    "by_year": {
+      "2021": {
+        "trades": 202.0,
+        "gross": -1905300.0,
+        "costs": 3904839.0,
+        "net": -5810139.0
+      },
+      "2022": {
+        "trades": 2286.0,
+        "gross": -24260115.0,
+        "costs": 33845867.0,
+        "net": -58105982.0
+      },
+      "2023": {
+        "trades": 2309.0,
+        "gross": -959955.0,
+        "costs": 18941843.0,
+        "net": -19901798.0
+      },
+      "2024": {
+        "trades": 2270.0,
+        "gross": -5232945.0,
+        "costs": 13790176.0,
+        "net": -19023121.0
+      },
+      "2025": {
+        "trades": 2276.0,
+        "gross": 3215.0,
+        "costs": 11180640.0,
+        "net": -11177425.0
+      },
+      "2026": {
+        "trades": 1969.0,
+        "gross": -753124.0,
+        "costs": 9546461.037160799,
+        "net": -10299585.037160799
+      }
+    },
+    "by_market": {
+      "KOSDAQ": {
+        "trades": 3873,
+        "gross": -14718044.0,
+        "net": -45823614.0371608
+      },
+      "KOSPI": {
+        "trades": 7439,
+        "gross": -18390180.0,
+        "net": -78494436.0
+      }
+    },
+    "worst_tickers": [
+      {
+        "name": "다날",
+        "trades": 396,
+        "gross": -5163050,
+        "net": -8662392.0,
+        "avg_gross_return": -0.007328125680750578
+      },
+      {
+        "name": "씨젠",
+        "trades": 401,
+        "gross": -3161600,
+        "net": -6754748.0,
+        "avg_gross_return": -0.004228453952585461
+      },
+      {
+        "name": "덱스터",
+        "trades": 396,
+        "gross": -3143399,
+        "net": -6555639.0371608,
+        "avg_gross_return": -0.007962648636088417
+      },
+      {
+        "name": "카카오",
+        "trades": 386,
+        "gross": -2455750,
+        "net": -5699738.0,
+        "avg_gross_return": -0.0034781392943801863
+      },
+      {
+        "name": "NAVER",
+        "trades": 377,
+        "gross": -2473550,
+        "net": -5517735.0,
+        "avg_gross_return": -0.003558687352026907
+      }
+    ],
+    "best_tickers": [
+      {
+        "name": "삼성SDI",
+        "trades": 368,
+        "gross": -435250,
+        "net": -3026558.0,
+        "avg_gross_return": 0.0003370839992869819
+      },
+      {
+        "name": "두산에너빌리티",
+        "trades": 375,
+        "gross": 863390,
+        "net": -2333989.0,
+        "avg_gross_return": 0.0032811080015063615
+      },
+      {
+        "name": "엘앤에프",
+        "trades": 366,
+        "gross": 2385850,
+        "net": -548230.0,
+        "avg_gross_return": 0.004647036747716835
+      },
+      {
+        "name": "에코프로비엠",
+        "trades": 380,
+        "gross": 2231000,
+        "net": -322848.0,
+        "avg_gross_return": 0.0031277549858427954
+      },
+      {
+        "name": "에코프로",
+        "trades": 372,
+        "gross": 3046100,
+        "net": 450231.0,
+        "avg_gross_return": 0.003423071289318364
+      }
+    ],
+    "days_held_median": 1.0
+  },
+  "orig_close_IS": {
+    "variant": "orig_close",
+    "window": "IS",
+    "trades": 12306,
+    "gross_mean_pct": -0.0032514660497175375,
+    "gross_median_pct": -0.005128205128205128,
+    "net_mean_pct": -0.008291310979059203,
+    "net_median_pct": -0.010267689897997829,
+    "gross_win_rate": 0.34519746465138956,
+    "net_win_rate": 0.260279538436535,
+    "gross_pf": 0.6141336798576692,
+    "net_pf": 0.3381298522492572,
+    "gross_payoff": 1.1649456667356632,
+    "net_payoff": 0.9609728520215386,
+    "cost_pct_mean": 0.005039844929341665,
+    "cost_lines": {
+      "buy_commission": 1999661.0,
+      "sell_commission": 1991417.0,
+      "tax": 27844175.0,
+      "buy_slippage": 19782860.0,
+      "sell_slippage": 22109460.0
+    },
+    "total_cost": 73727573.0,
+    "nominal_slippage": 13343301.205,
+    "realized_slippage": 41892320.0,
+    "tick_rounding_excess": 28549018.795,
+    "buy_slippage_median_pct": 0.0012836970474967907,
+    "gross_return_buckets": {
+      "<=-3%": 0.07825450999512433,
+      "-3~-1%": 0.29075247846578905,
+      "-1~0%": 0.28579554688769704,
+      "0~1%": 0.15407118478790835,
+      "1~3%": 0.12522346822688118,
+      ">3%": 0.06590281163660003
+    },
+    "best_trades": [
+      {
+        "name": "한국비엔씨",
+        "entry_date": "2021-12-15",
+        "exit_date": "2021-12-15",
+        "gross_return": 0.2518703241895262,
+        "net_return": 0.24366614713216958,
+        "net_pnl": 781681.0
+      },
+      {
+        "name": "한국비엔씨",
+        "entry_date": "2022-07-11",
+        "exit_date": "2022-07-11",
+        "gross_return": 0.22310305775764439,
+        "net_return": 0.21316169623757392,
+        "net_pnl": 423499.0
+      },
+      {
+        "name": "SK바이오사이언스",
+        "entry_date": "2022-07-05",
+        "exit_date": "2022-07-05",
+        "gross_return": 0.197252208047105,
+        "net_return": 0.18828159702494707,
+        "net_pnl": 364532.0
+      }
+    ],
+    "worst_trades": [
+      {
+        "name": "에코프로",
+        "entry_date": "2022-01-26",
+        "exit_date": "2022-01-26",
+        "gross_return": -0.2947845804988662,
+        "net_return": -0.29892928004535146,
+        "net_pnl": -843698.0
+      },
+      {
+        "name": "위메이드",
+        "entry_date": "2022-02-10",
+        "exit_date": "2022-02-10",
+        "gross_return": -0.1776061776061776,
+        "net_return": -0.18131457988600846,
+        "net_pnl": -493085.0
+      },
+      {
+        "name": "펄어비스",
+        "entry_date": "2022-04-27",
+        "exit_date": "2022-04-27",
+        "gross_return": -0.1757508342602892,
+        "net_return": -0.18014416017797552,
+        "net_pnl": -404874.0
+      }
+    ],
+    "by_year": {
+      "2021": {
+        "trades": 282.0,
+        "gross": -2924700.0,
+        "costs": 5477935.0,
+        "net": -8402635.0
+      },
+      "2022": {
+        "trades": 3168.0,
+        "gross": -36750120.0,
+        "costs": 39841322.0,
+        "net": -76591442.0
+      },
+      "2023": {
+        "trades": 3067.0,
+        "gross": -7582705.0,
+        "costs": 15035291.0,
+        "net": -22617996.0
+      },
+      "2024": {
+        "trades": 3046.0,
+        "gross": -5190070.0,
+        "costs": 8358828.0,
+        "net": -13548898.0
+      },
+      "2025": {
+        "trades": 2743.0,
+        "gross": -2511945.0,
+        "costs": 5014197.0,
+        "net": -7526142.0
+      }
+    },
+    "by_market": {
+      "KOSDAQ": {
+        "trades": 3982,
+        "gross": -21546920.0,
+        "net": -45519948.0
+      },
+      "KOSPI": {
+        "trades": 8324,
+        "gross": -33412620.0,
+        "net": -83167165.0
+      }
+    },
+    "worst_tickers": [
+      {
+        "name": "다날",
+        "trades": 458,
+        "gross": -4503260,
+        "net": -7552429.0,
+        "avg_gross_return": -0.007284200380062604
+      },
+      {
+        "name": "덱스터",
+        "trades": 445,
+        "gross": -3838360,
+        "net": -6869938.0,
+        "avg_gross_return": -0.00618697186683357
+      },
+      {
+        "name": "신풍제약",
+        "trades": 442,
+        "gross": -3705570,
+        "net": -6306677.0,
+        "avg_gross_return": -0.005132364932314342
+      },
+      {
+        "name": "씨젠",
+        "trades": 447,
+        "gross": -2862960,
+        "net": -5655407.0,
+        "avg_gross_return": -0.00514599021452387
+      },
+      {
+        "name": "한국비엔씨",
+        "trades": 445,
+        "gross": -2375230,
+        "net": -5457611.0,
+        "avg_gross_return": -0.0038686055648490345
+      }
+    ],
+    "best_tickers": [
+      {
+        "name": "삼성SDI",
+        "trades": 420,
+        "gross": -1249350,
+        "net": -3253827.0,
+        "avg_gross_return": -0.0019132353507768914
+      },
+      {
+        "name": "에코프로",
+        "trades": 388,
+        "gross": -713250,
+        "net": -2695221.0,
+        "avg_gross_return": -0.00025352312871522236
+      },
+      {
+        "name": "LG화학",
+        "trades": 393,
+        "gross": -813400,
+        "net": -2625995.0,
+        "avg_gross_return": -0.00290723825601154
+      },
+      {
+        "name": "엘앤에프",
+        "trades": 393,
+        "gross": 66450,
+        "net": -2302165.0,
+        "avg_gross_return": 0.0018599067787723822
+      },
+      {
+        "name": "에코프로비엠",
+        "trades": 62,
+        "gross": 91900,
+        "net": -466034.0,
+        "avg_gross_return": 0.0007050323363133159
+      }
+    ],
+    "days_held_median": 0.0
+  },
+  "orig_close_OOS": {
+    "variant": "orig_close",
+    "window": "OOS",
+    "trades": 3036,
+    "gross_mean_pct": -0.002671285246378038,
+    "gross_median_pct": -0.0047380971781777305,
+    "net_mean_pct": -0.0074707057954347105,
+    "net_median_pct": -0.009729573605247805,
+    "gross_win_rate": 0.39031620553359686,
+    "net_win_rate": 0.3254281949934124,
+    "gross_pf": 0.7960955953470074,
+    "net_pf": 0.5275318121438092,
+    "gross_payoff": 1.2435214742508949,
+    "net_payoff": 1.0935072381280582,
+    "cost_pct_mean": 0.004799420549056673,
+    "cost_lines": {
+      "buy_commission": 1182052.0,
+      "sell_commission": 1179004.0,
+      "tax": 15399340.0,
+      "buy_slippage": 9669342.0,
+      "sell_slippage": 10481324.0
+    },
+    "total_cost": 37911062.0,
+    "nominal_slippage": 7879919.0985,
+    "realized_slippage": 20150666.0,
+    "tick_rounding_excess": 12270746.9015,
+    "buy_slippage_median_pct": 0.001176470588235294,
+    "gross_return_buckets": {
+      "<=-3%": 0.1370223978919631,
+      "-3~-1%": 0.2658102766798419,
+      "-1~0%": 0.20685111989459815,
+      "0~1%": 0.13504611330698288,
+      "1~3%": 0.1432806324110672,
+      ">3%": 0.11198945981554677
+    },
+    "best_trades": [
+      {
+        "name": "다날",
+        "entry_date": "2026-01-23",
+        "exit_date": "2026-01-23",
+        "gross_return": 0.24859550561797752,
+        "net_return": 0.24295256598416862,
+        "net_pnl": 807827.0
+      },
+      {
+        "name": "다날",
+        "entry_date": "2026-04-06",
+        "exit_date": "2026-04-06",
+        "gross_return": 0.27704918032786885,
+        "net_return": 0.2708751007793604,
+        "net_pnl": 806341.0
+      },
+      {
+        "name": "SK아이이테크놀로지",
+        "entry_date": "2026-08-26",
+        "exit_date": "2026-08-26",
+        "gross_return": 0.25,
+        "net_return": 0.24591003370495204,
+        "net_pnl": 569085.0
+      }
+    ],
+    "worst_trades": [
+      {
+        "name": "현대차",
+        "entry_date": "2026-03-04",
+        "exit_date": "2026-03-04",
+        "gross_return": -0.15682967959527824,
+        "net_return": -0.16216492411467118,
+        "net_pnl": -480819.0
+      },
+      {
+        "name": "하이브",
+        "entry_date": "2026-07-28",
+        "exit_date": "2026-07-28",
+        "gross_return": -0.18488120950323975,
+        "net_return": -0.18937494600431964,
+        "net_pnl": -438403.0
+      },
+      {
+        "name": "삼성전자",
+        "entry_date": "2026-03-04",
+        "exit_date": "2026-03-04",
+        "gross_return": -0.10829015544041451,
+        "net_return": -0.1113931347150259,
+        "net_pnl": -343982.0
+      }
+    ],
+    "by_year": {
+      "2025": {
+        "trades": 249.0,
+        "gross": -2211985.0,
+        "costs": 3377899.0,
+        "net": -5589884.0
+      },
+      "2026": {
+        "trades": 2787.0,
+        "gross": -17994978.0,
+        "costs": 34533163.0,
+        "net": -52528141.0
+      }
+    },
+    "by_market": {
+      "KOSDAQ": {
+        "trades": 1034,
+        "gross": -9378373.0,
+        "net": -22204762.0
+      },
+      "KOSPI": {
+        "trades": 2002,
+        "gross": -10828590.0,
+        "net": -35913263.0
+      }
+    },
+    "worst_tickers": [
+      {
+        "name": "다날",
+        "trades": 107,
+        "gross": -2331900,
+        "net": -3705963.0,
+        "avg_gross_return": -0.008803959286279339
+      },
+      {
+        "name": "씨젠",
+        "trades": 110,
+        "gross": -1743250,
+        "net": -3454584.0,
+        "avg_gross_return": -0.005829805447308488
+      },
+      {
+        "name": "셀트리온",
+        "trades": 114,
+        "gross": -1663400,
+        "net": -2990568.0,
+        "avg_gross_return": -0.005747970147961407
+      },
+      {
+        "name": "HMM",
+        "trades": 111,
+        "gross": -1249450,
+        "net": -2974218.0,
+        "avg_gross_return": -0.0044628779842237655
+      },
+      {
+        "name": "카카오",
+        "trades": 97,
+        "gross": -1497900,
+        "net": -2805373.0,
+        "avg_gross_return": -0.006417407828190012
+      }
+    ],
+    "best_tickers": [
+      {
+        "name": "SK하이닉스",
+        "trades": 110,
+        "gross": 271000,
+        "net": -769661.0,
+        "avg_gross_return": 0.001357406183902579
+      },
+      {
+        "name": "삼성SDI",
+        "trades": 99,
+        "gross": 489500,
+        "net": -745442.0,
+        "avg_gross_return": 0.0011814553073642411
+      },
+      {
+        "name": "SK이노베이션",
+        "trades": 93,
+        "gross": 354800,
+        "net": -614057.0,
+        "avg_gross_return": 0.0012297882155663303
+      },
+      {
+        "name": "에코프로",
+        "trades": 93,
+        "gross": 514400,
+        "net": -494099.0,
+        "avg_gross_return": 0.002185072104284079
+      },
+      {
+        "name": "SK아이이테크놀로지",
+        "trades": 92,
+        "gross": 1335050,
+        "net": 111456.0,
+        "avg_gross_return": 0.006039588325974982
+      }
+    ],
+    "days_held_median": 0.0
+  },
+  "slot_alloc_IS": {
+    "variant": "slot_alloc",
+    "window": "IS",
+    "trades": 9165,
+    "gross_mean_pct": -0.0015933761459816617,
+    "gross_median_pct": -0.004076086956521739,
+    "net_mean_pct": -0.006586814268290583,
+    "net_median_pct": -0.008866085834140044,
+    "gross_win_rate": 0.4032733224222586,
+    "net_win_rate": 0.3292962356792144,
+    "gross_pf": 0.8209193872938589,
+    "net_pf": 0.5059175134105743,
+    "gross_payoff": 1.2147208141531696,
+    "net_payoff": 1.030442330992313,
+    "cost_pct_mean": 0.004993438122308921,
+    "cost_lines": {
+      "buy_commission": 2321609.0,
+      "sell_commission": 2316825.0,
+      "tax": 30970818.0,
+      "buy_slippage": 21768725.0,
+      "sell_slippage": 23483990.0
+    },
+    "total_cost": 80861967.0,
+    "nominal_slippage": 15490702.935,
+    "realized_slippage": 45252715.0,
+    "tick_rounding_excess": 29762012.064999998,
+    "buy_slippage_median_pct": 0.0012804097311139564,
+    "gross_return_buckets": {
+      "<=-3%": 0.10234588106928533,
+      "-3~-1%": 0.268303327877796,
+      "-1~0%": 0.2260774686306601,
+      "0~1%": 0.1474086197490453,
+      "1~3%": 0.15384615384615385,
+      ">3%": 0.10201854882705946
+    },
+    "best_trades": [
+      {
+        "name": "한국비엔씨",
+        "entry_date": "2021-12-15",
+        "exit_date": "2021-12-16",
+        "gross_return": 0.32917705735660846,
+        "net_return": 0.3207833541147132,
+        "net_pnl": 1029073.0
+      },
+      {
+        "name": "한국비엔씨",
+        "entry_date": "2022-07-11",
+        "exit_date": "2022-07-12",
+        "gross_return": 0.30804077010192527,
+        "net_return": 0.2978919329320795,
+        "net_pnl": 702313.0
+      },
+      {
+        "name": "신풍제약",
+        "entry_date": "2023-07-27",
+        "exit_date": "2023-07-28",
+        "gross_return": 0.35306122448979593,
+        "net_return": 0.348642266824085,
+        "net_pnl": 620130.0
+      }
+    ],
+    "worst_trades": [
+      {
+        "name": "HLB",
+        "entry_date": "2024-05-16",
+        "exit_date": "2024-05-21",
+        "gross_return": -0.5389546351084813,
+        "net_return": -0.5414821076359538,
+        "net_pnl": -768688.0
+      },
+      {
+        "name": "에코프로",
+        "entry_date": "2022-01-26",
+        "exit_date": "2022-01-27",
+        "gross_return": -0.24603174603174602,
+        "net_return": -0.250296118447379,
+        "net_pnl": -750588.0
+      },
+      {
+        "name": "위메이드",
+        "entry_date": "2022-02-10",
+        "exit_date": "2022-02-11",
+        "gross_return": -0.22084942084942086,
+        "net_return": -0.22445224106093672,
+        "net_pnl": -668531.0
+      }
+    ],
+    "by_year": {
+      "2021": {
+        "trades": 202.0,
+        "gross": -1908100.0,
+        "costs": 3905824.0,
+        "net": -5813924.0
+      },
+      "2022": {
+        "trades": 2286.0,
+        "gross": -24263970.0,
+        "costs": 33854760.0,
+        "net": -58118730.0
+      },
+      "2023": {
+        "trades": 2309.0,
+        "gross": -995430.0,
+        "costs": 18937018.0,
+        "net": -19932448.0
+      },
+      "2024": {
+        "trades": 2270.0,
+        "gross": -5216285.0,
+        "costs": 13780614.0,
+        "net": -18996899.0
+      },
+      "2025": {
+        "trades": 2098.0,
+        "gross": 725035.0,
+        "costs": 10383751.0,
+        "net": -9658716.0
+      }
+    },
+    "by_market": {
+      "KOSDAQ": {
+        "trades": 3129,
+        "gross": -12875590.0,
+        "net": -40345739.0
+      },
+      "KOSPI": {
+        "trades": 6036,
+        "gross": -18783160.0,
+        "net": -72174978.0
+      }
+    },
+    "worst_tickers": [
+      {
+        "name": "다날",
+        "trades": 318,
+        "gross": -4377045,
+        "net": -7477940.0,
+        "avg_gross_return": -0.00684499557931795
+      },
+      {
+        "name": "덱스터",
+        "trades": 322,
+        "gross": -3140615,
+        "net": -6306404.0,
+        "avg_gross_return": -0.005044203468585997
+      },
+      {
+        "name": "씨젠",
+        "trades": 324,
+        "gross": -2945650,
+        "net": -6075976.0,
+        "avg_gross_return": -0.004516779175980043
+      },
+      {
+        "name": "펄어비스",
+        "trades": 304,
+        "gross": -2754550,
+        "net": -5232870.0,
+        "avg_gross_return": -0.004827938653981376
+      },
+      {
+        "name": "하이브",
+        "trades": 306,
+        "gross": -1885800,
+        "net": -4880252.0,
+        "avg_gross_return": -0.0035977367688368052
+      }
+    ],
+    "best_tickers": [
+      {
+        "name": "LG화학",
+        "trades": 300,
+        "gross": -408500,
+        "net": -2742503.0,
+        "avg_gross_return": -0.0016997820170083406
+      },
+      {
+        "name": "두산에너빌리티",
+        "trades": 306,
+        "gross": 634070,
+        "net": -2236468.0,
+        "avg_gross_return": 0.003297241066702131
+      },
+      {
+        "name": "엘앤에프",
+        "trades": 294,
+        "gross": 1959050,
+        "net": -665663.0,
+        "avg_gross_return": 0.004527054862704007
+      },
+      {
+        "name": "에코프로비엠",
+        "trades": 303,
+        "gross": 2258000,
+        "net": 51937.0,
+        "avg_gross_return": 0.00397059720719851
+      },
+      {
+        "name": "에코프로",
+        "trades": 303,
+        "gross": 2359750,
+        "net": 55959.0,
+        "avg_gross_return": 0.0020366905212331164
+      }
+    ],
+    "days_held_median": 1.0
+  }
+}

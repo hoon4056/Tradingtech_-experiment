@@ -1,0 +1,5 @@
+date,ticker,reason,order
+2024-04-25,086520,REJECTED_LIMIT_DOWN,"Order(side='SELL', quantity=1000000000, order_type='MOO', limit_price=None, reason='EXIT_OPEN', created_on=datetime.date(2024, 4, 24), validity='DAY', budget=None, qty_pct=1.0, min_lot_value=None, range_factor=None, exit_at_close=False)"
+2024-05-17,028300,REJECTED_LIMIT_DOWN,"Order(side='SELL', quantity=1000000000, order_type='MOO', limit_price=None, reason='EXIT_OPEN', created_on=datetime.date(2024, 5, 16), validity='DAY', budget=None, qty_pct=1.0, min_lot_value=None, range_factor=None, exit_at_close=False)"
+2024-05-20,028300,REJECTED_LIMIT_DOWN,"Order(side='SELL', quantity=1000000000, order_type='MOO', limit_price=None, reason='EXIT_OPEN', created_on=datetime.date(2024, 5, 17), validity='DAY', budget=None, qty_pct=1.0, min_lot_value=None, range_factor=None, exit_at_close=False)"
+2025-03-21,028300,REJECTED_LIMIT_DOWN,"Order(side='SELL', quantity=1000000000, order_type='MOO', limit_price=None, reason='EXIT_OPEN', created_on=datetime.date(2025, 3, 20), validity='DAY', budget=None, qty_pct=1.0, min_lot_value=None, range_factor=None, exit_at_close=False)"
