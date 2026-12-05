@@ -40,6 +40,7 @@ from .execution import (
     fill_at_close,
     fill_limit_touch,
     fill_market_open,
+    fill_stop_range,
 )
 
 MAX_CARRY_DAYS = 5
@@ -64,6 +65,7 @@ class PortfolioDayState:
     closes: dict[str, float]
     wallets: dict[str, float]
     open_positions: int
+    ranges: dict[str, float] = field(default_factory=dict)
 
 
 class PortfolioStrategy(Protocol):
@@ -132,6 +134,7 @@ class PortfolioEngine:
         self.bars = {t: list(b) for t, b in bars.items()}
         self.index = {t: {b.date: b for b in self.bars[t]} for t in self.bars}
         self.prev_close: dict[str, float] = {}
+        self.last_bar: dict[str, Bar] = {}
         self.mode = mode
         self.initial_cash = float(cash)
         self.cash = float(cash)
@@ -176,6 +179,28 @@ class PortfolioEngine:
         if last is None:
             return None
         return Bar(day, last, last, last, last, 0.0, prev_close=last, suspended=True)
+
+    def _stop_prev_bar(self, ticker: str, bar: Bar) -> Bar | None:
+        """스톱 트리거 계산용 직전 봉. 체결 당일이 권리락일이면 직전 봉 고저를 그 비율로 조정한다.
+
+        액면분할·무상증자 등으로 가격 단위가 바뀌는 날, 조정 없이 전일 변동폭을 쓰면
+        목표가가 실제 가격대에서 수십 배 어긋난다(예: 5:1 분할 전일 변동폭 40,000원을
+        분할 후 시가 25,000원에 더하면 목표가 45,000원). 방법론 §2.2에 따라 지표는
+        수정주가 기준으로 계산한다.
+        """
+        prev = self.last_bar.get(ticker)
+        if prev is None:
+            return None
+        for action in self.actions.get(ticker, []):
+            if action.date != bar.date:
+                continue
+            if action.type in {"SPLIT", "BONUS", "REVERSE_SPLIT", "CAPITAL_REDUCTION", "MERGER"} \
+                    and action.ratio and action.ratio > 0:
+                r = action.ratio
+                return Bar(prev.date, prev.open / r, prev.high / r, prev.low / r, prev.close / r,
+                           prev.volume, prev_close=(prev.prev_close / r if prev.prev_close else None),
+                           suspended=prev.suspended)
+        return prev
 
     def _apply_actions(self, ticker: str, bar: Bar, result: PortfolioResult) -> None:
         for action in self.actions.get(ticker, []):
@@ -309,6 +334,9 @@ class PortfolioEngine:
                     outcome = fill_limit_touch(order, bar, available, position, ctx)
                 elif order.order_type == "MOC":
                     outcome = fill_at_close(order, bar, available, position, ctx)
+                elif order.order_type == "STOP":
+                    outcome = fill_stop_range(order, bar, self._stop_prev_bar(item.ticker, bar),
+                                              available, position, ctx)
                 else:
                     outcome = fill_market_open(order, bar, available, position, ctx)
 
@@ -320,8 +348,7 @@ class PortfolioEngine:
                         buy_filled.add(item.ticker)
                     else:
                         position.apply_sell(fill.quantity)
-                    result.fills.append(
-                        {
+                    result.fills.append(                        {
                             "date": fill.date,
                             "ticker": item.ticker,
                             "side": fill.side,
@@ -338,9 +365,36 @@ class PortfolioEngine:
                             "order_price": item.order.limit_price or "",
                         }
                     )
+                    buy_record = result.fills[-1] if fill.side == "BUY" else None
+                    if fill.side == "BUY" and order.exit_at_close and position.quantity > 0:
+                        # 원전형(당일 종가 청산): 매수 체결 직후 같은 봉 종가에 전량 매도한다.
+                        exit_order = Order("SELL", position.quantity, "MOC", reason="EXIT_CLOSE",
+                                           validity="DAY")
+                        ex = fill_at_close(exit_order, bar, self._wallet(item.ticker), position, ctx)
+                        if ex.status == "FILLED" and ex.fill:
+                            self._credit(item.ticker, ex.fill.net_cash_flow)
+                            position.apply_sell(ex.fill.quantity)
+                            result.fills.append(
+                                {
+                                    "date": ex.fill.date,
+                                    "ticker": item.ticker,
+                                    "side": "SELL",
+                                    "quantity": ex.fill.quantity,
+                                    "price": ex.fill.price,
+                                    "gross_amount": ex.fill.gross_amount,
+                                    "commission": ex.fill.commission,
+                                    "tax": ex.fill.tax,
+                                    "slippage_cost": ex.fill.slippage_cost,
+                                    "net_cash_flow": ex.fill.net_cash_flow,
+                                    "reason": ex.fill.reason,
+                                    "signal_date": item.order.created_on,
+                                    "order_type": "MOC",
+                                    "order_price": "",
+                                }
+                            )
                     hook = getattr(strategy, "on_fill", None)
                     if hook is not None:
-                        hook(result.fills[-1])
+                        hook(buy_record if buy_record is not None else result.fills[-1])
                 elif outcome.status == "PENDING":
                     item.days_pending += 1
                     if item.order.validity == "GTC" and item.days_pending >= self.max_carry_days:
@@ -409,11 +463,17 @@ class PortfolioEngine:
                 closes=closes,
                 wallets=dict(self.wallets),
                 open_positions=open_positions,
+                ranges={t: (bars[t].high - bars[t].low) if bars[t] is not None else 0.0
+                        for t in self.bars},
             )
             for item in strategy.decide(state):
                 order = item.order
                 if order.created_on is None:
                     order.created_on = day
                 pending.append(_Pending(ticker=item.ticker, order=order))
+
+            for ticker, bar in bars.items():
+                if bar is not None:
+                    self.last_bar[ticker] = bar
 
         return result

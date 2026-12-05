@@ -13,7 +13,7 @@ from typing import Literal
 from . import config, costs
 
 Side = Literal["BUY", "SELL"]
-OrderType = Literal["MOO", "LIMIT", "MOC"]
+OrderType = Literal["MOO", "LIMIT", "MOC", "STOP"]
 FillStatus = Literal[
     "FILLED",
     "PENDING",
@@ -57,6 +57,12 @@ class Order:
     qty_pct: float | None = None
     # 1회 주문 배정액(원). 1주 가격×1.05보다 작으면 고가주 규칙으로 건너뛴다(§3.7).
     min_lot_value: float | None = None
+    # STOP 주문의 트리거: 당일 시가 + factor × (직전 봉 고가 − 직전 봉 저가).
+    # 래리 윌리엄스 변동성 돌파(EXP-2026-003)에서만 쓴다. 트리거 가격은 체결 당일 시가가
+    # 확정된 뒤 계산되므로 룩어헤드가 없다(직전 봉 고저·당일 시가는 09:00에 아는 값).
+    range_factor: float | None = None
+    # True면 매수 체결 직후 같은 봉 종가에 전량 청산한다(원전의 당일 종가 청산 변형).
+    exit_at_close: bool = False
 
 
 @dataclass
@@ -283,6 +289,92 @@ def fill_limit_touch(
     cost = costs.sell_cost(bar.date, price * qty, ctx.market, ctx.instrument, ctx.commission_rate)
     fill = Fill(bar.date, "SELL", qty, price, cost.gross_amount, cost.commission, cost.tax,
                 max(0, max(bar.open, limit) - price) * qty, cost.total, order.reason)
+    return FillResult("FILLED", fill, requested_quantity=order.quantity)
+
+
+def stop_trigger_price(bar: Bar, prev_bar: Bar, factor: float, ctx: ExecutionContext) -> int:
+    """변동성 돌파 매수 스톱의 트리거 가격 = 시가 + factor × 직전 봉 변동폭.
+
+    호가단위로 **올림**한다(내림하면 이론 목표가보다 싸게 사는 낙관 편향이 생긴다).
+    """
+    tick = config.tick_size(bar.open, ctx.market, bar.date, ctx.instrument)
+    raw = bar.open + factor * (prev_bar.high - prev_bar.low)
+    return config.round_to_tick(raw, tick, "up")
+
+
+def fill_stop_range(
+    order: Order,
+    bar: Bar,
+    prev_bar: Bar | None,
+    cash: float,
+    position: Position,
+    ctx: ExecutionContext = ExecutionContext(),
+) -> FillResult:
+    """변동성 돌파 매수 스톱(§3.2 확장).
+
+    - `open >= trigger` → 스톱이 시초 동시호가에 시장가로 걸린 것으로 보고 **시가** 체결(갭 반영).
+    - `open < trigger <= high` → **trigger**에서 시장가 체결(트리거 후 슬리피지 적용).
+    - `high < trigger` → 미체결(PENDING, DAY 주문은 그날 만료).
+    - 직전 봉이 거래정지(변동폭 0)면 신호를 만들 수 없으므로 주문 오류로 돌려보낸다.
+    """
+    if order.range_factor is None:
+        return FillResult("REJECTED_BAD_ORDER", requested_quantity=order.quantity)
+    qty = max(0, int(order.quantity))
+    if qty == 0:
+        return FillResult("REJECTED_BAD_ORDER", requested_quantity=qty)
+    if bar.suspended or bar.volume <= 0:
+        return FillResult("REJECTED_SUSPENDED", requested_quantity=qty)
+    if prev_bar is None or prev_bar.high - prev_bar.low <= 0:
+        return FillResult("REJECTED_BAD_ORDER", requested_quantity=qty,
+                          note="no previous range (suspended prior bar)")
+
+    lower, upper = _bands(bar, ctx)
+    trigger = stop_trigger_price(bar, prev_bar, order.range_factor, ctx)
+    tick = config.tick_size(bar.open, ctx.market, bar.date, ctx.instrument)
+
+    if order.side == "BUY":
+        if bar.open >= upper or _is_locked(bar, upper):
+            return FillResult("REJECTED_LIMIT_UP", requested_quantity=qty)
+        if bar.open >= trigger:
+            base = bar.open
+        elif bar.high >= trigger:
+            base = trigger
+        else:
+            return FillResult("PENDING", requested_quantity=qty)
+        if _lot_too_small(order, int(base), ctx):
+            return FillResult("SKIPPED_LOT_TOO_SMALL", requested_quantity=qty)
+        price = _clamp_to_bar(
+            config.apply_slippage(base, "BUY", ctx.slippage_rate, tick, lower, upper), bar)
+        affordable = costs.max_buyable_quantity(cash, price, ctx.commission_rate)
+        budget_qty = _budget_quantity(price, order.budget, ctx)
+        if budget_qty is not None:
+            affordable = min(affordable, budget_qty)
+        if affordable <= 0:
+            return FillResult("REJECTED_NO_CASH", requested_quantity=qty)
+        qty = min(qty, affordable)
+        cost = costs.buy_cost(price * qty, ctx.commission_rate)
+        fill = Fill(
+            date=bar.date, side="BUY", quantity=qty, price=price,
+            gross_amount=cost.gross_amount, commission=cost.commission, tax=0,
+            slippage_cost=max(0, price - base) * qty, net_cash_flow=-cost.total,
+            reason=order.reason,
+        )
+        note = "" if qty == order.quantity else f"qty reduced {order.quantity}->{qty} by cash"
+        return FillResult("FILLED", fill, requested_quantity=order.quantity, note=note)
+
+    if position.quantity <= 0:
+        return FillResult("REJECTED_NO_POSITION", requested_quantity=qty)
+    qty = min(qty, position.quantity)
+    if bar.open <= trigger:
+        base = bar.open
+    elif bar.low <= trigger:
+        base = trigger
+    else:
+        return FillResult("PENDING", requested_quantity=qty)
+    price = _clamp_to_bar(config.apply_slippage(base, "SELL", ctx.slippage_rate, tick, lower, upper), bar)
+    cost = costs.sell_cost(bar.date, price * qty, ctx.market, ctx.instrument, ctx.commission_rate)
+    fill = Fill(bar.date, "SELL", qty, price, cost.gross_amount, cost.commission, cost.tax,
+                max(0, base - price) * qty, cost.total, order.reason)
     return FillResult("FILLED", fill, requested_quantity=order.quantity)
 
 

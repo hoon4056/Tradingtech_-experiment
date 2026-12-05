@@ -1,0 +1,221 @@
+{
+  "exp_id": "EXP-2026-003",
+  "slug": "williams-breakout",
+  "methodology": "v1.0.2",
+  "origin": "Larry R. Williams volatility breakout (K=0.5)",
+  "spec_md_sha256": "e7048fbd57119a6842fd90eafae6bfc068c9164890b39dfcd3793f4f4ec2984a",
+  "k": 0.5,
+  "seed_krw": 100000000,
+  "universe": [
+    {
+      "ticker": "005930",
+      "name": "삼성전자",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "035720",
+      "name": "카카오",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "302440",
+      "name": "SK바이오사이언스",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "034020",
+      "name": "두산에너빌리티",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "035420",
+      "name": "NAVER",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "051910",
+      "name": "LG화학",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "011200",
+      "name": "HMM",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "006400",
+      "name": "삼성SDI",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "036570",
+      "name": "NC",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "019170",
+      "name": "신풍제약",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "068270",
+      "name": "셀트리온",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "066970",
+      "name": "엘앤에프",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "005380",
+      "name": "현대차",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "000270",
+      "name": "기아",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "096770",
+      "name": "SK이노베이션",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "066570",
+      "name": "LG전자",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "005490",
+      "name": "POSCO홀딩스",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "352820",
+      "name": "하이브",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "361610",
+      "name": "SK아이이테크놀로지",
+      "market": "KOSPI"
+    },
+    {
+      "ticker": "293490",
+      "name": "카카오게임즈",
+      "market": "KOSDAQ"
+    },
+    {
+      "ticker": "256840",
+      "name": "한국비엔씨",
+      "market": "KOSDAQ"
+    },
+    {
+      "ticker": "112040",
+      "name": "위메이드",
+      "market": "KOSDAQ"
+    },
+    {
+      "ticker": "247540",
+      "name": "에코프로비엠",
+      "market": "KOSDAQ"
+    },
+    {
+      "ticker": "096530",
+      "name": "씨젠",
+      "market": "KOSDAQ"
+    },
+    {
+      "ticker": "028300",
+      "name": "HLB",
+      "market": "KOSDAQ"
+    },
+    {
+      "ticker": "263750",
+      "name": "펄어비스",
+      "market": "KOSDAQ"
+    },
+    {
+      "ticker": "086520",
+      "name": "에코프로",
+      "market": "KOSDAQ"
+    },
+    {
+      "ticker": "064260",
+      "name": "다날",
+      "market": "KOSDAQ"
+    },
+    {
+      "ticker": "206560",
+      "name": "덱스터",
+      "market": "KOSDAQ"
+    }
+  ],
+  "periods": {
+    "IS": [
+      "2021-12-01",
+      "2025-11-30"
+    ],
+    "OOS": [
+      "2025-12-01",
+      "2026-11-30"
+    ],
+    "FULL": [
+      "2021-12-01",
+      "2026-11-30"
+    ]
+  },
+  "primary": {
+    "exit_mode": "next_open",
+    "allocation": "equal_split",
+    "entry": "STOP",
+    "validity": "DAY"
+  },
+  "variants": [
+    {
+      "name": "orig_close",
+      "exit_mode": "same_close",
+      "allocation": "equal_split",
+      "judgment": false
+    },
+    {
+      "name": "slot_alloc",
+      "exit_mode": "next_open",
+      "allocation": "slot",
+      "judgment": false
+    }
+  ],
+  "n_trials": 3,
+  "costs": {
+    "commission_rate": 0.00015,
+    "slippage_rate": 0.0005,
+    "tax": "METHODOLOGY §4.2 (체결일·시장별)"
+  },
+  "max_positions": 30,
+  "trigger": {
+    "formula": "ceil_to_tick(open + K * adj_prev_range)",
+    "chain_adjust_on_ex_date": true
+  },
+  "execution": {
+    "trigger_check": "high >= trigger",
+    "fill_price": "min(high, ceil_to_tick(trigger*1.0005)) clamped to [low,high]"
+  },
+  "judgment": {
+    "rule": "METHODOLOGY §8.1",
+    "min_closed_trades": 60,
+    "max_execution_failure_rate": 0.02
+  },
+  "statistics": {
+    "bootstrap_block": 20,
+    "bootstrap_reference_block": 5,
+    "n_boot": 2000
+  },
+  "frozen_at": "2026-12-05"
+}
