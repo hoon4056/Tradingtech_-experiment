@@ -38,6 +38,11 @@ def test_trade_log_schema_accepts_valid_row():
     ledger.validate_trade_log(pd.DataFrame([trade_row()]))
 
 
+def test_trade_log_accepts_stop_order():
+    """변동성 돌파(EXP-2026-003)의 매수 스톱 주문도 스키마를 통과한다."""
+    ledger.validate_trade_log(pd.DataFrame([trade_row(order_type="STOP")]))
+
+
 def test_trade_log_rejects_positive_buy_cash_flow():
     with pytest.raises(ledger.SchemaError):
         ledger.validate_trade_log(pd.DataFrame([trade_row(net_cash_flow=10)]))

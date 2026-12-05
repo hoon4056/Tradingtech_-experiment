@@ -58,7 +58,7 @@ def validate_trade_log(df: pd.DataFrame) -> None:
     bad_side = df[~df["side"].isin(["BUY", "SELL"])]
     if not bad_side.empty:
         raise SchemaError(f"trade_log: invalid side rows {bad_side.index.tolist()}")
-    bad_type = df[~df["order_type"].isin(["MOO", "LIMIT", "MOC"])]
+    bad_type = df[~df["order_type"].isin(["MOO", "LIMIT", "MOC", "STOP"])]
     if not bad_type.empty:
         raise SchemaError(f"trade_log: invalid order_type rows {bad_type.index.tolist()}")
     if (df["quantity"] <= 0).any():
