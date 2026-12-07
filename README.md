@@ -6,12 +6,14 @@
 - 모든 실험은 결과 원장인 `report.md`와 함께, **논문처럼 줄글로 풀어 쓴 해설 리포트 `research_report.md`**를 남깁니다.
 - 백테스트와 포워드 기록은 코드·데이터 해시·OpenTimestamps로 사후 조작을 차단합니다.
 - 실패한 실험도 [`MASTER_COMPARISON.md`](MASTER_COMPARISON.md)에 남깁니다.
+- 같은 기법의 유니버스·파라미터·기간만 바꾼 변형 실험은 원 실험 ID 뒤에 하이픈 번호를 붙입니다 — `EXP-2026-005-1`(**5-1호**), `5-2
+호` … (방법론 §7).
 
 ## 상태
 
 | 항목 | 값 |
 |---|---|
-| 방법론 | v1.0.2 (2026-12-03, 해설 리포트에 핵심 요약·목차 필수, 본문 4,000~7,000자) |
+| 방법론 | v1.0.3 (2026-12-07, 변형 실험 명명 규칙 `5-1` 추가 — 설계·판정 기준 불변) |
 | 진행 중 실험 | 없음 |
 | 1호 실험 | EXP-2026-001 후지모토 시게루 분할 매수·매도 — **기각**(§8.1 조건 1·3·7 미달) · [해설 리포트](experiments/EXP-2026-001-fujimoto-split/research_report.md) · [기술 보고서](experiments/EXP-2026-001-fujimoto-split/report.md) |
 | 1호 변형 | EXP-2026-001R 재진입 허용 — **기각** · 같은 해설 리포트 9·10장 |
@@ -19,19 +21,21 @@
 | 3호 실험 | EXP-2026-003 래리 윌리엄스 변동성 돌파(K=0.5)·30종목 — **기각**(IS CAGR −23.61% < B&H −0.01%, 원인은 비용: 신호 +0.10%/거래 vs 비용 0.52%/거래) · [해설 리포트](experiments/EXP-2026-003-williams-breakout/research_report.md) · [기술 보고서](experiments/EXP-2026-003-williams-breakout/report.md) |
 | 4호 실험 | EXP-2026-004 게리 안토니오 듀얼 모멘텀 — 30종목 상위 5·월 1회 교체 — **기각**(IS CAGR +12.83% > B&H −0.01%·지수 +5.30%, MDD −53.41%, **청산 45건 < 60건**으로 §8.1-3 미달) · [해설 리포트](experiments/EXP-2026-004-dual-momentum/research_report.md) · [기술 보고서](experiments/EXP-2026-004-dual-momentum/report.md) |
 | 5호 실험 | EXP-2026-005 게리 안토니오 듀얼 모멘텀 — **10년 확장·연 1회 PIT 유니버스**(146종목) — **기각**(IS CAGR −3.86% < B&H +5.01%·지수 +7.11%, MDD −88.33%, 청산 155건으로 표본은 충족. 봉인 OOS −27.33%) · [해설 리포트](experiments/EXP-2026-005-dual-momentum-10y/research_report.md) · [기술 보고서](experiments/EXP-2026-005-dual-momentum-10y/report.md) |
-| 엔진 | `engine/` (단위 테스트 91개 통과 — 단일 종목 54 + 포트폴리오 11 + 매수 스톱·변동성 돌파 11 + 듀얼 모멘텀 9 + 듀얼 모멘텀 10년 5 + 스키마 1) |
+| 5-1호 실험 | EXP-2026-005-1 게리 안토니오 듀얼 모멘텀 — **10년·시가총액 상위 PIT 유니버스**(85종목) — **승격**(IS CAGR +13.17% > B&H +7.61%·지수 +7.11%, MDD −63.68%·Calmar 0.207 > B&H 0.161, 청산 124건. 봉인 OOS −12.09% — §8.1-6은 구조만 보므로 성과와 별개로 공시) · [해설 리포트](experiments/EXP-2026-005-1-dual-momentum-mcap-10y/research_report.md) · [기술 보고서](experiments/EXP-2026-005-1-dual-momentum-mcap-10y/report.md) |
+| 엔진 | `engine/` (단위 테스트 100개 통과 — 단일 종목 54 + 포트폴리오 11 + 매수 스톱·변동성 돌파 11 + 듀얼 모멘텀 9 + 듀얼 모멘텀 10년 5 + 듀얼 모멘텀 시총 10년 9 + 스키마 1) |
 
 ## 읽는 순서
 
 숫자와 용어가 낯설다면 **해설 리포트**부터 읽으세요. 실험 하나를 논문 한 편처럼 배경부터 결론까지 줄글로 풀어 쓴 글입니다.
 
-1. [EXP-2026-005 해설 리포트](experiments/EXP-2026-005-dual-momentum-10y/research_report.md) — 4호의 성공이 표본의 운이었음을 10년으로 늘려 밝힌 기록 (요약·목차 포함)
-2. [EXP-2026-004 해설 리포트](experiments/EXP-2026-004-dual-momentum/research_report.md) — 한 달에 한 번 손대는 모멘텀이 어디서 이기고 어디서 무너졌는지 (요약·목차 포함)
-3. [EXP-2026-003 해설 리포트](experiments/EXP-2026-003-williams-breakout/research_report.md) — 하루 한 번 사고파는 단타가 비용에 어떻게 잡아먹히는지 (요약·목차 포함)
-4. [EXP-2026-002 해설 리포트](experiments/EXP-2026-002-fujimoto-pool/research_report.md) — 30종목·공용 현금풀로 넓혀도 왜 지수를 못 이겼는지 (요약·목차 포함)
-5. [EXP-2026-001 해설 리포트](experiments/EXP-2026-001-fujimoto-split/research_report.md) — 후지모토 기법을 7종목에 적용한 첫 기록
-6. [EXP-2026-005 기술 보고서](experiments/EXP-2026-005-dual-momentum-10y/report.md) · [EXP-2026-004 기술 보고서](experiments/EXP-2026-004-dual-momentum/report.md) · [EXP-2026-003 기술 보고서](experiments/EXP-2026-003-williams-breakout/report.md) · [EXP-2026-002 기술 보고서](experiments/EXP-2026-002-fujimoto-pool/report.md) · [EXP-2026-001 기술 보고서](experiments/EXP-2026-001-fujimoto-split/report.md) — 표·수치·감사 기록의 원장
-7. [방법론](METHODOLOGY.md) — 모든 실험이 따르는 규칙(헌장)
+1. [EXP-2026-005-1 해설 리포트](experiments/EXP-2026-005-1-dual-momentum-mcap-10y/research_report.md) — **유니버스만 바꿨더니 기법이 살아난 기록**(5호의 기각이 기법 탓인지 유니버스 탓인지에 대한 직접 답)
+2. [EXP-2026-005 해설 리포트](experiments/EXP-2026-005-dual-momentum-10y/research_report.md) — 4호의 성공이 표본의 운이었음을 10년으로 늘려 밝힌 기록 (요약·목차 포함)
+3. [EXP-2026-004 해설 리포트](experiments/EXP-2026-004-dual-momentum/research_report.md) — 한 달에 한 번 손대는 모멘텀이 어디서 이기고 어디서 무너졌는지 (요약·목차 포함)
+4. [EXP-2026-003 해설 리포트](experiments/EXP-2026-003-williams-breakout/research_report.md) — 하루 한 번 사고파는 단타가 비용에 어떻게 잡아먹히는지 (요약·목차 포함)
+5. [EXP-2026-002 해설 리포트](experiments/EXP-2026-002-fujimoto-pool/research_report.md) — 30종목·공용 현금풀로 넓혀도 왜 지수를 못 이겼는지 (요약·목차 포함)
+6. [EXP-2026-001 해설 리포트](experiments/EXP-2026-001-fujimoto-split/research_report.md) — 후지모토 기법을 7종목에 적용한 첫 기록
+7. [EXP-2026-005-1 기술 보고서](experiments/EXP-2026-005-1-dual-momentum-mcap-10y/report.md) · [EXP-2026-005 기술 보고서](experiments/EXP-2026-005-dual-momentum-10y/report.md) · [EXP-2026-004 기술 보고서](experiments/EXP-2026-004-dual-momentum/report.md) · [EXP-2026-003 기술 보고서](experiments/EXP-2026-003-williams-breakout/report.md) · [EXP-2026-002 기술 보고서](experiments/EXP-2026-002-fujimoto-pool/report.md) · [EXP-2026-001 기술 보고서](experiments/EXP-2026-001-fujimoto-split/report.md) — 표·수치·감사 기록의 원장
+8. [방법론](METHODOLOGY.md) — 모든 실험이 따르는 규칙(헌장)
 
 ## 구조
 
