@@ -19,7 +19,7 @@
 | 3호 실험 | EXP-2026-003 래리 윌리엄스 변동성 돌파(K=0.5)·30종목 — **기각**(IS CAGR −23.61% < B&H −0.01%, 원인은 비용: 신호 +0.10%/거래 vs 비용 0.52%/거래) · [해설 리포트](experiments/EXP-2026-003-williams-breakout/research_report.md) · [기술 보고서](experiments/EXP-2026-003-williams-breakout/report.md) |
 | 4호 실험 | EXP-2026-004 게리 안토니오 듀얼 모멘텀 — 30종목 상위 5·월 1회 교체 — **기각**(IS CAGR +12.83% > B&H −0.01%·지수 +5.30%, MDD −53.41%, **청산 45건 < 60건**으로 §8.1-3 미달) · [해설 리포트](experiments/EXP-2026-004-dual-momentum/research_report.md) · [기술 보고서](experiments/EXP-2026-004-dual-momentum/report.md) |
 | 5호 실험 | EXP-2026-005 게리 안토니오 듀얼 모멘텀 — **10년 확장·연 1회 PIT 유니버스**(146종목) — **기각**(IS CAGR −3.86% < B&H +5.01%·지수 +7.11%, MDD −88.33%, 청산 155건으로 표본은 충족. 봉인 OOS −27.33%) · [해설 리포트](experiments/EXP-2026-005-dual-momentum-10y/research_report.md) · [기술 보고서](experiments/EXP-2026-005-dual-momentum-10y/report.md) |
-| 엔진 | `engine/` (단위 테스트 90개 통과 — 단일 종목 54 + 포트폴리오 10 + 매수 스톱·변동성 돌파 11 + 듀얼 모멘텀 9 + 듀얼 모멘텀 10년 5 + 스키마 1) |
+| 엔진 | `engine/` (단위 테스트 91개 통과 — 단일 종목 54 + 포트폴리오 11 + 매수 스톱·변동성 돌파 11 + 듀얼 모멘텀 9 + 듀얼 모멘텀 10년 5 + 스키마 1) |
 
 ## 읽는 순서
 

@@ -195,3 +195,38 @@ def test_equity_reconciles_and_cash_non_negative():
     for row in result.daily:
         assert row["cash"] >= -1e-6
         assert abs(row["equity"] - (row["cash"] + row["market_value"])) < 1e-6
+
+
+
+def test_delisting_cash_out_uses_cash_per_share():
+    """합병 청산(cash_per_share>0)은 그 가격으로 전량 현금화한다."""
+    from datetime import date
+
+    from engine.corporate_actions import CorporateAction
+    from engine.execution import Bar, ExecutionContext, Order
+    from engine.portfolio import PortfolioEngine, TickerOrder
+
+    d0, d1, d2 = date(2024, 1, 2), date(2024, 1, 3), date(2024, 1, 4)
+
+    class Holder:
+        def decide(self, state):
+            if state.index == 0:
+                return [TickerOrder("AAA", Order("BUY", 10, "MOO", validity="DAY", budget=100_000))]
+            return []
+
+    bars = {
+        "AAA": [Bar(d0, 1000, 1000, 1000, 1000, 100_000),
+                Bar(d1, 1000, 1000, 1000, 1000, 100_000),
+                Bar(d2, 900, 900, 900, 900, 0.0, suspended=True)],
+    }
+    actions = [CorporateAction(date=d2, ticker="AAA", type="DELISTING", cash_per_share=900)]
+    eng = PortfolioEngine(bars, calendar=[d0, d1, d2], cash=100_000,
+                          ctx={"AAA": ExecutionContext(market="KOSPI", instrument="STOCK")},
+                          corporate_actions=actions)
+    result = eng.run(Holder())
+    fills = [f for f in result.fills if f["side"] == "BUY"]
+    assert fills, "매수 체결이 있어야 한다"
+    qty = fills[0]["quantity"]
+    kinds = {c["type"]: c["amount"] for c in result.cash_flows}
+    assert kinds.get("DELISTING_CASH_OUT", 0) == qty * 900
+    assert result.daily[-1]["market_value"] == 0.0
