@@ -130,6 +130,10 @@ def main() -> None:
                                      "decision": "DATA_ISSUE(제외)"})
                     continue
                 ratio, src_note = obs, f"원주가 점프 {obs:.3f}, 네이버 평탄({nav_ratio:.3f}) — 기업행위"
+            # 주의: obs는 **가격비율**이다. 수량 조정 비율은 그 역수다(2:1 분할은 가격 0.5배·수량 2배).
+            if "Yahoo" not in src_note:
+                ratio = 1.0 / ratio
+                src_note += f" → 수량비율 {ratio:.4f}"
             typ = "SPLIT" if ratio >= 1 else "REVERSE_SPLIT"
             rows.append({"date": str(pd.Timestamp(d).date()), "ticker": t, "type": typ,
                          "ratio": round(ratio, 6), "cash_per_share": 0.0, "payment_date": "",
