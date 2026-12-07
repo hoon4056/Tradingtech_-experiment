@@ -235,15 +235,19 @@ class PortfolioEngine:
                     self._scheduled_dividends.append((payment, ticker, cash))
             elif action.type == "DELISTING":
                 if position.quantity:
-                    self._credit(ticker, position.quantity * bar.close * 0.10)
+                    # cash_per_share > 0이면 그 가격으로 현금 청산(합병·지주전환 등 가치 이전),
+                    # 0이면 방법론 §2.5의 -90% 상각(잔량 10% 회수)을 적용한다.
+                    per_share = action.cash_per_share if action.cash_per_share > 0 else bar.close * 0.10
+                    proceeds = int(position.quantity * per_share)
+                    self._credit(ticker, proceeds)
                     result.cash_flows.append(
                         {
                             "date": bar.date,
                             "ticker": ticker,
-                            "type": "DELISTING_WRITE_OFF",
-                            "amount": int(position.quantity * bar.close * 0.10),
+                            "type": "DELISTING_WRITE_OFF" if per_share < bar.close * 0.5 else "DELISTING_CASH_OUT",
+                            "amount": proceeds,
                             "tax_withheld": 0,
-                            "note": "잔량 -90% 상각 후 청산",
+                            "note": "합병·지주전환 청산" if per_share >= bar.close * 0.5 else "잔량 -90% 상각 후 청산",
                         }
                     )
                     self.positions[ticker] = Position()
