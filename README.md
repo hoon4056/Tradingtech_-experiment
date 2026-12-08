@@ -14,7 +14,7 @@
 | 항목 | 값 |
 |---|---|
 | 방법론 | v1.0.3 (2026-12-07, 변형 실험 명명 규칙 `5-1` 추가 — 설계·판정 기준 불변) |
-| 진행 중 실험 | 없음 |
+| 진행 중 실험 | 없음 (백테스트) · **포워드 운영 중: 5-1호** |
 | 1호 실험 | EXP-2026-001 후지모토 시게루 분할 매수·매도 — **기각**(§8.1 조건 1·3·7 미달) · [해설 리포트](experiments/EXP-2026-001-fujimoto-split/research_report.md) · [기술 보고서](experiments/EXP-2026-001-fujimoto-split/report.md) |
 | 1호 변형 | EXP-2026-001R 재진입 허용 — **기각** · 같은 해설 리포트 9·10장 |
 | 2호 실험 | EXP-2026-002 후지모토 분할매매 — 공용 현금풀·30종목 — **기각**(IS CAGR −1.76% < B&H −0.01%) · [해설 리포트](experiments/EXP-2026-002-fujimoto-pool/research_report.md) · [기술 보고서](experiments/EXP-2026-002-fujimoto-pool/report.md) |
@@ -23,6 +23,7 @@
 | 5호 실험 | EXP-2026-005 게리 안토니오 듀얼 모멘텀 — **10년 확장·연 1회 PIT 유니버스**(146종목) — **기각**(IS CAGR −3.86% < B&H +5.01%·지수 +7.11%, MDD −88.33%, 청산 155건으로 표본은 충족. 봉인 OOS −27.33%) · [해설 리포트](experiments/EXP-2026-005-dual-momentum-10y/research_report.md) · [기술 보고서](experiments/EXP-2026-005-dual-momentum-10y/report.md) |
 | 5-1호 실험 | EXP-2026-005-1 게리 안토니오 듀얼 모멘텀 — **10년·시가총액 상위 PIT 유니버스**(85종목) — **승격**(IS CAGR +13.17% > B&H +7.61%·지수 +7.11%, MDD −63.68%·Calmar 0.207 > B&H 0.161, 청산 124건. 봉인 OOS −12.09% — §8.1-6은 구조만 보므로 성과와 별개로 공시) · [해설 리포트](experiments/EXP-2026-005-1-dual-momentum-mcap-10y/research_report.md) · [기술 보고서](experiments/EXP-2026-005-1-dual-momentum-mcap-10y/report.md) |
 | 엔진 | `engine/` (단위 테스트 100개 통과 — 단일 종목 54 + 포트폴리오 11 + 매수 스톱·변동성 돌파 11 + 듀얼 모멘텀 9 + 듀얼 모멘텀 10년 5 + 듀얼 모멘텀 시총 10년 9 + 스키마 1) |
+| 포워드 테스트 | **5-1호** 실시간 운용 — 2026-12-08 기동, 가상 시드 1억 원 · 월말 신호·익일 시가 체결 · 매일 OpenTimestamps 봉인 · [일별 장부](forward/EXP-2026-005-1/daily_equity.csv) · [운영 규칙](forward/README.md) |
 
 ## 읽는 순서
 
@@ -47,7 +48,7 @@ templates/              실험 설계서·기술 보고서·해설 리포트·�
 engine/                 공통 비용·체결·지표·데이터 엔진
 tests/                  엔진 단위 테스트
 experiments/{EXP-ID}/   실험별 설계서·로그·지표·기술 보고서(report.md)·해설 리포트(research_report.md)
-forward/{EXP-ID}/       포워드 테스트 일별 기록
+forward/                포워드 테스트 운영 도구(실행기·유니버스 재선정·OTS) + forward/{EXP-ID}/ 일별 기록
 docs/                   데이터 사전·지표 정의
 ```
 
@@ -61,6 +62,17 @@ python3 -m pytest -q
 # 데이터 확인(예: 삼성전자 원주가)
 python3 -c "from engine.data import fetch_ohlcv; print(fetch_ohlcv('005930','20260102','20260110').tail())"
 ```
+
+## 실시간 포워드 테스트
+
+백테스트를 통과해 승격한 기법만 실시간으로 돌립니다. 지금은 **5-1호**(`EXP-2026-005-1`) 하나입니다.
+
+- **2026-12-08 기동**, 가상 시드 1억 원, NAV 지수 1,000 기준. 초기 상태는 현금 100% — 이 기법은
+  월 마지막 거래일에만 신호를 내므로 첫 신호는 **2026-12-30 종가**, 첫 체결은 **2027-01-04 시가**입니다.
+- 평일 15:45에 그날 확정 종가로 신호·평가를 계산하고 다음 거래일 시가 주문을 만듭니다.
+- 매일 `daily_equity.csv`·`trade_log.csv`·`manifest.json`을 **OpenTimestamps**로 봉인하고 Git에 커밋합니다.
+  사후에 숫자를 고치면 해시가 깨져 드러납니다.
+- 운영 규칙·파일 구조·한계: [`forward/README.md`](forward/README.md)
 
 ## 새 실험 절차
 

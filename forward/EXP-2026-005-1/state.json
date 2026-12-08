@@ -1,0 +1,44 @@
+{
+  "exp_id": "EXP-2026-005-1",
+  "seed": 100000000.0,
+  "start_date": "2026-12-08",
+  "last_processed_date": "2026-12-08",
+  "last_signal_date": null,
+  "last_signal_month": null,
+  "pool_year": 2026,
+  "books": {
+    "STRATEGY": {
+      "cash": 100000000.0,
+      "positions": {},
+      "lots": {},
+      "pending": [],
+      "dividends": [],
+      "target": [],
+      "entry_done_for": {},
+      "buy_year": null,
+      "seq": 0
+    },
+    "BH": {
+      "cash": 100000000.0,
+      "positions": {},
+      "lots": {},
+      "pending": [],
+      "dividends": [],
+      "target": [],
+      "entry_done_for": {},
+      "buy_year": null,
+      "seq": 0
+    }
+  },
+  "bench": {
+    "base_date": "2026-12-08",
+    "nav": 1000.0,
+    "prev": {
+      "KOSPI": 5328.41,
+      "KOSDAQ": 729.53
+    }
+  },
+  "ots": {
+    "last_upgrade": null
+  }
+}

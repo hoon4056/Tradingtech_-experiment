@@ -8,3 +8,4 @@ experiments/**/data/
 *.log
 .DS_Store
 drafts/
+forward/**/data/

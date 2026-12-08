@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 포워드 — 2026-12-08 (5-1호 실시간 포워드 테스트 기동)
+- `forward/` 신설: `forward_runner.py`(일일 실행기), `build_pool.py`(연말 PIT 시총 유니버스 재선정), `sources.py`(Daum·네이버·Yahoo·marcap 수집), `otstamp.py`(OpenTimestamps, 표준 라이브러리), `tests/`(20개 통과).
+- **5-1호(`EXP-2026-005-1`) 포워드 기동** — 2026-12-08 KRX 확정 종가 기준, 가상 시드 1억 원, 초기 현금 100%. 12-08은 월말 신호일이 아니므로 12-09 진입 주문은 없다(첫 신호 2026-12-30 종가 → 첫 체결 2027-01-04 시가).
+- 산출물: `daily_equity.csv`(§9.2), `trade_log.csv`(§9.1), `pending_orders.json`, `holdings.csv`, `signal_log.csv`(매일 랭킹), `missed_orders.csv`, `data_flags.csv`, `manifest.json`(데이터 해시), `ots/`(일별 .ots), 주간 리포트.
+- 종가 이중 확인 추가 — Daum 일봉과 네이버 일별 종가를 대조해 1% 초과 차이(미확정 봉)는 네이버 값으로 바로잡고 `CLOSE_SOURCE_MISMATCH` 로 남긴다.
+- 백테스트 규칙·산출물·해설 리포트는 변경 없음. 스케줄 정의는 `scheduled-actions/🧪-5-1호-실시간-포워드-테스트`.
+
 ## v1.0.1 — 2026-12-03 (보고 규격 개정, 실험 규칙 불변)
 - 모든 실험에 **논문형 줄글 해설 리포트(`research_report.md`)** 필수화: METHODOLOGY §0 개정 이력, §7 절차 8, §9 파일 구조, §10.1 신설, 부록 B 체크리스트.
 - `templates/RESEARCH_REPORT_TEMPLATE.md` 신설(작성 지침·골격·용어 설명 예시). `templates/REPORT_TEMPLATE.md` 첫머리에 해설 리포트 링크 지시 추가.
