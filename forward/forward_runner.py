@@ -271,6 +271,7 @@ def refresh_data(tickers: list[str], until: date, flags: list[dict], fetch: bool
 
     stats = {"appended": 0, "revisions": 0, "failed": [], "events_added": 0, "events_failed": []}
     fetched: dict[str, pd.DataFrame] = {}
+    rev_log: list[tuple] = []
     if fetch:
         with ThreadPoolExecutor(max_workers=6) as ex:
             for t, got in zip(tickers, ex.map(S.fetch_daum_daily, tickers)):
@@ -298,8 +299,7 @@ def refresh_data(tickers: list[str], until: date, flags: list[dict], fetch: bool
         stored = load_prices(t)
         merged, revisions = merge_new(stored, got)
         for d, old, new in revisions:
-            flags.append({"date": str(d), "kind": "CLOSE_REVISED", "ticker": t,
-                          "detail": f"기록 {old:g} → 재수집 {new:g} (기록값 유지)"})
+            rev_log.append((d, t, old, new))
         stats["appended"] += int(len(merged) - len(stored))
         stats["revisions"] += len(revisions)
         if len(merged) != len(stored) or revisions:
@@ -327,6 +327,15 @@ def refresh_data(tickers: list[str], until: date, flags: list[dict], fetch: bool
         stats["appended"] += int(len(merged) - len(stored))
         if len(merged) != len(stored) or revisions:
             merged.to_csv(INDICES / f"{sym}.csv", index=False)
+    if rev_log:
+        by_day: dict = {}
+        for d, t, old, new in rev_log:
+            by_day.setdefault(d, []).append((t, old, new))
+        for d, items in sorted(by_day.items()):
+            worst = max(items, key=lambda x: abs(x[2] - x[1]) / max(1.0, x[1]))
+            flags.append({"date": str(d), "kind": "CLOSE_REVISED", "ticker": "",
+                          "detail": f"{len(items)}종목 소급 변경(최대 {worst[0]} {worst[1]:g}→{worst[2]:g}, "
+                                    f"{abs(worst[2] - worst[1]) / max(1.0, worst[1]):.2%}) — 기록값 유지"})
     if fetch and events:
         stats["events_added"] = refresh_events(tickers, until, stats, flags)
     return stats
@@ -340,6 +349,7 @@ def verify_day_close(tickers: list[str], day: date, flags: list[dict]) -> dict:
     from concurrent.futures import ThreadPoolExecutor
 
     out = {"checked": 0, "corrected": [], "failed": []}
+    small: list[tuple] = []
     with ThreadPoolExecutor(max_workers=6) as ex:
         answers = list(ex.map(lambda t: (t, S.fetch_naver_index(t, str(day - timedelta(days=4)), str(day))), tickers))
     for t, got in answers:
@@ -362,16 +372,15 @@ def verify_day_close(tickers: list[str], day: date, flags: list[dict]) -> dict:
         recorded = float(mine.iloc[-1]["close"])
         diff = abs(recorded - official) / max(1.0, official)
         if diff > 0.01:
-            # 1% 넘는 차이는 봉이 미확정(장중 스냅샷)이라는 뜻 — 공식 일별 값으로 바로잡는다
-            idx = df.index[df["date"].dt.date == day][-1]
-            df.at[idx, "close"] = official
-            save_prices(t, df)
-            out["corrected"].append(t)
+            # 1% 넘게 벌어지면 액면분할·배당락 미반영이나 시리즈 오염을 의심한다.
+            # 값을 바꾸지 않고 남긴다 — 소스를 섞으면 시계열과 장부가 어긋난다.
             flags.append({"date": str(day), "kind": "CLOSE_SOURCE_MISMATCH", "ticker": t,
-                          "detail": f"Daum {recorded:g} ≠ 네이버 {official:g} ({diff:.2%}) → 네이버 값 채택"})
+                          "detail": f"Daum {recorded:g} / 네이버 {official:g} ({diff:.2%}) — 확인 필요, 값은 Daum 유지"})
         elif abs(recorded - official) > max(1.0, official * 0.001):
-            flags.append({"date": str(day), "kind": "CLOSE_SOURCE_DIFF_SMALL", "ticker": t,
-                          "detail": f"Daum {recorded:g} / 네이버 {official:g} — 호가단위 이내 차이, Daum 유지"})
+            small.append((t, recorded, official))
+    if small:
+        flags.append({"date": str(day), "kind": "CLOSE_SOURCE_DIFF_SMALL", "ticker": "",
+                      "detail": f"{len(small)}종목 호가단위 차이(최대 {small[0][0]} {small[0][1]:g}/{small[0][2]:g}) — Daum 유지"})
     return out
 
 
@@ -1140,6 +1149,18 @@ def process(days: list[date], state: dict, market: Market, pools: dict, dry: boo
     return out
 
 
+def append_flags(flags: list[dict]) -> int:
+    """data_flags.csv 에 중복 없이 덧붙인다(같은 날 반복 실행해도 같은 경고를 쌓지 않는다)."""
+    if not flags:
+        return 0
+    existing = read_csv(FLAGS_CSV, FLAG_COLS)
+    seen = {(r.date, r.kind, r.ticker, r.detail) for r in existing.itertuples()} if len(existing) else set()
+    rows = [f for f in flags
+            if (f["date"], f["kind"], f.get("ticker", ""), f["detail"]) not in seen]
+    append_rows(FLAGS_CSV, FLAG_COLS, rows)
+    return len(rows)
+
+
 def cmd_run(args) -> int:
     state = read_json(STATE_PATH)
     today = date.fromisoformat(args.date) if args.date else kst_today()
@@ -1161,6 +1182,7 @@ def cmd_run(args) -> int:
             return 2
         why = "휴장일(거래 없음)" if today not in calendar else "이미 기록된 날짜"
         print(f"[silent] {today} — 처리할 거래일 없음 ({why})")
+        append_flags(flags)
         _write_runlog({"date": str(today), "mode": "run", "days": [], "note": why,
                        "stats": stats})
         return 0
@@ -1179,7 +1201,7 @@ def cmd_run(args) -> int:
     append_rows(TRADE_CSV, TRADE_COLS, result["fills"])
     append_rows(MISSED_CSV, MISSED_COLS, result["missed"])
     append_rows(SIGNAL_CSV, SIGNAL_COLS, result.get("signal_rows", []))
-    append_rows(FLAGS_CSV, FLAG_COLS, flags)
+    append_flags(flags)
     last_day = result["days"][-1]
     holdings = read_csv(HOLDINGS_CSV, HOLDING_COLS)
     if len(holdings):

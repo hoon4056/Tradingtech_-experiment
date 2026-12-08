@@ -1,1 +1,4 @@
 {"date": "2026-12-08", "mode": "init", "days": ["2026-12-08"], "stats": {"appended": 98287, "revisions": 0, "failed": [], "events_added": 0, "events_failed": [], "crosscheck": {"checked": 30, "corrected": [], "failed": []}}, "fills": 0, "missed": 0, "flags": 2, "signals": [], "pending": 0, "sealed": {}, "commit": {"commit": "", "pushed": false, "note": "--no-commit"}, "at": "2026-12-08T17:19:37+09:00"}
+{"date": "2026-12-08", "mode": "run", "days": [], "note": "이미 기록된 날짜", "stats": {"appended": 0, "revisions": 9, "failed": [], "events_added": 0, "events_failed": []}}
+{"date": "2026-12-08", "mode": "run", "days": [], "note": "이미 기록된 날짜", "stats": {"appended": 0, "revisions": 16, "failed": [], "events_added": 0, "events_failed": []}}
+{"date": "2026-12-08", "mode": "run", "days": [], "note": "이미 기록된 날짜", "stats": {"appended": 0, "revisions": 13, "failed": [], "events_added": 0, "events_failed": []}}
