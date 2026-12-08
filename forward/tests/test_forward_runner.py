@@ -432,3 +432,50 @@ def test_pool_selection_substitutes_missing_price_data():
     picks, subs, _ = bp.select_pool(pd.DataFrame(rows), 2027, prev, {"000002", "000003", "000004", "000005"})
     assert [p["ticker"] for p in picks] == ["000002", "000003", "000004"]
     assert subs[0]["ticker"] == "000001"
+
+
+def test_ensure_pool_is_noop_when_pool_exists(tmp_path, monkeypatch):
+    make_lab(tmp_path, monkeypatch)
+    market = fr.Market(TICKERS, fr.load_candidates())
+    pools = fr.load_pools()
+    flags: list[dict] = []
+    assert fr.ensure_pool(date(2026, 11, 30), pools, market, flags) == pools
+    assert flags == []
+
+
+def test_ensure_pool_failure_is_flagged_and_skips_signal(tmp_path, monkeypatch):
+    make_lab(tmp_path, monkeypatch)
+    market = fr.Market(TICKERS, fr.load_candidates())
+    import build_pool as bp
+
+    def boom(*a, **k):
+        raise RuntimeError("marcap 없음")
+
+    monkeypatch.setattr(bp, "build_reference_pool", boom)
+    flags: list[dict] = []
+    pools = fr.load_pools()
+    out = fr.ensure_pool(date(2026, 12, 30), pools, market, flags)   # 2027 풀 없음 → 재선정 시도
+    assert out == pools                       # 실패하면 기존 풀 그대로
+    assert flags[0]["kind"] == "POOL_BUILD_FAILED"
+
+
+def test_ensure_pool_build_adds_tickers_to_market(tmp_path, monkeypatch):
+    make_lab(tmp_path, monkeypatch)
+    market = fr.Market(TICKERS, fr.load_candidates())
+    import build_pool as bp
+    new_pool = {"year": 2027, "screen_date": "2026-12-30", "candidates": 6, "picked": 1,
+                "picks": [{"rank": 1, "ticker": "999999", "name": "새종목", "market": "KOSPI",
+                           "marcap_eok": 1.0, "close": 1000.0, "stocks": 100}],
+                "substituted": [], "stale": True}
+
+    def fake_build(year, screen_date=None, refresh=False, allow_fetch=True):
+        (tmp_path / "universe_forward.json").write_text(json.dumps({"pools": [new_pool]}),
+                                                        encoding="utf-8")
+        return {"summary": new_pool, "picks": new_pool["picks"], "substituted": [], "audit": "x"}
+
+    monkeypatch.setattr(bp, "build_reference_pool", fake_build)
+    flags: list[dict] = []
+    pools = fr.ensure_pool(date(2026, 12, 30), fr.load_pools(), market, flags)
+    assert pools[2027] == ["999999"]
+    assert "999999" in market.tickers
+    assert any(f["kind"] == "POOL_SCREEN_DATE_STALE" for f in flags)

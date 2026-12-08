@@ -34,7 +34,7 @@ sys.path.insert(0, str(FORWARD))
 
 import sources as S  # noqa: E402
 from forward_runner import (  # noqa: E402
-    EXP, PRICES, UNIVERSE_LOCAL, MARCAP_DIR, EXP_DIR, load_prices,
+    EXP, PRICES, UNIVERSE_LOCAL, MARCAP_DIR, EXP_DIR, load_prices, save_prices,
 )
 
 TOP = {"KOSPI": 20, "KOSDAQ": 10}
@@ -113,7 +113,60 @@ def price_usable(ticker: str, allow_fetch: bool) -> bool:
     if not allow_fetch:
         return False
     got = S.fetch_daum_daily(ticker)
-    return got is not None and len(got) > 0
+    if got is None or not len(got):
+        return False
+    # 새로 편입되는 종목은 백테스트 캐시에 없다 — 받은 이력을 포워드 가격 폴더에 바로 쌓는다
+    got = got.copy()
+    got["source"] = "daum"
+    save_prices(ticker, got)
+    return True
+
+
+def build_reference_pool(year: int, screen_date: str | None = None, refresh: bool = False,
+                         allow_fetch: bool = True) -> dict:
+    """`year`년 풀을 만들어 `data/universe_pit_forward.json` 에 기록하고 요약을 돌려준다.
+
+    `screen_date` 를 주면 그 날짜 스냅샷을 쓴다. marcap 이 아직 그날까지 갱신되지 않았으면
+    그 달의 마지막 스냅샷으로 만들고 `stale=True` 로 알린다(조용히 넘어가지 않는다).
+    """
+    screen_year = year - 1
+    frame = load_marcap(screen_year, refresh)
+    dec = frame[frame["Date"].dt.month == 12]
+    used, stale = None, False
+    if screen_date:
+        target = pd.Timestamp(screen_date)
+        hit = frame[frame["Date"] == target]
+        if not hit.empty:
+            used = target
+            frame = hit
+        elif not dec.empty:
+            used = dec["Date"].max()
+            stale = True
+            frame = frame[frame["Date"] == used]
+    if used is None:
+        if dec.empty:
+            raise RuntimeError(f"{screen_year}년 12월 marcap 스냅샷이 없다")
+        used = dec["Date"].max()
+        frame = frame[frame["Date"] == used]
+    prev = load_marcap(screen_year - 1, False)
+
+    codes = frame["Code"].astype(str).str.zfill(6).tolist()
+    usable = {c for c in codes if price_usable(c, allow_fetch)}
+    picks, subs, summary = select_pool(frame, year, prev, usable)
+    summary["stale"] = stale
+
+    store = json.loads(UNIVERSE_LOCAL.read_text(encoding="utf-8")) if UNIVERSE_LOCAL.exists() else {"pools": []}
+    store["source"] = "FinanceData marcap (KRX 전종목시세 일별 스냅샷) — 포워드 연말 재선정"
+    store["rules"] = "A17·A18 (spec 동결) — 시가총액 상위 KOSPI 20·KOSDAQ 10"
+    store["pools"] = [p for p in store.get("pools", []) if int(p["year"]) != year]
+    store["pools"].append({**summary, "picks": picks, "substituted": subs})
+    store["pools"].sort(key=lambda p: int(p["year"]))
+    UNIVERSE_LOCAL.parent.mkdir(parents=True, exist_ok=True)
+    UNIVERSE_LOCAL.write_text(json.dumps(store, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    audit = EXP_DIR / "data" / f"universe_audit_{year}.csv"
+    audit.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame([{**summary, **p} for p in picks]).to_csv(audit, index=False, encoding="utf-8-sig")
+    return {"summary": summary, "picks": picks, "substituted": subs, "audit": str(audit)}
 
 
 def main() -> int:
@@ -123,40 +176,9 @@ def main() -> int:
     ap.add_argument("--refresh", action="store_true", help="marcap parquet 다시 내려받기")
     ap.add_argument("--no-fetch", action="store_true")
     args = ap.parse_args()
-
-    screen_year = args.year - 1
-    frame = load_marcap(screen_year, args.refresh)
-    if args.screen_date:
-        target = pd.Timestamp(args.screen_date)
-        frame = frame[frame["Date"] == target]
-        if frame.empty:
-            raise SystemExit(f"[오류] {args.screen_date} 스냅샷이 없다(휴장일이거나 데이터 미갱신).")
-    else:
-        dec = frame[frame["Date"].dt.month == 12]
-        if dec.empty:
-            raise SystemExit(f"[오류] {screen_year}년 12월 스냅샷이 없다.")
-        last = dec["Date"].max()
-        frame = frame[frame["Date"] == last]
-    prev = load_marcap(screen_year - 1, False)
-
-    codes = frame["Code"].astype(str).str.zfill(6).tolist()
-    usable = set()
-    for c in codes:
-        if price_usable(c, not args.no_fetch):
-            usable.add(c)
-    picks, subs, summary = select_pool(frame, args.year, prev, usable)
-    print(json.dumps({**summary, "substituted": len(subs)}, ensure_ascii=False))
-
-    store = json.loads(UNIVERSE_LOCAL.read_text(encoding="utf-8")) if UNIVERSE_LOCAL.exists() else {"pools": []}
-    store["source"] = "FinanceData marcap (KRX 전종목시세 일별 스냅샷) — 포워드 연말 재선정"
-    store["rules"] = "A17·A18 (spec 동결) — 시가총액 상위 KOSPI 20·KOSDAQ 10"
-    store["pools"] = [p for p in store.get("pools", []) if int(p["year"]) != args.year]
-    store["pools"].append({**summary, "picks": picks, "substituted": subs})
-    store["pools"].sort(key=lambda p: int(p["year"]))
-    UNIVERSE_LOCAL.write_text(json.dumps(store, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    audit = EXP_DIR / "data" / f"universe_audit_{args.year}.csv"
-    pd.DataFrame([{**summary, **p} for p in picks]).to_csv(audit, index=False, encoding="utf-8-sig")
-    print(f"written {UNIVERSE_LOCAL.relative_to(ROOT)} ({args.year}: {len(picks)}종목), audit {audit.name}")
+    res = build_reference_pool(args.year, args.screen_date, args.refresh, not args.no_fetch)
+    print(json.dumps({**res["summary"], "substituted": len(res["substituted"])}, ensure_ascii=False))
+    print(f"written {UNIVERSE_LOCAL} ({args.year}: {len(res['picks'])}종목), audit {res['audit']}")
     return 0
 
 

@@ -491,6 +491,17 @@ class Market:
         self.actions = load_actions()
         self._tr = None
 
+    def ensure_tickers(self, tickers: list[str]) -> None:
+        """연말 재선정으로 새로 들어온 종목을 즉시 편입한다(가격 이력이 없으면 빈 시리즈)."""
+        added = [t for t in tickers if t not in self.series]
+        for t in added:
+            self.series[t] = load_prices(t)
+            self.ctx[t] = ExecutionContext(market=self.meta.get(t, {}).get("market", "KOSPI"),
+                                           instrument="STOCK", slippage_rate=SLIPPAGE)
+        if added:
+            self.tickers = sorted(set(self.tickers) | set(added))
+            self._tr = None
+
     def name(self, t: str) -> str:
         return self.meta.get(t, {}).get("name", t)
 
@@ -1131,11 +1142,43 @@ def load_runtime(until: date, state: dict | None = None, fetch: bool = True,
     return market, flags, stats
 
 
+def ensure_pool(day: date, pools: dict[int, list[str]], market: Market,
+                flags: list[dict]) -> dict[int, list[str]]:
+    """신호일의 체결 연도 풀이 없으면 그 자리에서 재선정한다(연말, A16).
+
+    풀이 없으면 그 달 리밸런싱이 통째로 건너뛰어지므로 자동으로 만든다. 만든 결과·실패·
+    기준일 지연은 `data_flags.csv` 에 남긴다.
+    """
+    year = day.year + 1 if day.month == 12 else day.year
+    if pooling := pools.get(year):
+        return pools
+    try:
+        import build_pool
+        res = build_pool.build_reference_pool(year, screen_date=str(day) if day.month == 12 else None,
+                                              refresh=True, allow_fetch=True)
+    except Exception as exc:  # noqa: BLE001 — 실패는 기록하고 그날은 신호 없이 넘어간다
+        flags.append({"date": str(day), "kind": "POOL_BUILD_FAILED", "ticker": "",
+                      "detail": f"{year}년 풀 재선정 실패: {type(exc).__name__}: {exc}"})
+        return pools
+    summary = res["summary"]
+    flags.append({"date": str(day), "kind": "POOL_BUILT", "ticker": "",
+                  "detail": f"{year}년 풀 {len(res['picks'])}종목(기준일 {summary['screen_date']}, "
+                            f"대체 {len(res['substituted'])}건)"})
+    if summary.get("stale"):
+        flags.append({"date": str(day), "kind": "POOL_SCREEN_DATE_STALE", "ticker": "",
+                      "detail": f"marcap 이 {day} 스냅샷까지 갱신되지 않아 {summary['screen_date']} 기준으로 선정"})
+    pools = load_pools()
+    market.ensure_tickers(sorted({t for pool in pools.values() for t in pool}))
+    return pools
+
+
 def process(days: list[date], state: dict, market: Market, pools: dict, dry: bool) -> dict:
     flags: list[dict] = []
     out = {"days": [], "fills": [], "missed": [], "signals": [], "rows": [], "holdings": [],
            "flags": flags, "orders": None, "reports": [], "signal_rows": []}
     for day in days:
+        if is_month_end_signal(day):
+            pools = ensure_pool(day, pools, market, flags)
         res = run_one_day(state, day, market, pools, flags)
         out["days"].append(str(day))
         out["fills"] += res["fills"]
