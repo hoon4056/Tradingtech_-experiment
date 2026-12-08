@@ -94,6 +94,7 @@ def make_lab(tmp_path: Path, monkeypatch, seed_prices: dict | None = None):
         "PENDING_JSON": exp_dir / "pending_orders.json", "HOLDINGS_CSV": exp_dir / "holdings.csv",
         "SIGNAL_CSV": exp_dir / "signal_log.csv", "FLAGS_CSV": exp_dir / "data_flags.csv",
         "RUNLOG_JSONL": exp_dir / "run_log.jsonl", "OTS_MANIFEST": exp_dir / "ots" / "manifest.json",
+        "MANIFEST_JSON": exp_dir / "manifest.json",
     }
     for k, v in patches.items():
         monkeypatch.setattr(fr, k, v)
@@ -357,10 +358,11 @@ def test_seal_writes_manifest_and_verifies(tmp_path, monkeypatch):
         return {"calendars": {"test": "submitted"}}
 
     monkeypatch.setattr(fr.otstamp, "stamp_file", fake_stamp)
+    fr.MANIFEST_JSON.write_text(json.dumps({"as_of": "2026-12-08"}), encoding="utf-8")
     res = fr.seal_day(date(2026, 12, 8))
-    assert len(res["sealed"]) == 2
+    assert len(res["sealed"]) == 3
     man = fr.read_json(fr.OTS_MANIFEST)
-    assert len(man["items"]) == 2
+    assert len(man["items"]) == 3
     for item in man["items"]:
         ots = fr.EXP_DIR / item["ots"]
         assert ots.exists()
@@ -368,7 +370,7 @@ def test_seal_writes_manifest_and_verifies(tmp_path, monkeypatch):
         assert verified["ok"] and verified["digest_match"]
     # 같은 내용을 다시 봉인하면 건너뛴다(제출 시각을 덮어쓰지 않는다)
     again = fr.seal_day(date(2026, 12, 8))
-    assert again["sealed"] == [] and len(again["skipped"]) == 2
+    assert again["sealed"] == [] and len(again["skipped"]) == 3
 
 
 def test_verify_detects_tampering(tmp_path, monkeypatch):

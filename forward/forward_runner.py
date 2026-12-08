@@ -673,7 +673,7 @@ def fill_book(book: dict, book_name: str, day: date, bars: dict[str, Bar], marke
             "net_cash_flow": f.net_cash_flow, "realized_pnl": round(realized, 2),
             "position_id": f"{t}-P", "lot_id": f"{t}-L{len(lots)}" if lots else f"{t}-CLOSED",
             "cash_after": r2(book["cash"]), "equity_after": "",
-            "note": outcome.note,
+            "note": "" if outcome.note.startswith("qty reduced") else outcome.note,
         })
     book["pending"] = []
     return fills, missed
@@ -1041,6 +1041,15 @@ def write_weekly_report(state: dict, day: date, market: Market) -> Path | None:
     nav = float(row["nav_index"])
     bench = float(row["bench_index_nav"])
     strat = state["books"]["STRATEGY"]
+    # 신호 지연: 신호일 다음 거래일이 아니라 그 뒤에 체결된 건수(거래일 기준)
+    cal = market.calendar()
+    pos = {d.isoformat(): i for i, d in enumerate(cal)}
+    lags = []
+    for r in wk.itertuples():
+        s, f = r.signal_date, r.date
+        if s in pos and f in pos:
+            lags.append(max(0, pos[f] - pos[s] - 1))
+    lag_txt = f"{sum(1 for x in lags if x > 0)}건(최대 {max(lags) if lags else 0}거래일)" if lags else "체결 없음"
     held = ", ".join(f"{market.name(t)}({p['quantity']}주)" for t, p in strat["positions"].items()) or "없음"
     lines = [
         f"# 5-1호 포워드 주간 리포트 — {week_start.isoformat()} ~ {day.isoformat()}", "",
@@ -1054,7 +1063,7 @@ def write_weekly_report(state: dict, day: date, market: Market) -> Path | None:
         f"- 보유: {held}",
         f"- 이번 주 체결: {len(wk)}건 (매수 {len(wk[wk['side'] == 'BUY']) if len(wk) else 0}·매도 {len(wk[wk['side'] == 'SELL']) if len(wk) else 0})",
         f"- 이번 주 미체결·조정: {len(mk)}건",
-        f"- 신호 지연: {0 if state.get('last_signal_date') else '해당 없음(아직 월말 신호 전)'}",
+        f"- 신호 지연: {lag_txt}",
         f"- 데이터 경고: {len(fk)}건" + (": " + "; ".join(sorted(set(fk['kind']))) if len(fk) else ""),
         "",
         "## 다음 예정",
@@ -1128,8 +1137,6 @@ def process(days: list[date], state: dict, market: Market, pools: dict, dry: boo
             out["signals"].append(res["signal"])
         out["signal_rows"] = out.get("signal_rows", []) + res["signal_rows"]
         out["orders"] = res["orders"]
-        if day.weekday() == 4:
-            out["reports"].append(str(write_weekly_report(state, day, market)))
     return out
 
 
@@ -1191,6 +1198,16 @@ def cmd_run(args) -> int:
     })
     write_json(STATE_PATH, strip_state(state))
     write_manifest(date.fromisoformat(last_day))
+    report = None
+    if date.fromisoformat(last_day).weekday() == 4:
+        report = write_weekly_report(state, date.fromisoformat(last_day), market)
+    if report:
+        try:
+            runlog_report = str(report.relative_to(ROOT))
+        except ValueError:
+            runlog_report = str(report)
+    else:
+        runlog_report = None
 
     sealed: dict = {}
     if not args.no_seal:
@@ -1206,7 +1223,8 @@ def cmd_run(args) -> int:
     runlog = {"date": last_day, "mode": "init" if args.init else "run", "days": result["days"],
               "stats": stats, "fills": len(result["fills"]), "missed": len(result["missed"]),
               "flags": len(flags), "signals": result["signals"], "pending": len(result["orders"] or []),
-              "sealed": sealed, "commit": commit, "at": datetime.now(KST).isoformat(timespec="seconds")}
+              "sealed": sealed, "commit": commit, "report": runlog_report,
+              "at": datetime.now(KST).isoformat(timespec="seconds")}
     _write_runlog(runlog)
     print(json.dumps({k: v for k, v in runlog.items() if k != "stats"}, ensure_ascii=False, indent=2))
     return 0
