@@ -1285,7 +1285,7 @@ def cmd_run(args) -> int:
         commit = git_sync(msg, push=not args.no_push)
     else:
         commit = {"commit": "", "pushed": False, "note": "--no-commit"}
-    runlog = {"date": last_day, "mode": "init" if args.init else "run", "days": result["days"],
+    runlog = {"date": last_day, "mode": "init" if getattr(args, "init", False) else "run", "days": result["days"],
               "stats": stats, "fills": len(result["fills"]), "missed": len(result["missed"]),
               "flags": len(flags), "signals": result["signals"], "pending": len(result["orders"] or []),
               "sealed": sealed, "commit": commit, "report": runlog_report,
