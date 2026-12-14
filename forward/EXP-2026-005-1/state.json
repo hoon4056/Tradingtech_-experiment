@@ -2,7 +2,7 @@
   "exp_id": "EXP-2026-005-1",
   "seed": 100000000.0,
   "start_date": "2026-12-08",
-  "last_processed_date": "2026-12-11",
+  "last_processed_date": "2026-12-14",
   "last_signal_date": null,
   "last_signal_month": null,
   "pool_year": 2026,
@@ -32,10 +32,10 @@
   },
   "bench": {
     "base_date": "2026-12-08",
-    "nav": 957.0653545143053,
+    "nav": 977.3446419617536,
     "prev": {
-      "KOSPI": 5064.32,
-      "KOSDAQ": 707.88
+      "KOSPI": 5131.24,
+      "KOSDAQ": 734.17
     }
   },
   "ots": {
