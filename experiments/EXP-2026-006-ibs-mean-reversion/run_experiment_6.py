@@ -325,7 +325,8 @@ def build_trade_log(out: RunOutput) -> tuple[pd.DataFrame, list[dict]]:
     events.sort(key=lambda e: (e[0], e[1], getattr(e[3], "ticker", "")))
 
     def _close_lot(lot: dict, take: int, exit_date: date, exit_gross_per_share: float,
-                   exit_price: float, exit_reason: str) -> None:
+                   exit_price: float, exit_reason: str) -> tuple[float, str]:
+        """로트의 일부/전부를 청산한다. 같은 로트의 부분 청산은 한 청산 포지션으로 합산한다."""
         nonlocal lot_seq
         entry_open = lot["entry_open_raw"]
         exit_open = float(RAW_OPENS[lot["ticker"]].get(exit_date, exit_gross_per_share))
@@ -333,25 +334,52 @@ def build_trade_log(out: RunOutput) -> tuple[pd.DataFrame, list[dict]]:
         pnl = (exit_gross_per_share - lot["unit_cost"]) * take
         cost_won = gross_pnl_raw - pnl
         entry_cost = lot["unit_cost"] * take
-        lot_seq += 1
-        closed_lots.append({
-            "lot_id": f"{lot['ticker']}-L{lot_seq}",
-            "ticker": lot["ticker"], "name": NAMES[lot["ticker"]],
-            "entry_date": lot["entry_date"], "exit_date": exit_date,
-            "quantity": take,
-            "entry_price_fill": round(lot["entry_fill_price"], 2),
-            "exit_price_fill": round(exit_price, 2),
-            "entry_open_raw": round(entry_open, 2), "exit_open_raw": round(exit_open, 2),
-            "pnl": pnl, "entry_cost": entry_cost,
-            "net_return": pnl / entry_cost if entry_cost else 0.0,
-            "gross_return_raw": exit_open / entry_open - 1 if entry_open > 0 else 0.0,
-            "cost_won": cost_won,
-            "cost_pct": cost_won / (entry_open * take) if entry_open > 0 else 0.0,
-            "days_held_calendar": (exit_date - lot["entry_date"]).days,
-            "days_held_trading": CAL_IDX.get(exit_date, 0) - CAL_IDX.get(lot["entry_date"], 0),
-            "exit_reason": exit_reason,
-            "exit_gross_per_share": exit_gross_per_share,
-        })
+        idx = lot.get("closed_idx")
+        if idx is None:
+            lot_seq += 1
+            idx = len(closed_lots)
+            lot["closed_idx"] = idx
+            lot["closed_exit_open_sum"] = 0.0
+            lot["closed_exit_fill_sum"] = 0.0
+            lot["closed_exit_net_sum"] = 0.0
+            closed_lots.append({
+                "lot_id": f"{lot['ticker']}-L{lot_seq}",
+                "ticker": lot["ticker"], "name": NAMES[lot["ticker"]],
+                "entry_date": lot["entry_date"], "exit_date": exit_date,
+                "quantity": 0,
+                "entry_price_fill": round(lot["entry_fill_price"], 2),
+                "exit_price_fill": 0.0,
+                "entry_open_raw": round(entry_open, 2), "exit_open_raw": 0.0,
+                "pnl": 0.0, "entry_cost": 0.0,
+                "net_return": 0.0, "gross_return_raw": 0.0,
+                "cost_won": 0.0, "cost_pct": 0.0,
+                "days_held_calendar": 0, "days_held_trading": 0,
+                "exit_reason": exit_reason,
+                "exit_gross_per_share": 0.0,
+                "partial_exit_count": 0,
+            })
+        rec = closed_lots[idx]
+        rec["quantity"] += take
+        rec["pnl"] += pnl
+        rec["entry_cost"] += entry_cost
+        rec["cost_won"] += cost_won
+        rec["partial_exit_count"] += 1
+        lot["closed_exit_open_sum"] += exit_open * take
+        lot["closed_exit_fill_sum"] += exit_price * take
+        lot["closed_exit_net_sum"] += exit_gross_per_share * take
+        qty = rec["quantity"]
+        rec["exit_date"] = exit_date
+        rec["exit_price_fill"] = round(lot["closed_exit_fill_sum"] / qty, 2)
+        rec["exit_open_raw"] = round(lot["closed_exit_open_sum"] / qty, 2)
+        rec["exit_gross_per_share"] = lot["closed_exit_net_sum"] / qty
+        rec["net_return"] = rec["pnl"] / rec["entry_cost"] if rec["entry_cost"] else 0.0
+        rec["gross_return_raw"] = (lot["closed_exit_open_sum"] / qty) / entry_open - 1 if entry_open > 0 else 0.0
+        rec["cost_pct"] = rec["cost_won"] / (entry_open * qty) if entry_open > 0 else 0.0
+        rec["days_held_calendar"] = (exit_date - rec["entry_date"]).days
+        rec["days_held_trading"] = CAL_IDX.get(exit_date, 0) - CAL_IDX.get(rec["entry_date"], 0)
+        if rec["partial_exit_count"] == 1:
+            rec["exit_reason"] = exit_reason
+        return pnl, rec["lot_id"]
 
     for day, _, kind, obj in events:
         if kind == "ACTION":
@@ -369,9 +397,8 @@ def build_trade_log(out: RunOutput) -> tuple[pd.DataFrame, list[dict]]:
                         take = lot["qty"]
                         share_proceeds = proceeds * take / qty_total if qty_total else 0.0
                         net_per_share = share_proceeds / take if take else 0.0
-                        before = len(closed_lots)
-                        _close_lot(lot, take, day, net_per_share, net_per_share, reason)
-                        realized += closed_lots[-1]["pnl"]
+                        pnl_part, _lid = _close_lot(lot, take, day, net_per_share, net_per_share, reason)
+                        realized += pnl_part
                     seq += 1
                     rows.append({
                         "date": day, "exp_id": EXP, "variant": out.variant, "window": out.window,
@@ -410,7 +437,7 @@ def build_trade_log(out: RunOutput) -> tuple[pd.DataFrame, list[dict]]:
         if f["side"] == "BUY":
             unit = (f["gross_amount"] + f["commission"]) / f["quantity"]
             lots[ticker].append({
-                "qty": int(f["quantity"]), "unit_cost": unit,
+                "ticker": ticker, "qty": int(f["quantity"]), "unit_cost": unit,
                 "entry_date": f["date"], "entry_fill_price": float(f["price"]),
                 "entry_open_raw": float(RAW_OPENS[ticker].get(f["date"], f["price"])),
             })
@@ -420,9 +447,9 @@ def build_trade_log(out: RunOutput) -> tuple[pd.DataFrame, list[dict]]:
             while remaining > 0 and lots[ticker]:
                 lot = lots[ticker][0]
                 take = min(remaining, lot["qty"])
-                _close_lot(lot, take, f["date"], net_per_share, float(f["price"]), f["reason"])
-                realized += closed_lots[-1]["pnl"]
-                lot_ids.append(closed_lots[-1]["lot_id"])
+                pnl_part, lid = _close_lot(lot, take, f["date"], net_per_share, float(f["price"]), f["reason"])
+                realized += pnl_part
+                lot_ids.append(lid)
                 lot["qty"] -= take
                 remaining -= take
                 if lot["qty"] == 0:
@@ -525,7 +552,7 @@ def exposure_stats(out: RunOutput, trades: pd.DataFrame) -> dict:
     }
 
 
-def verification(out: RunOutput) -> dict:
+def verification(out: RunOutput, n_slots: int = 10) -> dict:
     daily = out.daily
     violations = 0
     for f in out.fills:
@@ -562,6 +589,9 @@ def verification(out: RunOutput) -> dict:
         "entry_attempts": int(getattr(out.strategy, "entry_attempts", 0)),
         "entry_skipped_lot": int(getattr(out.strategy, "entry_skipped_lot", 0)),
         "exit_orders": int(getattr(out.strategy, "exit_orders", 0)),
+        "exit_carry_expired": int(getattr(out.strategy, "exit_carry_expired", 0)),
+        "max_open_positions": int(daily["open_positions"].max()),
+        "over_slot_days": int((daily["open_positions"] > n_slots).sum()),
     }
 
 
@@ -782,7 +812,7 @@ def main() -> None:
             "regime": regime_table(daily["equity"], dates, calendar, weights),
             "yearly_returns": yearly_returns(daily["equity"], dates),
         },
-        "verification": verification(out),
+        "verification": verification(out, VARIANTS[args.variant]["n_slots"]),
     }
 
     suffix = f"{args.variant}_{args.window}"
