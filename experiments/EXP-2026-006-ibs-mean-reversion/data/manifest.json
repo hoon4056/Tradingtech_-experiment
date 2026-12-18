@@ -1,0 +1,1113 @@
+{
+  "exp_id": "EXP-2026-006-ibs-mean-reversion",
+  "source": {
+    "listed": "Daum 금융 API (adjusted=false) — 원주가·원거래대금 (5-1호 스냅샷 재사용)",
+    "delisted": "네이버 siseJson (조정계열) — 폐지 6종목, 데이터 게이트 통과분만 (5-1호 스냅샷)",
+    "corporate_actions": "Yahoo split/dividend events + 원주가 점프·네이버 평탄 대조 (5-1호 원장)",
+    "index": "네이버 siseJson KOSPI·KOSDAQ 가격지수 (5-1호 스냅샷)",
+    "universe": "FinanceData marcap 연말 스냅샷 PIT 시가총액 상위 30 (5-1호 universe_pit_mcap.json)",
+    "adjusted": "네이버 siseJson 조정계열 (data/adjusted, 지표 전용 — SMA200 계산)"
+  },
+  "collected_at": "2026-12-18T16:14:35+09:00",
+  "copied_from": "experiments/EXP-2026-005-1-dual-momentum-mcap-10y/data (2026-12-07 스냅샷)",
+  "pool_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "tickers": [
+    "000250",
+    "000270",
+    "000660",
+    "000810",
+    "003670",
+    "005290",
+    "005380",
+    "005490",
+    "005930",
+    "006400",
+    "009150",
+    "009540",
+    "010130",
+    "012330",
+    "012450",
+    "015760",
+    "017670",
+    "028260",
+    "028300",
+    "032500",
+    "032830",
+    "034020",
+    "034230",
+    "034730",
+    "035420",
+    "035720",
+    "036490",
+    "036570",
+    "041510",
+    "042660",
+    "048260",
+    "051900",
+    "051910",
+    "055550",
+    "065350",
+    "066570",
+    "066970",
+    "068270",
+    "068760",
+    "086520",
+    "087010",
+    "091990",
+    "095700",
+    "096530",
+    "096770",
+    "105560",
+    "108490",
+    "112040",
+    "196170",
+    "207940",
+    "214370",
+    "247540",
+    "253450",
+    "257720",
+    "263750",
+    "277810",
+    "278280",
+    "293490",
+    "298380",
+    "310210",
+    "328130",
+    "329180",
+    "347850",
+    "348370",
+    "357780",
+    "373220",
+    "402340",
+    "403870",
+    "950160"
+  ],
+  "n_tickers": 69,
+  "delta": {
+    "share_actions_all": 26,
+    "dividends_all": 596,
+    "delistings": 3,
+    "delisted_in_universe": [
+      "036490",
+      "048260",
+      "091990"
+    ],
+    "rows_total": 216824,
+    "zero_volume_rows": 1838
+  },
+  "files": {
+    "raw5/000250.csv": {
+      "sha256": "ce8ed52a3427079f8f70bc3a8c55bf7ede8b866c1bc33d40b81c2f13a69aae3c",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/000250.csv": {
+      "sha256": "62cac3ad6b8993950696cd79500e82d87f42b5f0acc26bd91dcf1f1e25285b1d",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/000270.csv": {
+      "sha256": "524bd6fc346c3cf1e7a7f65f4061d6079a5383ab7ac6f46ca44dc2b2069bac0c",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/000270.csv": {
+      "sha256": "99ace578ee299d9af2d10dc2bae6c2b3d29f669ace30e48a5204aa75055a5ae4",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/000660.csv": {
+      "sha256": "7fa995a58725f5b91489be8a37b4d0af563cedbb82807ef45a1ba9c07a526d72",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/000660.csv": {
+      "sha256": "e53439fe74d3701f649eb74de59ecdce7caaf4b8f54fd70bbae560579583d514",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/000810.csv": {
+      "sha256": "08ccfaeaa462ea933b2a055a180be4fa1f7c1080bc34f215021c8f8124ea8f2c",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/000810.csv": {
+      "sha256": "1974b50fa6d491b858b444c795a552b37397636e4074c50158e2dbb779f710ab",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/003670.csv": {
+      "sha256": "9cf7d73f2a1d639bb2a26d63d9d0d18aede491cf1f27712d47391b9fe8816773",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/003670.csv": {
+      "sha256": "568a1cf470c20f0f8d6241e1efb2ec83d656a355a290a0ae8a7cd2ba06b3d514",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/005290.csv": {
+      "sha256": "8fe812307f069a1905176cc0f946f998f1ad8bcdcc77510348edc7df8d6acad4",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/005290.csv": {
+      "sha256": "6df6a26aefb9cd35e54de117c1f6ef3ab689c347e81f80fe3e520cc29b828fd8",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/005380.csv": {
+      "sha256": "6d54cbbc29d5d922e0b3ed6d7428217b67592c7011a19a61e25b7bd644e1f38d",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/005380.csv": {
+      "sha256": "17aaa77f353fa7ce0f9e11d77dbf8e6cdab123a11f7a3e0966fbf27b20265939",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/005490.csv": {
+      "sha256": "ce0f49ca4b7adbb01f14958d67713a51d62e5cbf09ebb59e42a8f89b152feeae",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/005490.csv": {
+      "sha256": "ebcf3d4cc16c62e902abd35ac6094785bf22f911e5e8f24a0d3e5a308796f708",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/005930.csv": {
+      "sha256": "729a6c31e16d359c9fff01cef8446469ed4e9393c09f9431ed68853b15f58846",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/005930.csv": {
+      "sha256": "85fad327546addfee6b657b8bc9dcef689c7f6cd61bf4ca0b4f3584f01e0381b",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/006400.csv": {
+      "sha256": "b640b341f885919c09a3611d749e5ad8810cd60f96f918a9ac407b935e81b769",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/006400.csv": {
+      "sha256": "e4ca9c6b8d70034834a9f9524b9555991d333cd4c4e673a6cef1af1bbcffab71",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/009150.csv": {
+      "sha256": "4c7ad6d4a3943bccad15f93bfc213766540f4fc19f834c8477ac56507ff93146",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/009150.csv": {
+      "sha256": "11f87b59bc98afc23ae5331538e8a89c69a9f2d21c3ee5cfeb9425411bddf2df",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/009540.csv": {
+      "sha256": "bff8ea048fe891608ed3c76d95a272b71c5e7b6a0670d32180203695ef9bcd89",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/009540.csv": {
+      "sha256": "f3563301eb6e6059cb305ce7852086ea99cb22a9f8fe9151abd770bed64202c8",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/010130.csv": {
+      "sha256": "35010af06366ad2ebb61bf475468f8e0225d490173a3992f37bea66f29bd17d0",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/010130.csv": {
+      "sha256": "0b37d5fa4b43a2a664328dabe82a9c4ee498a4170ab2809e16ccabf3bb45a72e",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/012330.csv": {
+      "sha256": "b8ec00807aaf05ac79d5ba10b6f51870fa071dfd9d7c980d92b9e0accc2865d5",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/012330.csv": {
+      "sha256": "049cdc7f7c401775d4b16bd92a46690a5d73cbc98e69db1905dc71b0da4df801",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/012450.csv": {
+      "sha256": "a60f7a6a80c7f70e92766dff7e0fe55729c83a5204f305fd561ab912c4ac96e3",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/012450.csv": {
+      "sha256": "5eaeae0314e9e44b11ee7bb2438d2bca34e444fe9afc887023a61b0976f4990a",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/015760.csv": {
+      "sha256": "238f83a121ae98fde7bf9fa6d15ccc6e2131ae73ed92bba64e597ee462995103",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/015760.csv": {
+      "sha256": "6d1410790232f5945cfcd0c84936608a9d3a059aa751890b6103fa8e78b0b7eb",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/017670.csv": {
+      "sha256": "539aa7471b7cb667f112c8d74005bc545b87e874e52d899ab448766f7780ce6f",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/017670.csv": {
+      "sha256": "87ec9ddbf98bd61a677965343dbf5d5f06a854f79edb5bdaefa78d6dfbe61020",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/028260.csv": {
+      "sha256": "623cee17ee32fdea84d8068ae4dc1d117f29e7bf9d108cae67ac1040fe8c8933",
+      "rows": 2936,
+      "start": "2014-12-18",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/028260.csv": {
+      "sha256": "ff40437625163b8491bb885e9dbc71b25d2fd63f4b20cc19f9e1517e5db61c10",
+      "rows": 2936,
+      "start": "2014-12-18",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/028300.csv": {
+      "sha256": "33cf5a932e9ce4a432398a0b5ca27eb1e6c7622c05592a3db7b83eb7b67374e1",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/028300.csv": {
+      "sha256": "f766159700c60aeb1f68c66023e27801ad714708bcd982af249dec1f5064945b",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/032500.csv": {
+      "sha256": "588c6b227d8f0c1dda1d8589dc4fecc2c6afbb23620029f4f50999078fa40314",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/032500.csv": {
+      "sha256": "d8caf249e1b821937701004940a7d9af36b9fadd5140c377435b3db5e765e452",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/032830.csv": {
+      "sha256": "fc241230a2be8804bcca0cbc84acbf9b520dca73e961e5157bc5b864b1556a0f",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/032830.csv": {
+      "sha256": "6184f58252972c101d3023a820c8012de10d1a94354a9a49693c47c96ffea58f",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/034020.csv": {
+      "sha256": "8bffb8c5ae62e8c2d9412d8aa8da1d6037dd40d7f52b54324e0b46658e67c0fe",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/034020.csv": {
+      "sha256": "905672fb30de318d620df913e1035c608a418c3f547c536c82ebfedaa1a96c98",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/034230.csv": {
+      "sha256": "bf2dc679c6637bb0dcaf24bfd10b0f2931160b4eaf3501f3d89091193239effc",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/034230.csv": {
+      "sha256": "ef7c275993beba17f6b7d7aaf17fed72a93108e6d7162ee0f0aac070b172d55e",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/034730.csv": {
+      "sha256": "f9b9a72604c7a6b9803d154df8e905f849d63df04ff61dabad736cad9635ccbb",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/034730.csv": {
+      "sha256": "bed0b8d19c11a55b892dc7d296794e3b66548952e170a2bfe61c44d00d254dbf",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/035420.csv": {
+      "sha256": "76d6763239123c3eff8c8f9bda67174648282b1871b65331ada77e489bdfdcf5",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/035420.csv": {
+      "sha256": "940a0541703b177674ef5cb27a7b742f5f86a3b10a0774fab7ce48193db07595",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/035720.csv": {
+      "sha256": "b067f193c14d4be159adba4ad906ca390940f9b1e177e1a96847e54031752aa1",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/035720.csv": {
+      "sha256": "edda42c18bce6745fac8028b3158f6bb7bfe7e1ce04f3c7d70f313b29a2cbc7a",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/036490.csv": {
+      "sha256": "797582ae9798f092b5f576e3c31a7be6e08a7104ad1bf56926b78cf7f86c6268",
+      "rows": 1964,
+      "start": "2014-01-02",
+      "end": "2021-12-24",
+      "source": "naver"
+    },
+    "adjusted/036490.csv": {
+      "sha256": "8585d2db6214cb3dd49f1050dc87062469016adb05d63bf39e03e63fdf1a32bb",
+      "rows": 1964,
+      "start": "2014-01-02",
+      "end": "2021-12-24",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/036570.csv": {
+      "sha256": "43c98b1cb6ec3046e62e30b0000ba63a978be4e44cd22dd9ff11d6780496a749",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/036570.csv": {
+      "sha256": "0a74ba41e56b4c90380d771d08eb9bc0fb39338bb6dbac4a913cbe44930eb5ff",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/041510.csv": {
+      "sha256": "c8a77cc8014f96a218b9f9a9786b936375121a6d9ed52a5ef7ad26200cea722b",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/041510.csv": {
+      "sha256": "372a2957b76dfd5467d225d9d93f2602275fa2fd6461603ec27b6cddbcffa59d",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/042660.csv": {
+      "sha256": "f818d674cf4de0d535b16660e03c2aae1e5f8d66da3d129a527e8f6bc032b310",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/042660.csv": {
+      "sha256": "456cced2abb3e1a9375860699f38c61dceeec6cf2c9bd8e8868be526825431d8",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/048260.csv": {
+      "sha256": "dd316731756bbc442d7ee29ae7522a1f206e0177b2d45142fe2f751f023c5138",
+      "rows": 2367,
+      "start": "2014-01-02",
+      "end": "2023-08-11",
+      "source": "naver"
+    },
+    "adjusted/048260.csv": {
+      "sha256": "6b5c29de16e1715aa47cb5eea471fa18b6838e8c9ce319d8e9550a6d500eabab",
+      "rows": 2367,
+      "start": "2014-01-02",
+      "end": "2023-08-11",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/051900.csv": {
+      "sha256": "3b6f0c528440e5a770951ba35d62b118d11cab7bf4b366f0e680da050391d62a",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/051900.csv": {
+      "sha256": "ac3e3cc882995e17bf9ad50004a73f6120024e16fbf7861df396f2d6819dccb9",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/051910.csv": {
+      "sha256": "d24a6496d53b15c73ae670394c443082c2735c720705e70a1263c7109ce84a17",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/051910.csv": {
+      "sha256": "7968d87a664151bfc5bf7e6baba083b297bb4a184f54619024f90066f035acb3",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/055550.csv": {
+      "sha256": "a49ae41cc4fb702b8d9276105224fc4e6cfc8975c4d97ec628f31727b3f77f51",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/055550.csv": {
+      "sha256": "9975664da408de8ed614454094ef5d2fb613dbe480b1b1998fb3aa3c91fbd6cd",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/065350.csv": {
+      "sha256": "44372183f8490c55a2ba7f852f5fcdab693f9c61a1e4687dc935aeda60645d0b",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/065350.csv": {
+      "sha256": "6fa81e0b8192c4210cf83097c4377e98db4b8067bb9cd9de7105eb88e56f3a9b",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/066570.csv": {
+      "sha256": "a37b1a3d9852eb2358796ee5b8146e74bf3e39cdd567ab618a58514192a62ebc",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/066570.csv": {
+      "sha256": "649c38148bb232fcc64100cbc4d5646ffb3076eaae3e64cbeae71497a83a1c43",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/066970.csv": {
+      "sha256": "4212bfccbf86272e457bff6bbefc44651872346a056d43d1c73340c189a876d1",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/066970.csv": {
+      "sha256": "e63b490e60c081efc10f0206a2d1ac8ab1223cb48c8cf751ed68f68313f24813",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/068270.csv": {
+      "sha256": "37bae64c1bed4ae18fea745419f69cf5bc16069b8749f46a84b7aee959d8c25d",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/068270.csv": {
+      "sha256": "b04c11100bbd4e654a253f69638a192b6035c38766f8d78032d24f668c807c64",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/068760.csv": {
+      "sha256": "f879899e9fbde0f7444517025fa2630d4c89db9805e7f7051a16e99d4b5a6cfe",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/068760.csv": {
+      "sha256": "f0d56f1ae57e28fa82c1e8ba2ca4ba9a2dd1436528baabe72cc2d42acec7c8aa",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/086520.csv": {
+      "sha256": "79e1f708bcc4af30b8b0485887f0aa90e3967aec6692ce94070ca4fb5dc1be76",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/086520.csv": {
+      "sha256": "8535f8593e10b8a098c804188da4be78eb3b5a024697561f6e0cbf218fa55157",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/087010.csv": {
+      "sha256": "9b95339fa20bc3fe7ca803cf2aa1423fb90e8a72649ecc0025c57ed9810a7610",
+      "rows": 2791,
+      "start": "2015-07-22",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/087010.csv": {
+      "sha256": "2dea008e3d67db849e866aa94215e29c7730a396e7161c5f7d284f07f95a2940",
+      "rows": 2791,
+      "start": "2015-07-22",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/091990.csv": {
+      "sha256": "4eca6baaa98fcab75372dc4da64a2102fe518626c31405c4fa55726b8c1453a9",
+      "rows": 1587,
+      "start": "2017-07-28",
+      "end": "2024-01-11",
+      "source": "naver"
+    },
+    "adjusted/091990.csv": {
+      "sha256": "2a50faf208315a94edd3a946c5e3a62829f964720cbd804b40040886a9fa6201",
+      "rows": 1587,
+      "start": "2017-07-28",
+      "end": "2024-01-11",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/095700.csv": {
+      "sha256": "20f98a0febaed150df7e44cd3dd9c49d1032c79904dd76e12db7c3cb8015f0ca",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/095700.csv": {
+      "sha256": "02bf31aa015f1c631153b05985e8b47e306c592b08293d1d31a022c547f8dc81",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/096530.csv": {
+      "sha256": "3f01356b7b19416678575ded842aba4890c34209288d4b68a79655b536348b48",
+      "rows": 3993,
+      "start": "2010-09-10",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/096530.csv": {
+      "sha256": "53c77f6373f597f3167a29fbe269d9b4506065e70c90a37d6c46552b868e890d",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/096770.csv": {
+      "sha256": "3a05f541e27b1c672e958d17d134aa995a95dfa981014841a5c8320538b3d83b",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/096770.csv": {
+      "sha256": "0dbb2d6d4ca9a4608d5d6c7db70f9487d1b43970c93400a0c214639789abdb7c",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/105560.csv": {
+      "sha256": "5c5bdd11e59a2e5bce5b2a765ff2c6b2f193d8d83d768ef4d5969d36635fffea",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/105560.csv": {
+      "sha256": "9e163af1078445275f67352c3d45057da98d586c01b43f59c08b1781aa421fd0",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/108490.csv": {
+      "sha256": "95630ea259364b04db5daf50c2a4d832d62d73e13101fcce62054a50100d4a19",
+      "rows": 1992,
+      "start": "2018-10-26",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/108490.csv": {
+      "sha256": "18d60fef4093e0242a82458f7ce1012fc9a47b52c6de4bf20b8ad5178a48d6ca",
+      "rows": 1992,
+      "start": "2018-10-26",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/112040.csv": {
+      "sha256": "ccd3a772d5c5096de702cdbdf20cce3c644ca41b344b856cf2c9551f078a9080",
+      "rows": 4000,
+      "start": "2010-09-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/112040.csv": {
+      "sha256": "4673e556ba7d35329774f367752d87585ce63de7ea75bec4674751483c3a524f",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/196170.csv": {
+      "sha256": "b7c9aeadbeed573b96b766ca808bab216ab2686ea40edb5ea9f0f892cbc2af14",
+      "rows": 2940,
+      "start": "2014-12-12",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/196170.csv": {
+      "sha256": "3a9e3f136edcd5f59b2cfbf6e20737e8ab28949f253dc3bb07bd82b2cc71ba9a",
+      "rows": 2940,
+      "start": "2014-12-12",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/207940.csv": {
+      "sha256": "c30d98612d19a7195f310fb321d75447006c762817ec58135b5de5352131abab",
+      "rows": 2470,
+      "start": "2016-11-10",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/207940.csv": {
+      "sha256": "f071d5f357b234d8a5deb5669241f677579323038555a2da44a2c4d3c45bb721",
+      "rows": 2470,
+      "start": "2016-11-10",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/214370.csv": {
+      "sha256": "717a1852334b79dc181326ae4128a1676530856859056f51b7b8037d87fc0906",
+      "rows": 2711,
+      "start": "2015-11-17",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/214370.csv": {
+      "sha256": "9f6ee1edd0c3f55bda8521458cedb47f680d0f6952e02f44d82a9c43b206905e",
+      "rows": 2711,
+      "start": "2015-11-17",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/247540.csv": {
+      "sha256": "a9f2a5516307e053c3f59086c8a9e76995eb45f37400caabf4803545daa420a2",
+      "rows": 1907,
+      "start": "2019-03-05",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/247540.csv": {
+      "sha256": "1c994435874cbe2721cca7b7d12091d33bf73ec9a32b75b350cec0f6843bb0d5",
+      "rows": 1907,
+      "start": "2019-03-05",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/253450.csv": {
+      "sha256": "7f16431246ab687758170b094830308abf3144d8e390fce88e51d8ea84eb4b8f",
+      "rows": 2215,
+      "start": "2017-11-24",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/253450.csv": {
+      "sha256": "290af7215f54b0c085dfa093bfec428667fb7e9e64afb80100bde36f86b9af05",
+      "rows": 2215,
+      "start": "2017-11-24",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/257720.csv": {
+      "sha256": "be68d94d57e48a99c60406128b4330364748cce379ccf16390992d930f0baa65",
+      "rows": 1270,
+      "start": "2021-09-29",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/257720.csv": {
+      "sha256": "28da4af0569fa12576ab10edb176f052c89f149e1781a176cc33f985362c0672",
+      "rows": 1270,
+      "start": "2021-09-29",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/263750.csv": {
+      "sha256": "e67856a7b48d82998b953539f368b8ab2ec3ab3b4f4f15c05a968b5ccac14561",
+      "rows": 2260,
+      "start": "2017-09-14",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/263750.csv": {
+      "sha256": "2efea55d8bb6df933d512751434e70744500961c1929e2fd6effbd69276efa37",
+      "rows": 2260,
+      "start": "2017-09-14",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/277810.csv": {
+      "sha256": "7dae3cc5482218324ae278131db3ce07572de356b0aa021db102a05ba266c6e4",
+      "rows": 1431,
+      "start": "2021-02-03",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/277810.csv": {
+      "sha256": "cb327ac7831beb8a9712c0e962004ddb069269f7d1030fbb1585edc99df3fdd8",
+      "rows": 1431,
+      "start": "2021-02-03",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/278280.csv": {
+      "sha256": "04b226c43320d9679aee3a392304a6fe96b2206f47050011869be63ccee7340d",
+      "rows": 1922,
+      "start": "2019-02-11",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/278280.csv": {
+      "sha256": "f9d586858c4ab526513aafe871a2757f6154068068ef673ed9cecfa476d9705d",
+      "rows": 1922,
+      "start": "2019-02-11",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/293490.csv": {
+      "sha256": "337c0a0c8cee631b168ade22b4b9a5b96a13d11e0a2d84ae42c9d76e331670a3",
+      "rows": 1528,
+      "start": "2020-09-10",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/293490.csv": {
+      "sha256": "9df6b58b017a33325e4f2569b9df0601bbc26f74238cf7987769ac33cd81198b",
+      "rows": 1528,
+      "start": "2020-09-10",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/298380.csv": {
+      "sha256": "85b9fccd83efb3fc95209cff70b3d1659181e0000d848540eabf45da7188ea3e",
+      "rows": 1954,
+      "start": "2018-12-19",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/298380.csv": {
+      "sha256": "c8a0d8016bfee751af7ae51058749d977bbec6d3e3fa6bf2593f87852e1e3de6",
+      "rows": 1954,
+      "start": "2018-12-19",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/310210.csv": {
+      "sha256": "dbd8a71cfcf724c6d3bede733cd86aff932dc45764cad415ecb63f89e1fdd38d",
+      "rows": 1089,
+      "start": "2022-06-24",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/310210.csv": {
+      "sha256": "221160a38965665aa42d97a97f39bf63c31c68df17028ca50289ca8882492ddd",
+      "rows": 1089,
+      "start": "2022-06-24",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/328130.csv": {
+      "sha256": "de23b52d3929b0ec204c173375370122d8c8047cc96827b935cd81fe19ee2425",
+      "rows": 1070,
+      "start": "2022-07-21",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/328130.csv": {
+      "sha256": "0fa2cab39a0c367639c1c804f215618f94332e37aab975c59924e27aadaee1fb",
+      "rows": 1070,
+      "start": "2022-07-21",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/329180.csv": {
+      "sha256": "bbbe2fb103d7949959ac840292916d49615fbe75d2785643243bc62d2053a914",
+      "rows": 1275,
+      "start": "2021-09-17",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/329180.csv": {
+      "sha256": "d0cc72e2114a78bfa7613917dada20283603e1b089963fb68d8246c1e71e0ded",
+      "rows": 1275,
+      "start": "2021-09-17",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/347850.csv": {
+      "sha256": "fc972eb0a943318154abcbe4036b2b1031c7a24f9b6b145cb0ad8ce80fbd331f",
+      "rows": 632,
+      "start": "2024-05-02",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/347850.csv": {
+      "sha256": "de1e2ad6c251349d8ae91a1c31e8fb9b77cd0c624cc7e624b1869431d5b1e8be",
+      "rows": 632,
+      "start": "2024-05-02",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/348370.csv": {
+      "sha256": "747ad98fa37cf72b49eb6176baf81b17b1c3046ef7c1db2aa2bf09e5a63a02b5",
+      "rows": 1249,
+      "start": "2021-11-01",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/348370.csv": {
+      "sha256": "89bd5b2222b748bf3e79953c8590d63818244e932d653b00b305cf6c063460f3",
+      "rows": 1249,
+      "start": "2021-11-01",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/357780.csv": {
+      "sha256": "eb43377bec61b8e77ef84293380429cac913cadfc194974c45b06904a2fd87e7",
+      "rows": 1552,
+      "start": "2020-08-06",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/357780.csv": {
+      "sha256": "41dddc4a6aebbe72435db59d7b2975c9198bea19394bf9d1fe2765e9c82886b0",
+      "rows": 1552,
+      "start": "2020-08-06",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/373220.csv": {
+      "sha256": "7a43d55c4ffdb44b00998751e0a7df33c1f8624c08adf8d9c2cf4692727300cb",
+      "rows": 1187,
+      "start": "2022-01-27",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/373220.csv": {
+      "sha256": "80ec2dc91c470799697e8623815f42e4ff321b5b2c68f306c7f67f034d8d4afe",
+      "rows": 1187,
+      "start": "2022-01-27",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/402340.csv": {
+      "sha256": "cc09a734720969ca4a981761c4fc76036e7808d4837b14913f766a062f55839d",
+      "rows": 1229,
+      "start": "2021-11-29",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/402340.csv": {
+      "sha256": "59a2efb1bd2aa3c1fa574e047fff70a9755fc1b5191ae8f72839946127cae4f5",
+      "rows": 1229,
+      "start": "2021-11-29",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/403870.csv": {
+      "sha256": "1c51bbb36f2f80b287b2919e138b2427a183dbae21aa88169a3fec57a31486e3",
+      "rows": 1074,
+      "start": "2022-07-15",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/403870.csv": {
+      "sha256": "dd6abf908aa84d5b6e63342ba72467bb3c79cb28818923520276a8c057f5df14",
+      "rows": 1074,
+      "start": "2022-07-15",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "raw5/950160.csv": {
+      "sha256": "2543fae0a469c61ed32319822fcdeb5560e5e9d55ca88f893b9ec8039a652b7e",
+      "rows": 2229,
+      "start": "2017-11-06",
+      "end": "2026-12-07",
+      "source": "daum"
+    },
+    "adjusted/950160.csv": {
+      "sha256": "e49b1fe84287cceafcf72a70ef98ea7e7973bb607e51598cedb5f3f82a0e4f3c",
+      "rows": 2229,
+      "start": "2017-11-06",
+      "end": "2026-12-07",
+      "source": "naver_adjusted(screen)"
+    },
+    "index5/KOSPI.csv": {
+      "sha256": "37e22983d27e130e34403065ed7aca4aead881035beb3e48306d664bd7ddc6f3",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_index"
+    },
+    "index5/KOSDAQ.csv": {
+      "sha256": "a7e1b2c9724e66657550cb5e35af8fd2b6f3bab88e47aa29b6ac017f9bfa5e67",
+      "rows": 3173,
+      "start": "2014-01-02",
+      "end": "2026-12-07",
+      "source": "naver_index"
+    },
+    "corporate_actions.csv": {
+      "sha256": "427737fc38fb5d27f4e39e292c80c7df0f948fbd33d0264243f810659453ce8a",
+      "rows": 729,
+      "bytes": 55927
+    },
+    "delistings.csv": {
+      "sha256": "faaa300c2b240fd5a4346ba312b7a779d7557caf8afb8b5ca4d7cdb71ce6d658",
+      "rows": 7,
+      "bytes": 387
+    },
+    "data/universe_pit_mcap.json": {
+      "sha256": "e41192966034024364ae87253b4524a321fb993ab76c958cde4364b6fa8386a3",
+      "rows": 3390,
+      "bytes": 79302
+    },
+    "data/candidates.json": {
+      "sha256": "ed8d805e2b2045e99ce2f1ae6a6a975cd6c1b3c73dbbee4a661eb69de5ad3793",
+      "rows": 37286,
+      "bytes": 804155
+    }
+  },
+  "notes": [
+    "원본 CSV는 Git에 올리지 않는다(방법론 §2.8). 매니페스트·해시만 커밋한다.",
+    "폐지 종목은 네이버 조정계열이라 수량 조정이 필요 없고, 배당 원장·분할 원장이 없다(5-1호 A14와 동일 예외).",
+    "체결·평가는 raw5 원주가, SMA200은 adjusted 네이버 조정종가(지표 전용)로 분리한다(방법론 §2.2).",
+    "2021~2026년 6개 연도 PIT 시총 풀에서 등장하는 69종목만 보관한다(전체 2016~2026 풀은 85종목)."
+  ]
+}

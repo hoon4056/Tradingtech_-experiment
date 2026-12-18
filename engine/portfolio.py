@@ -123,6 +123,7 @@ class PortfolioEngine:
         dividend_tax_rate: float = config.DIVIDEND_TAX_RATE,
         max_carry_days: int = MAX_CARRY_DAYS,
         liquidity_caps: dict[str, dict[date, int]] | None = None,
+        slippage_schedule: dict[str, dict[date, float]] | None = None,
     ):
         if not bars:
             raise ValueError("bars is empty")
@@ -151,12 +152,23 @@ class PortfolioEngine:
         self.dividend_tax_rate = dividend_tax_rate
         self.max_carry_days = max_carry_days
         self.liquidity_caps = liquidity_caps or {}
+        # 날짜별 슬리피지(예: EXP-2026-006 IBS 되돌림의 직전 20거래일 중위 거래대금 등급).
+        # None이면 기존처럼 종목별 고정 ctx.slippage_rate를 쓴다(기존 실험 불변).
+        self.slippage_schedule = slippage_schedule or {}
         self.positions: dict[str, Position] = {t: Position() for t in self.bars}
         self._scheduled_dividends: list[tuple[date, str, dict]] = []
 
     # ------------------------------------------------------------------ helpers
-    def context_for(self, ticker: str) -> ExecutionContext:
-        return self.ctx.get(ticker, self._default_ctx)
+    def context_for(self, ticker: str, day: date | None = None) -> ExecutionContext:
+        ctx = self.ctx.get(ticker, self._default_ctx)
+        if day is not None:
+            rate = self.slippage_schedule.get(ticker, {}).get(day)
+            if rate is not None and rate != ctx.slippage_rate:
+                ctx = ExecutionContext(
+                    market=ctx.market, instrument=ctx.instrument, slippage_rate=rate,
+                    commission_rate=ctx.commission_rate, min_lot_value=ctx.min_lot_value,
+                )
+        return ctx
 
     def _wallet(self, ticker: str) -> float:
         return self.cash if self.mode == "cash_pool" else self.wallets.get(ticker, 0.0)
@@ -332,7 +344,7 @@ class PortfolioEngine:
                 if order.side == "SELL" and item.ticker in buy_filled:
                     still.append(item)
                     continue
-                ctx = self.context_for(item.ticker)
+                ctx = self.context_for(item.ticker, day)
                 available = self._wallet(item.ticker)
                 if order.order_type == "LIMIT":
                     outcome = fill_limit_touch(order, bar, available, position, ctx)
