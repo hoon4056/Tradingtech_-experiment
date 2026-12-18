@@ -1,0 +1,10 @@
+{
+  "n_shifts": 16,
+  "primary_shift0_mean_net": -0.0014192141935273894,
+  "primary_percentile_of_shifts": 75.0,
+  "n_shifts_above_primary": 4,
+  "shift_mean_net_min": -0.008933121814216287,
+  "shift_mean_net_median": -0.00421285025965176,
+  "shift_mean_net_max": 0.0036670866035956504,
+  "note": "s=0은 primary와 동일한 창 정의. 이동 s=1..15는 매수 체결일을 기준일 L(M)에서 +s거래일 이동, 진입+4거래일 시가 청산(4세션). 판정 미사용·n_trials 미산입."
+}

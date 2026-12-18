@@ -1,0 +1,3 @@
+date,ticker,reason,order
+2023-03-31,048260,REJECTED_NO_CASH,"Order(side='BUY', quantity=1000000000, order_type='MOO', limit_price=None, reason='ENTRY_TOM', created_on=datetime.date(2023, 3, 30), validity='DAY', budget=3209478.6333333333, qty_pct=None, min_lot_value=3209478.6333333333, range_factor=None, exit_at_close=False)"
+2024-04-30,086520,REJECTED_NO_CASH,"Order(side='BUY', quantity=1000000000, order_type='MOO', limit_price=None, reason='ENTRY_TOM', created_on=datetime.date(2024, 4, 29), validity='DAY', budget=3324212.7134999996, qty_pct=None, min_lot_value=3324212.7134999996, range_factor=None, exit_at_close=False)"
