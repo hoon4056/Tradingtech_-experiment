@@ -423,7 +423,7 @@
     {
       "date": "2026-12-21",
       "file": "manifest.json",
-      "sha256": "62c881b66b2856333335b0424435677bd5991a8db2c2a1e81a2430fb67bfecd3",
+      "sha256": "5c1965921390bbf814120dbbc2a38872731d863d8111797e9a4fa39fec100ce6",
       "bytes": 18022,
       "ots": "ots/2026-12-21.manifest.json.ots",
       "status": "pending",
@@ -432,7 +432,7 @@
         "https://b.pool.opentimestamps.org": "submitted",
         "https://ots.btc.catallaxy.com": "submitted"
       },
-      "stamped_at": "2026-12-21T15:46:11+09:00"
+      "stamped_at": "2026-12-21T15:46:30+09:00"
     },
     {
       "date": "2026-12-21",
