@@ -1,0 +1,17 @@
+{
+  "note": "사후 진단(판정 미사용): 권리락일 stop_price·pending_n ÷ ratio 조정",
+  "total_return": 0.16831109999999994,
+  "cagr": 0.017446639636809147,
+  "mdd": -0.32858433121306474,
+  "sharpe": 0.18850917262528954,
+  "trades": 419,
+  "reasons": {
+    "EXIT_STOP": 223,
+    "EXIT_POOL_DROP": 7,
+    "EXIT_LOW": 188,
+    "EXIT_CARRY": 1
+  },
+  "bh_cagr": 0.07613733346277574,
+  "bh_sharpe": 0.4708910918453844,
+  "bh_mdd": -0.4730679429331407
+}

@@ -253,6 +253,21 @@ def test_pending_n_survives_until_fill_for_suspension_carry():
     assert "A" not in strat.pending_n
 
 
+def test_adjust_corp_flag_scales_stop_and_pending_n_on_split_day():
+    cal = _calendar(5)
+    feats = {"A": _feat(5, 100.0, 100.0, 90.0)}
+    strat = TurtleDonchianPIT(TurtleConfig(top_n=1, adjust_corp=True), ["A"], cal,
+                              {cal[0].year: ["A"]}, feats,
+                              corp_ratios={"A": {cal[1]: 2.0}})
+    strat.stop_price["A"] = 1200.0
+    strat.pending_n["A"] = 100.0
+    orders = strat.decide(_State(cal[1], {"A": 1000.0}, {"A": _Pos(10)}, equity=10_000_000.0))
+    assert strat.stop_price["A"] == pytest.approx(600.0)  # 2:1 분할 → 손절가도 반토막
+    assert strat.pending_n["A"] == pytest.approx(50.0)
+    # 손절가 600 < 종가 1000 → 손절 사유가 아니다
+    assert all(o.order.reason != "EXIT_STOP" for o in orders)
+
+
 def test_entry_skip_lot_no_reallocation():
     feats = {"A": _feat(5, 110.0, 100.0, 90.0), "B": _feat(5, 105.0, 100.0, 90.0)}
     cal, day, strat, closes, positions = _setup(feats, top_n=10)

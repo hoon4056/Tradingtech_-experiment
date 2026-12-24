@@ -24,23 +24,25 @@
 | 5-1호 실험 | EXP-2026-005-1 게리 안토니오 듀얼 모멘텀 — **10년·시가총액 상위 PIT 유니버스**(85종목) — **승격**(IS CAGR +13.17% > B&H +7.61%·지수 +7.11%, MDD −63.68%·Calmar 0.207 > B&H 0.161, 청산 124건. 봉인 OOS −12.09% — §8.1-6은 구조만 보므로 성과와 별개로 공시) · [해설 리포트](experiments/EXP-2026-005-1-dual-momentum-mcap-10y/research_report.md) · [기술 보고서](experiments/EXP-2026-005-1-dual-momentum-mcap-10y/report.md) |
 | 6호 실험 | EXP-2026-006 IBS 되돌림(Internal Bar Strength) — 200일선 위·IBS≤0.20 매수, IBS≥0.80/5거래일 청산·10슬롯 — **기각**(IS CAGR −2.67% < B&H +7.11%·지수 +5.30%, MDD −42.45% > B&H −30.72%로 §8.1-1·2 미달. 거래당 원시 기대 +0.420% vs 비용 0.478%→순 −0.054%. 봉인 OOS +5.47%는 참고) · [해설 리포트](experiments/EXP-2026-006-ibs-mean-reversion/research_report.md) · [기술 보고서](experiments/EXP-2026-006-ibs-mean-reversion/report.md) |
 | 7호 실험 | EXP-2026-007 월말·월초 수급 효과(Turn of the Month) — −1일 시가 매수·+4일 시가 매도·30종목 균등·달력 신호 — **기각**(IS CAGR −2.03% < B&H +7.11%·지수 +5.30%, Sharpe −0.14 < 0.43로 §8.1-1 미달. 창당 원시 +0.360% < 비용 0.502% → 순 −0.142%·t −0.34. MDD −15.93%로 §8.1-2는 충족. 봉인 OOS −1.70%는 참고) · [해설 리포트](experiments/EXP-2026-007-turn-of-the-month/research_report.md) · [기술 보고서](experiments/EXP-2026-007-turn-of-the-month/report.md) |
-| 엔진 | `engine/` (단위 테스트 150개 통과 — IBS 되돌림 신규 15개·TOM 신규 12개 포함. 날짜별 유동성 슬리피지 `slippage_schedule` 옵션 추가, 기존 동작 불변) |
+| 8호 실험 | EXP-2026-008 **터틀 55/20 돈치안 돌파**(Turtle System 2) — 55일 고가 돌파 매수·20일 저가/2N 손절·10슬롯·연 1회 PIT 시총 상위 30 — **기각**(IS CAGR +2.11% < B&H +7.61%·지수 +7.11%, Sharpe 0.209 < 0.471로 §8.1-1 미달. MDD −32.82% ≤ B&H −47.31%로 §8.1-2 충족·청산 421건. 손절 227건 −170.4M vs 20일 저가 186건 +152.8M. 봉인 OOS +19.25%는 참고. 감사 기록: NotebookLM 1차 설계 감사·3차 결과 감사는 브라우저 크레딧 소진으로 미완 — `audit.md` 참조) · [해설 리포트](experiments/EXP-2026-008-turtle-55-20/research_report.md) · [기술 보고서](experiments/EXP-2026-008-turtle-55-20/report.md) |
+| 엔진 | `engine/` (단위 테스트 161개 통과 — IBS 되돌림 15개·TOM 12개·터틀 12개 포함. 날짜별 유동성 슬리피지 `slippage_schedule` 옵션 추가, 기존 동작 불변) |
 | 포워드 테스트 | **5-1호** 실시간 운용 — 2026-12-08 기동, 가상 시드 1억 원 · 월말 신호·익일 시가 체결 · 매일 OpenTimestamps 봉인 · [일별 장부](forward/EXP-2026-005-1/daily_equity.csv) · [운영 규칙](forward/README.md) |
 
 ## 읽는 순서
 
 숫자와 용어가 낯설다면 **해설 리포트**부터 읽으세요. 실험 하나를 논문 한 편처럼 배경부터 결론까지 줄글로 풀어 쓴 글입니다.
 
-1. [EXP-2026-007 해설 리포트](experiments/EXP-2026-007-turn-of-the-month/research_report.md) — **달력이 넘어가는 나흘의 프리미엄은 비용의 벽을 넘지 못한 기록**(월말·월초 수급 효과·7호)
-2. [EXP-2026-006 해설 리포트](experiments/EXP-2026-006-ibs-mean-reversion/research_report.md) — **하루의 되돌림은 있었지만 세금과 슬리피지가 먼저 가져간 기록**(IBS 되돌림·6호)
-3. [EXP-2026-005-1 해설 리포트](experiments/EXP-2026-005-1-dual-momentum-mcap-10y/research_report.md) — **유니버스만 바꿨더니 기법이 살아난 기록**(5호의 기각이 기법 탓인지 유니버스 탓인지에 대한 직접 답)
-4. [EXP-2026-005 해설 리포트](experiments/EXP-2026-005-dual-momentum-10y/research_report.md) — 4호의 성공이 표본의 운이었음을 10년으로 늘려 밝힌 기록 (요약·목차 포함)
-5. [EXP-2026-004 해설 리포트](experiments/EXP-2026-004-dual-momentum/research_report.md) — 한 달에 한 번 손대는 모멘텀이 어디서 이기고 어디서 무너졌는지 (요약·목차 포함)
-6. [EXP-2026-003 해설 리포트](experiments/EXP-2026-003-williams-breakout/research_report.md) — 하루 한 번 사고파는 단타가 비용에 어떻게 잡아먹히는지 (요약·목차 포함)
-7. [EXP-2026-002 해설 리포트](experiments/EXP-2026-002-fujimoto-pool/research_report.md) — 30종목·공용 현금풀로 넓혀도 왜 지수를 못 이겼는지 (요약·목차 포함)
-8. [EXP-2026-001 해설 리포트](experiments/EXP-2026-001-fujimoto-split/research_report.md) — 후지모토 기법을 7종목에 적용한 첫 기록
-9. [EXP-2026-007 기술 보고서](experiments/EXP-2026-007-turn-of-the-month/report.md) · [EXP-2026-006 기술 보고서](experiments/EXP-2026-006-ibs-mean-reversion/report.md) · [EXP-2026-005-1 기술 보고서](experiments/EXP-2026-005-1-dual-momentum-mcap-10y/report.md) · [EXP-2026-005 기술 보고서](experiments/EXP-2026-005-dual-momentum-10y/report.md) · [EXP-2026-004 기술 보고서](experiments/EXP-2026-004-dual-momentum/report.md) · [EXP-2026-003 기술 보고서](experiments/EXP-2026-003-williams-breakout/report.md) · [EXP-2026-002 기술 보고서](experiments/EXP-2026-002-fujimoto-pool/report.md) · [EXP-2026-001 기술 보고서](experiments/EXP-2026-001-fujimoto-split/report.md) — 표·수치·감사 기록의 원장
-10. [방법론](METHODOLOGY.md) — 모든 실험이 따르는 규칙(헌장)
+1. [EXP-2026-008 해설 리포트](experiments/EXP-2026-008-turtle-55-20/research_report.md) — **55일 고점의 깃발을 넘으면 따라오르고, 20일 저점을 밟으면 내려온다**(터틀 추세추종·8호)
+2. [EXP-2026-007 해설 리포트](experiments/EXP-2026-007-turn-of-the-month/research_report.md) — **달력이 넘어가는 나흘의 프리미엄은 비용의 벽을 넘지 못한 기록**(월말·월초 수급 효과·7호)
+3. [EXP-2026-006 해설 리포트](experiments/EXP-2026-006-ibs-mean-reversion/research_report.md) — **하루의 되돌림은 있었지만 세금과 슬리피지가 먼저 가져간 기록**(IBS 되돌림·6호)
+4. [EXP-2026-005-1 해설 리포트](experiments/EXP-2026-005-1-dual-momentum-mcap-10y/research_report.md) — **유니버스만 바꿨더니 기법이 살아난 기록**(5호의 기각이 기법 탓인지 유니버스 탓인지에 대한 직접 답)
+5. [EXP-2026-005 해설 리포트](experiments/EXP-2026-005-dual-momentum-10y/research_report.md) — 4호의 성공이 표본의 운이었음을 10년으로 늘려 밝힌 기록 (요약·목차 포함)
+6. [EXP-2026-004 해설 리포트](experiments/EXP-2026-004-dual-momentum/research_report.md) — 한 달에 한 번 손대는 모멘텀이 어디서 이기고 어디서 무너졌는지 (요약·목차 포함)
+7. [EXP-2026-003 해설 리포트](experiments/EXP-2026-003-williams-breakout/research_report.md) — 하루 한 번 사고파는 단타가 비용에 어떻게 잡아먹히는지 (요약·목차 포함)
+8. [EXP-2026-002 해설 리포트](experiments/EXP-2026-002-fujimoto-pool/research_report.md) — 30종목·공용 현금풀로 넓혀도 왜 지수를 못 이겼는지 (요약·목차 포함)
+9. [EXP-2026-001 해설 리포트](experiments/EXP-2026-001-fujimoto-split/research_report.md) — 후지모토 기법을 7종목에 적용한 첫 기록
+10. [EXP-2026-008 기술 보고서](experiments/EXP-2026-008-turtle-55-20/report.md) · [EXP-2026-007 기술 보고서](experiments/EXP-2026-007-turn-of-the-month/report.md) · [EXP-2026-006 기술 보고서](experiments/EXP-2026-006-ibs-mean-reversion/report.md) · [EXP-2026-005-1 기술 보고서](experiments/EXP-2026-005-1-dual-momentum-mcap-10y/report.md) · [EXP-2026-005 기술 보고서](experiments/EXP-2026-005-dual-momentum-10y/report.md) · [EXP-2026-004 기술 보고서](experiments/EXP-2026-004-dual-momentum/report.md) · [EXP-2026-003 기술 보고서](experiments/EXP-2026-003-williams-breakout/report.md) · [EXP-2026-002 기술 보고서](experiments/EXP-2026-002-fujimoto-pool/report.md) · [EXP-2026-001 기술 보고서](experiments/EXP-2026-001-fujimoto-split/report.md) — 표·수치·감사 기록의 원장
+11. [방법론](METHODOLOGY.md) — 모든 실험이 따르는 규칙(헌장)
 
 ## 구조
 

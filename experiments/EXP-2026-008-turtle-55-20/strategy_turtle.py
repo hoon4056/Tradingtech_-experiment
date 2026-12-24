@@ -46,6 +46,9 @@ class TurtleConfig:
     atr_period: int = 20
     channel: str = "hl"            # "hl" 장중 고가/저가 | "close" 종가
     halt_limit: int = HALT_LIMIT
+    # 사후 진단 전용(primary=False): 분할·감자 권리락일에 2N 손절가·미체결 N을 비율로 조정.
+    # 동결 spec A3는 '진입 체결가 기준 고정'이라 primary는 False로 그대로 둔다.
+    adjust_corp: bool = False
 
 
 # ------------------------------------------------------------------ 지표 생성
@@ -134,13 +137,15 @@ class TurtleDonchianPIT:
     """일봉 돈치안 돌파 + 2N 손절 + 연 1회 PIT 유니버스 교체. 공용 현금풀."""
 
     def __init__(self, cfg: TurtleConfig, all_tickers: list[str], calendar: list[date],
-                 pool_by_year: dict[int, list[str]], features: dict[str, dict[str, np.ndarray]]):
+                 pool_by_year: dict[int, list[str]], features: dict[str, dict[str, np.ndarray]],
+                 corp_ratios: dict[str, dict[date, float]] | None = None):
         self.cfg = cfg
         self.all_tickers = list(all_tickers)
         self.calendar = list(calendar)
         self.cal_pos = {d: i for i, d in enumerate(self.calendar)}
         self.pool_by_year = pool_by_year
         self.feat = features
+        self.corp_ratios = corp_ratios or {}
         self.stop_price: dict[str, float] = {}
         self.pending_n: dict[str, float] = {}
         self.exit_pending: set[str] = set()
@@ -217,6 +222,16 @@ class TurtleDonchianPIT:
 
         held = sorted(t for t in self.all_tickers if state.positions[t].quantity > 0)
         held_set = set(held)
+        if self.cfg.adjust_corp:
+            # 사후 진단: 권리락일에는 원주가·평균단가가 비율만큼 바뀌므로 고정 손절가·N도 같은 비율로 조정
+            for t, ratios in self.corp_ratios.items():
+                r = ratios.get(day)
+                if not r:
+                    continue
+                if t in self.stop_price:
+                    self.stop_price[t] /= r
+                if t in self.pending_n:
+                    self.pending_n[t] /= r
         # 이미 청산된 종목의 상태 정리
         for t in list(self.stop_price):
             if t not in held_set:
