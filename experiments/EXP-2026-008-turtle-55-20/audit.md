@@ -5,6 +5,7 @@
 - 동결 spec SHA-256: `0456f79c89098f7db804c3750da44dba42c4f8cbb4c2924ca11cafb108fba183` (동결 파일 `spec.lock`)
 - 데이터 매니페스트 SHA-256: `71d3c9784027f490212402e969427fc4fd58ad75623181ae2c4e1750dbe2e6e2`
 - 엔진 커밋: `a6ca80026f885b18bfe7ff5f2a53cb562cfe3145` (동결·데이터·전략·테스트 커밋)
+- 결과 커밋: `cfd64137a62a43a9e18e330901321873c606d8d8` (IS·OOS·FULL·민감도·차트·보고서·감사) — `origin/main` 푸시 확인 2026-12-24
 - 감사 채널: **NotebookLM 「실험실」**(`https://notebook.google.com/notebook/7ab92f60-6071-453a-ab5d-37bfaefe5e67`, 계정 이동훈 `donghoonlee0205@gmail.com`) — 후보 선정 논의 2턴 성공(2026-12-24). **Antigravity**(`https://antigravity.google.com/remote`, `Gemini Carbon Medium`) — 후보·설계 비평 1회 수신. **Meta Muse**(`muse.ai`) — 아이디어 의견 1회 수신.
 
 ---
