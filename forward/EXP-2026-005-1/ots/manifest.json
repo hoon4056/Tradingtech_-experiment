@@ -547,13 +547,14 @@
       "sha256": "047df263e1cf8e59d8532b9beb610be10cd2137ef9d463f252cff37d30856c9a",
       "bytes": 1949,
       "ots": "ots/2026-12-24.daily_equity.csv.ots",
-      "status": "pending",
+      "status": "bitcoin",
       "calendars": {
         "https://a.pool.opentimestamps.org": "submitted",
         "https://b.pool.opentimestamps.org": "submitted",
         "https://ots.btc.catallaxy.com": "submitted"
       },
-      "stamped_at": "2026-12-24T15:45:48+09:00"
+      "stamped_at": "2026-12-24T15:45:48+09:00",
+      "bitcoin_block": 981434
     },
     {
       "date": "2026-12-24",
@@ -561,13 +562,14 @@
       "sha256": "947fdfbbc2c133dc86128f1a7cbda95110f25134d165642612b2d1d20f5e1f14",
       "bytes": 18022,
       "ots": "ots/2026-12-24.manifest.json.ots",
-      "status": "pending",
+      "status": "bitcoin",
       "calendars": {
         "https://a.pool.opentimestamps.org": "submitted",
         "https://b.pool.opentimestamps.org": "submitted",
         "https://ots.btc.catallaxy.com": "submitted"
       },
-      "stamped_at": "2026-12-24T15:45:52+09:00"
+      "stamped_at": "2026-12-24T15:45:52+09:00",
+      "bitcoin_block": 981434
     },
     {
       "date": "2026-12-24",
@@ -575,13 +577,56 @@
       "sha256": "62c6ef3f34b7367a61317ebf796d4d3b9b3ae17efe870161a8d1d7abf560bba5",
       "bytes": 221,
       "ots": "ots/2026-12-24.trade_log.csv.ots",
+      "status": "bitcoin",
+      "calendars": {
+        "https://a.pool.opentimestamps.org": "submitted",
+        "https://b.pool.opentimestamps.org": "submitted",
+        "https://ots.btc.catallaxy.com": "submitted"
+      },
+      "stamped_at": "2026-12-24T15:45:50+09:00",
+      "bitcoin_block": 981434
+    },
+    {
+      "date": "2026-12-28",
+      "file": "daily_equity.csv",
+      "sha256": "005a13a14256deca4048ea22885bdc15237f44a0f086ca4868f70b1e195e2b93",
+      "bytes": 2089,
+      "ots": "ots/2026-12-28.daily_equity.csv.ots",
       "status": "pending",
       "calendars": {
         "https://a.pool.opentimestamps.org": "submitted",
         "https://b.pool.opentimestamps.org": "submitted",
         "https://ots.btc.catallaxy.com": "submitted"
       },
-      "stamped_at": "2026-12-24T15:45:50+09:00"
+      "stamped_at": "2026-12-28T15:45:54+09:00"
+    },
+    {
+      "date": "2026-12-28",
+      "file": "manifest.json",
+      "sha256": "130548db005799413b1e0ddf8af5b337d072cd200a36f0483492a2fd3fc457b3",
+      "bytes": 18022,
+      "ots": "ots/2026-12-28.manifest.json.ots",
+      "status": "pending",
+      "calendars": {
+        "https://a.pool.opentimestamps.org": "submitted",
+        "https://b.pool.opentimestamps.org": "submitted",
+        "https://ots.btc.catallaxy.com": "submitted"
+      },
+      "stamped_at": "2026-12-28T15:46:02+09:00"
+    },
+    {
+      "date": "2026-12-28",
+      "file": "trade_log.csv",
+      "sha256": "62c6ef3f34b7367a61317ebf796d4d3b9b3ae17efe870161a8d1d7abf560bba5",
+      "bytes": 221,
+      "ots": "ots/2026-12-28.trade_log.csv.ots",
+      "status": "pending",
+      "calendars": {
+        "https://a.pool.opentimestamps.org": "submitted",
+        "https://b.pool.opentimestamps.org": "submitted",
+        "https://ots.btc.catallaxy.com": "submitted"
+      },
+      "stamped_at": "2026-12-28T15:45:58+09:00"
     }
   ]
 }
