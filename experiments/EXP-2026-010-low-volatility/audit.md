@@ -128,5 +128,5 @@ B&H: IS CAGR +7.61%·Sharpe 0.471·MDD −47.31% / OOS CAGR −11.60%·Sharpe �
 
 - `e497c1e` — 동결 spec·lock·데이터 매니페스트·전략·실행기·테스트 12개
 - `5d8cfc1` — 결과 CSV·metrics·차트 6장·`report.md`·`research_report.md`·`audit.md`·`MASTER_COMPARISON.md` 7행·`README.md`
-- (정리 커밋) — NotebookLM 3차 감사 반영(주석·반론·감사 기록)·커밋 해시 갱신
+- `abc8147` — NotebookLM 3차 감사 반영(67포지션 vs 80 lot·FULL vs IS×OOS 주석, 반론·방어 논리, 감사 기록) · **`origin/main` = `abc8147` 푸시 확인**
 - 산출물: `spec.md`·`spec.lock`·`report.md`·`research_report.md`·`audit.md`·`charts/` 6장(`chart_equity`·`chart_drawdown`·`chart_windows`·`chart_variants`·`chart_yearly`·`chart_holdings`)·`metrics_{P,S1..S6}_{IS,OOS,FULL}.json`·`trade_log_*`·`daily_equity_*`·`signals_*`·`holdings_*`·`cash_flows_*`·`missed_*`
