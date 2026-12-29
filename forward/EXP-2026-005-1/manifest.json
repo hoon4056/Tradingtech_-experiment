@@ -1,31 +1,31 @@
 {
   "exp_id": "EXP-2026-005-1",
-  "as_of": "2026-12-28",
-  "generated_at": "2026-12-28T15:45:51+09:00",
+  "as_of": "2026-12-29",
+  "generated_at": "2026-12-29T15:45:52+09:00",
   "seed": 100000000.0,
   "start_date": "2026-12-08",
-  "daily_equity_rows": 14,
+  "daily_equity_rows": 15,
   "price_files": {
     "prices/000250.csv": {
-      "sha256": "21e7219f5a00db17df3f6961b67631782b2e90f0c740d88ac65fd661c9bc0167",
-      "rows": 4013,
-      "bytes": 271063,
+      "sha256": "71fb96a000be60b831586efd0d20a7f35520995cf4d08c42c2b365fb1e1ea8f1",
+      "rows": 4014,
+      "bytes": 271132,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/000270.csv": {
-      "sha256": "2968aecd972305f8c1ee6b1ad9c33c52c1d2c56ce6d1f26164169dd6a19a0ed4",
-      "rows": 4013,
-      "bytes": 283000,
+      "sha256": "c81720a5fbfb1e4123e71656171a1a9a67abffc48c1daf9f8b014857f5924e79",
+      "rows": 4014,
+      "bytes": 283069,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/000660.csv": {
-      "sha256": "b17aa8713a8b984214a766c8cfc2317c3c7df1f56626aab21cc164359b6f7842",
-      "rows": 4013,
-      "bytes": 290878,
+      "sha256": "136b7e4bb82d15f8242b68b10e27d3ae729800d38e31886417472160296f92c6",
+      "rows": 4014,
+      "bytes": 290954,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/000810.csv": {
       "sha256": "80574cbf2a0c3169f825928364439a08b9b101fd120f9111eea80da5a6d542df",
@@ -49,11 +49,11 @@
       "end": "2026-12-08"
     },
     "prices/005380.csv": {
-      "sha256": "4b0b1f372fcdb2e67b86fabe556603202d8ab8656c5466658cae421423af2829",
-      "rows": 4013,
-      "bytes": 296041,
+      "sha256": "b30fc0a1859704b6f5aeb2031ba23ff5ccdfe663f4805d28ee2825a27beff1b8",
+      "rows": 4014,
+      "bytes": 296111,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/005490.csv": {
       "sha256": "8b9d58eb36fc6c6bfdfc62744cb2aad0dc352321989acd29d240a9be482ac310",
@@ -63,11 +63,11 @@
       "end": "2026-12-08"
     },
     "prices/005930.csv": {
-      "sha256": "31d9d3d5517e03ad4b4948c3bde8651577896659977f5d5c877f2b1df9677974",
-      "rows": 4013,
-      "bytes": 300955,
+      "sha256": "f7b5feb7680a81e7940997e71038046e6c5998d4287253062dfd5e8a23d3713c",
+      "rows": 4014,
+      "bytes": 301028,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/006400.csv": {
       "sha256": "158afe5219a2e5f7cf5cdeb19308370c1a396a8d40f4aece9decd5c74042cd12",
@@ -84,11 +84,11 @@
       "end": "2026-12-08"
     },
     "prices/009540.csv": {
-      "sha256": "3c8f11a31658f51db37c759d233f7aa0a6294c60858f294b31fab95f3e00862b",
-      "rows": 4013,
-      "bytes": 289993,
+      "sha256": "e2e8eb982149d8ad3c521cb16164b790253873f76c40eb7ce7a87ddfad075a74",
+      "rows": 4014,
+      "bytes": 290061,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/010130.csv": {
       "sha256": "1af0b5cd9ddd40b23f0833a8c8d9578abd465418b1e1b59155d4c5943b4fb11f",
@@ -98,25 +98,25 @@
       "end": "2026-12-08"
     },
     "prices/012330.csv": {
-      "sha256": "e651e96bdebbb736f25f0e8de4d470299ce3e564f63c6a25796fff17883f6f08",
-      "rows": 4013,
-      "bytes": 293607,
+      "sha256": "d9043cd4a4ba6d0a298aac52eb88a1e90eb2bed4f94af1ae79bab5329a8dd408",
+      "rows": 4014,
+      "bytes": 293677,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/012450.csv": {
-      "sha256": "e341eefb65b5d5bdd248e47993fdace0c1702582a698253d7d6795e85dfd9f48",
-      "rows": 4013,
-      "bytes": 281500,
+      "sha256": "9bb055b96f39db69138755461a2b2d9a50a046d65993a449d0c874ba8d479426",
+      "rows": 4014,
+      "bytes": 281570,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/015760.csv": {
-      "sha256": "975c3648f240d0cdf1baefcce22c276b1e29f8ce9836685c3a9aa5fba325dc85",
-      "rows": 4013,
-      "bytes": 280363,
+      "sha256": "5d6480085c5c9fa54961e497a6a6ef6ff3be15ab5fc34bbcf0178ab7529a4e71",
+      "rows": 4014,
+      "bytes": 280429,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/017670.csv": {
       "sha256": "840a847088a5bbbbe333ab660aef2112903f1ef687167e92cfe6b15bf743b684",
@@ -140,18 +140,18 @@
       "end": "2026-12-08"
     },
     "prices/028260.csv": {
-      "sha256": "44ee3f25e74c0424b141ffc58717b1af62e204e9568b3a6521a84a1370810394",
-      "rows": 2950,
-      "bytes": 215311,
+      "sha256": "3c3c421a69b1752806b15badfc32304e2daa3d9cb8346b2081f27bab7bf0b06e",
+      "rows": 2951,
+      "bytes": 215380,
       "start": "2014-12-18",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/028300.csv": {
-      "sha256": "9f283d3b72e81851dbcdc28fc6f9f756d695762e1a8fef2267164d8497924ed7",
-      "rows": 4013,
-      "bytes": 272122,
+      "sha256": "6bd675e57ff499cc728ae7f72ebcae657c7c0acfe320d566cd7de9fb8ce9ddde",
+      "rows": 4014,
+      "bytes": 272186,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/032500.csv": {
       "sha256": "1e3ac5a7ea046b5c09e91b20e3a3f69cb10a48b79169652d813b9aa23fad2721",
@@ -161,11 +161,11 @@
       "end": "2026-12-08"
     },
     "prices/032830.csv": {
-      "sha256": "3618d0c0967c4915f70e3ec831ad1cf20f891ee83476d372028caccda67c832c",
-      "rows": 4013,
-      "bytes": 283678,
+      "sha256": "a17dc5293b78e0adc0d1994edc1f729960d8b30500c5db990643204e67408018",
+      "rows": 4014,
+      "bytes": 283747,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/033780.csv": {
       "sha256": "b98fa4d310eef09567e5d2e15bf3f3d5d501c26e0df37e0c883b2378cf586dae",
@@ -175,11 +175,11 @@
       "end": "2026-12-08"
     },
     "prices/034020.csv": {
-      "sha256": "3688f91a8e2c472f9780598534ea1f86ae6c11f51f361a559d7b8cdae9461dbb",
-      "rows": 4013,
-      "bytes": 277824,
+      "sha256": "5d5e78676f9e75e3cfd03232592624718f83ab3b19d44ae0377a88001660ee5f",
+      "rows": 4014,
+      "bytes": 277890,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/034230.csv": {
       "sha256": "f60a8f81c796b6c9868310738046421033e0ec825c1ebcd3c6752febd80f8ed8",
@@ -196,11 +196,11 @@
       "end": "2026-12-08"
     },
     "prices/035420.csv": {
-      "sha256": "ed5d683dc3faa117ada8baa8c9a393d56286e850527a8feeac38832f352cd5f1",
-      "rows": 4013,
-      "bytes": 294217,
+      "sha256": "45e378cab62214e5a16133cf3343aa7efdd310dfa5e168e57881205848bc8cf8",
+      "rows": 4014,
+      "bytes": 294286,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/035720.csv": {
       "sha256": "90451e7befd73fcba88c0ecbc7f4a64773ccff68d91a03384c49fff21c601d24",
@@ -245,11 +245,11 @@
       "end": "2026-12-08"
     },
     "prices/042660.csv": {
-      "sha256": "a8c0860f97e7c1cd680a4c1c6258a5427f4311d0d09ead9beafce3ad0d7f6a43",
-      "rows": 4013,
-      "bytes": 272910,
+      "sha256": "14e2e691ac71a63865ff21a8a18dbde5cd17cb245ee25c3c99fc6154c5a83614",
+      "rows": 4014,
+      "bytes": 272975,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/051900.csv": {
       "sha256": "14ee0ad018abf5f7f26f9e66c4f6bf3ef3ade84391f64b095f5a1ede7d0da2b2",
@@ -266,11 +266,11 @@
       "end": "2026-12-08"
     },
     "prices/055550.csv": {
-      "sha256": "84c3bf5c6c63fa4b5ef064490f3a3c5edc064918a99d6f6daa0c99c36b5b50d3",
-      "rows": 4013,
-      "bytes": 279983,
+      "sha256": "e04e30f78bb0cca3ae8be76964770a67f4ee3fed30e36d376ed351c8315253c2",
+      "rows": 4014,
+      "bytes": 280048,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/056190.csv": {
       "sha256": "b0b9979677dc2366d3f272507e11bb90e6a846979a8af824318f237ebf799aa9",
@@ -301,11 +301,11 @@
       "end": "2026-12-08"
     },
     "prices/068270.csv": {
-      "sha256": "5863337830ae858fb3efa31c87d8c86e79fb933cd6bf74516b206642556b98b8",
-      "rows": 4013,
-      "bytes": 289658,
+      "sha256": "2c89efefe326e6108dabe9a4ab952c9879a95a4121f9ffaacc908dcc8a461366",
+      "rows": 4014,
+      "bytes": 289727,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/068760.csv": {
       "sha256": "3cb3868f5163f5971dab63187207ad8d604e920f6edad7c917cc5d7f52761620",
@@ -336,11 +336,11 @@
       "end": "2026-12-08"
     },
     "prices/087010.csv": {
-      "sha256": "7a3e07b241f735f7fcfa6e609f66a0395d35446d9ede42267206df069143dbe9",
-      "rows": 2805,
-      "bytes": 190895,
+      "sha256": "34835f95ad472bad22b31bb93e1a95494436df969e2ef97560ecaeb713a54b83",
+      "rows": 2806,
+      "bytes": 190962,
       "start": "2015-07-22",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/090430.csv": {
       "sha256": "799d4aa4e469c3d3f5330b004abee5c006eeb75d715c6087f2a023a646463946",
@@ -371,18 +371,18 @@
       "end": "2026-12-08"
     },
     "prices/105560.csv": {
-      "sha256": "3baf815475a60c0104b0d333294bf7213438775e76d6471de560dd0142ff9d36",
-      "rows": 4013,
-      "bytes": 281736,
+      "sha256": "2146f6016ab646149b29e5402d18b682e50db5d3fb9ef34d5bd22e00be0d43bb",
+      "rows": 4014,
+      "bytes": 281805,
       "start": "2010-09-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/108490.csv": {
-      "sha256": "06527b5d878b2f0de456f2b8ba2f8778d9aa237c950f04a24c28d4a95e245c19",
-      "rows": 2006,
-      "bytes": 137720,
+      "sha256": "0e3a989ce5c97ebbba38061304bab5c63fc6fb71a7e95818a8bf8a673a448735",
+      "rows": 2007,
+      "bytes": 137789,
       "start": "2018-10-26",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/112040.csv": {
       "sha256": "d7494e4130174fe9beda3e6d66db2fbb1b3443ae9358354be5f45c760f795bfc",
@@ -406,18 +406,18 @@
       "end": "2026-12-08"
     },
     "prices/207940.csv": {
-      "sha256": "00145fba26394c0711568cb569d06ce82cd4e1689c2fa60c54e5bd344e356f37",
-      "rows": 2484,
-      "bytes": 181991,
+      "sha256": "4245398d903dd4597ca62cd38c1b913c22c5f28d1be521234b751b5b560a541d",
+      "rows": 2485,
+      "bytes": 182063,
       "start": "2016-11-10",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/214370.csv": {
-      "sha256": "a38c894a344bda4f45af7b1ee6d747ff7a32f3e17dc66dea8fb2acf6374d7820",
-      "rows": 2725,
-      "bytes": 181860,
+      "sha256": "2bfa141116d5b6a70820914b16d6ad8c23cdefe99be37b569199a1b52cf81727",
+      "rows": 2726,
+      "bytes": 181924,
       "start": "2015-11-17",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/215600.csv": {
       "sha256": "23969532892b8417ab4821ca5a85a86adef572ac21b6082eaf43ad7666da1760",
@@ -462,11 +462,11 @@
       "end": "2026-12-08"
     },
     "prices/277810.csv": {
-      "sha256": "ae7d758fcfdf65c672afcca696fe3385c6cd97ea01e541e1387cfeef220316e4",
-      "rows": 1445,
-      "bytes": 102908,
+      "sha256": "59e16dc18db1df8b512a12f45a53fdafe5f3f3e9676770dfa3a42d54d6d45b5a",
+      "rows": 1446,
+      "bytes": 102976,
       "start": "2021-02-03",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/278280.csv": {
       "sha256": "fefebb19854b8f4ac47ed1fd07d62f3559275543874474925f7fc727d019a236",
@@ -483,18 +483,18 @@
       "end": "2026-12-08"
     },
     "prices/298380.csv": {
-      "sha256": "19e0d9d333a413af00cdb70fde53390207dd21e3d3e5d932030f8fd37dd0ba6d",
-      "rows": 1968,
-      "bytes": 136644,
+      "sha256": "afea4066d722c56e7457b5504bc5b3c8e90e66d14a422649d4eca649870717bd",
+      "rows": 1969,
+      "bytes": 136709,
       "start": "2018-12-19",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/310210.csv": {
-      "sha256": "2565fe8dc159d275ff8f9fe8bf2c5fe537a28d1e159a0aee639654d0ba8e2a51",
-      "rows": 1103,
-      "bytes": 77180,
+      "sha256": "635c1e2ad07c937dfa9c4e356a88b3029c1b06281063e86dba3066488c9742f0",
+      "rows": 1104,
+      "bytes": 77249,
       "start": "2022-06-24",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/328130.csv": {
       "sha256": "cb1a1471609fc5799c458c7714888a8723d672883be12c6c887ae02cc0c89ab2",
@@ -504,18 +504,18 @@
       "end": "2026-12-08"
     },
     "prices/329180.csv": {
-      "sha256": "5b736fe1bf3df906dd2f0d8781f69ecc289dbc08ae1bbfb811fc89188acc8d75",
-      "rows": 1289,
-      "bytes": 94037,
+      "sha256": "54624e42379600a84bbb6943976c50982c6140ba5eebcd4e156bd899479a909f",
+      "rows": 1290,
+      "bytes": 94106,
       "start": "2021-09-17",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/347850.csv": {
-      "sha256": "75f5bf010dd4b697465e84c83e2ff74807054bb99ed236550744f0b79e9b6a78",
-      "rows": 646,
-      "bytes": 45138,
+      "sha256": "b8b0d3a9064fcca0cd1900c3356001c2eb91a34199317461fd5d848cced4f9de",
+      "rows": 647,
+      "bytes": 45203,
       "start": "2024-05-02",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/348370.csv": {
       "sha256": "4136226e8c24ebdfeaf4f22b677842f2f0b08526bcaeb8a4d64f144e80c4a4f6",
@@ -532,18 +532,18 @@
       "end": "2026-12-08"
     },
     "prices/373220.csv": {
-      "sha256": "b28c8008338a2758cac76662c05df63e0576df746740e6b9b131c0a9003685a1",
-      "rows": 1201,
-      "bytes": 88469,
+      "sha256": "142322bf5dbf0abfff2882a524b12e79986cee27307d3b7af79ab637acac02f8",
+      "rows": 1202,
+      "bytes": 88538,
       "start": "2022-01-27",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/402340.csv": {
-      "sha256": "8cc972abfbdce7b1e6a44f3182335f056ad2c872f0706fc83ae89f12c9d5e3ce",
-      "rows": 1243,
-      "bytes": 88205,
+      "sha256": "a8debc2458f28ae148e42806a11b7bfc1ca726de4fbfdc396806747f8030d5fa",
+      "rows": 1244,
+      "bytes": 88275,
       "start": "2021-11-29",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     },
     "prices/403870.csv": {
       "sha256": "0c6fa33b011c491b8860aff89e32081b8bf546851a05d5b8009cc158874132c4",
@@ -553,23 +553,23 @@
       "end": "2026-12-08"
     },
     "prices/950160.csv": {
-      "sha256": "5c6ca77b58dcb7617309252bae4ca85952d664b844a219c8539827509c959d60",
-      "rows": 2243,
-      "bytes": 137194,
+      "sha256": "36c7d24a4d5570de50715679405ac178f8a3e7d4022b4c6e669c640d3dec6d5b",
+      "rows": 2244,
+      "bytes": 137258,
       "start": "2017-11-06",
-      "end": "2026-12-28"
+      "end": "2026-12-29"
     }
   },
   "index_files": {
     "index/KOSDAQ.csv": {
-      "sha256": "1e36ec7ff62222c1872a8a1ab8cea091abdd29d2fda532df28b97dd4cefb5bd6",
-      "rows": 3187,
-      "bytes": 123842
+      "sha256": "bb5628f2f4d03449e986cf5868f8e1b7a31130203bde2a08470203ee4002f0ee",
+      "rows": 3188,
+      "bytes": 123879
     },
     "index/KOSPI.csv": {
-      "sha256": "919aca2eed1ce7881f1158f768d2f75d1f715d5ae1bc1f8ad72ecd63231db5fa",
-      "rows": 3187,
-      "bytes": 135772
+      "sha256": "b08c3ca4932766a82aba8786987bb6ff675a1d1d2527a13310416b9ab6125468",
+      "rows": 3188,
+      "bytes": 135815
     }
   },
   "corporate_actions": {
