@@ -116,7 +116,17 @@ B&H: IS CAGR +7.61%·Sharpe 0.471·MDD −47.31% / OOS CAGR −11.60%·Sharpe �
 
 ## 5. 3차 결과 감사 (NotebookLM 「실험실」, 2026-12-29)
 
-> (아래 응답 요지 수신 후 갱신)
+- 제출: IS·OOS·FULL 수치·회계 항등식·판정안(기각)·민감도 7종을 NotebookLM 「실험실」에 제출하고 검산·반론·공식 기록 적재를 요청.
+- 응답(요지):
+  1. **수치·회계 정합**: IS CAGR(+6.22%)·Calmar(0.137)·FULL CAGR(+9.21%)·비용 합계(4,686,221원)와 회계 항등식(−4,235,664 + 23,144,925 + 372,639 + 53,075,972 − 276,859 = +72,081,013원, 오차 0원) 모두 일치. 단, SK텔레콤 분할 직후 10일 분할 매도로 인한 **67포지션 vs 80 lot** 차이와 IS→OOS 포지션 이월로 인한 **FULL vs IS×OOS** 차이는 보고서에 주석으로 병기할 것.
+  2. **판정 확인**: §8.1-2(MDD −45.50% ≤ −47.31%)·§8.1-3(67건 ≥ 60건) 등 나머지 조항은 충족, §8.1-1(IS CAGR 6.22% < 7.61%, Sharpe 0.433 < 0.471) 미달로 **최종 기각** 판정이 헌장에 부합.
+  3. **보고서 필수 반론**: "시총 30종목 풀의 좁은 팩터 분산·배당락 왜곡·252일 장기 창 때문에 primary만 부진했을 뿐, S2(126일, CAGR 7.74%·Sharpe 0.520)와 관측 OOS(+32.17% vs B&H −11.65%)에서는 저변동성 우위가 작동했다"는 반론을 수록하되, "primary는 비용 0 가정(CAGR 6.54%)에서도 B&H에 못 미치고, 순수익의 대부분이 기말 미실현(53.08M)과 배당(23.14M)에 의존하며, 민감도 7종 중 우위 변형(S2)을 사후 채택하는 것은 데이터 스누핑"이라는 방어 논리를 함께 명시할 것.
+  4. **공식 기록 적재**: "EXP-2026-010 공식 기록(최종 기각, spec 40681b4c)으로 적재하셔도 좋습니다."
+- **조치**: report §4.2·§4.3에 67포지션 vs 80 lot·FULL vs IS×OOS 주석 추가, report §10.4·research_report §6에 반론·방어 논리 수록. **10호 공식 기록(기각) 사실상 적재 승인 수신.**
 
-- 제출: IS·OOS·FULL 수치·회계 항등식·판정안(기각)을 NotebookLM 「실험실」에 제출하고 검산·반론·공식 기록 적재를 요청함.
-- 응답: (대기/수신 후 기록)
+## 6. 커밋·산출물
+
+- `e497c1e` — 동결 spec·lock·데이터 매니페스트·전략·실행기·테스트 12개
+- `5d8cfc1` — 결과 CSV·metrics·차트 6장·`report.md`·`research_report.md`·`audit.md`·`MASTER_COMPARISON.md` 7행·`README.md`
+- (정리 커밋) — NotebookLM 3차 감사 반영(주석·반론·감사 기록)·커밋 해시 갱신
+- 산출물: `spec.md`·`spec.lock`·`report.md`·`research_report.md`·`audit.md`·`charts/` 6장(`chart_equity`·`chart_drawdown`·`chart_windows`·`chart_variants`·`chart_yearly`·`chart_holdings`)·`metrics_{P,S1..S6}_{IS,OOS,FULL}.json`·`trade_log_*`·`daily_equity_*`·`signals_*`·`holdings_*`·`cash_flows_*`·`missed_*`
