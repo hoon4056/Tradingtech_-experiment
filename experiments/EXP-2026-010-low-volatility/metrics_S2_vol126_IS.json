@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "exp_id": "EXP-2026-010",
+    "window": 126,
+    "variant": "S2_vol126",
+    "spec_sha256": "40681b4c36aa30936ba5a3bae0119e1513cd30656dc918be88b8942d8c8a29e0",
+    "engine_commit": "2ddd9ac24761d75f3650ec7e23f93c038eb337cd",
+    "data_manifest_sha256": "c791000605eec8fff0135409018ae10484e03be59f2bece2ba4e77855634d9e3",
+    "period": [
+      "2016-12-01",
+      "2025-11-30"
+    ],
+    "seed": 100000000.0,
+    "universe": "PIT 연 1회 재선정(연말 시가총액 상위 KOSPI 20·KOSDAQ 10)",
+    "universe_source": "FinanceData marcap (KRX 전종목시세 일별 스냅샷)",
+    "top_n": 10,
+    "variant_group": "S2",
+    "measure": "vol",
+    "rebalance_mode": "swap",
+    "use_absolute": false,
+    "single_name_cap": null,
+    "pyramiding": false,
+    "rebalance": "month_end_signal_next_open",
+    "n_trials": 7,
+    "rf_source": "fallback_zero"
+  },
+  "returns": {
+    "total_return": 0.95446074,
+    "cagr": 0.07735411811453052,
+    "volatility": 0.1775733963108204,
+    "sharpe": 0.5200136804261666,
+    "sharpe_rf3": 0.35354428523287373,
+    "sortino": 0.7434883736142286,
+    "mdd": -0.4882250077876864,
+    "longest_recovery": {
+      "max_recovery_days": 1075,
+      "ongoing_days": 15,
+      "unrecovered": true
+    },
+    "calmar": 0.1584394836000891,
+    "years": 8.993839835728952,
+    "bench_cagr": 0.07114889298958116,
+    "alpha_vs_bench": 0.006205225124949365,
+    "capm_alpha": 0.027224090901300114,
+    "bench_mdd": -0.4710209097462553,
+    "corr": 0.7832197340177426,
+    "subperiod_4y_2021_12": {
+      "total_return": 0.6636556320798608,
+      "cagr": 0.13600325145033,
+      "volatility": 0.18405654078915898,
+      "sharpe": 0.8056044516005657,
+      "sharpe_rf3": 0.6449987172999118,
+      "sortino": 1.180957545615163,
+      "mdd": -0.20413422799998715,
+      "longest_recovery": {
+        "max_recovery_days": 750,
+        "ongoing_days": 15,
+        "unrecovered": true
+      },
+      "calmar": 0.6662442295093136,
+      "years": 3.991786447638604
+    }
+  },
+  "risk": {
+    "volatility": 0.1775733963108204,
+    "mdd": -0.4882250077876864,
+    "mdd_start": "2018-01-29",
+    "mdd_end": "2020-03-19",
+    "longest_recovery_days": {
+      "max_recovery_days": 1075,
+      "ongoing_days": 15,
+      "unrecovered": true
+    },
+    "calmar": 0.1584394836000891
+  },
+  "benchmark": {
+    "index_cagr": 0.07114889298958116,
+    "index_mdd": -0.4710209097462553,
+    "index_sharpe": 0.4681980023732623,
+    "index_vol": 0.18925685289061553,
+    "index_calmar": 0.15105251490408342,
+    "bh_cagr": 0.07613733346277574,
+    "bh_mdd": -0.4730679429331407,
+    "bh_sharpe": 0.4708910918453844,
+    "bh_vol": 0.2045645776252603,
+    "bh_calmar": 0.1609437599823506,
+    "bh_costs": {
+      "commission": 339657,
+      "tax": 2512201,
+      "slippage": 3529272.0
+    }
+  },
+  "efficiency": {
+    "closed_lots": 109,
+    "sell_fills": 109,
+    "round_trips": 96,
+    "half_exits": 0,
+    "win_rate": 0.47706422018348627,
+    "payoff_ratio": 1.5174953837523026,
+    "profit_factor": 1.384381753598592,
+    "avg_pnl_per_lot": 282030.4188330772,
+    "win_rate_position": 0.5,
+    "payoff_ratio_position": 1.384381753598592,
+    "profit_factor_position": 1.384381753598592,
+    "avg_pnl_per_position": 320222.03805005626,
+    "position_pnl_total": 30741315.652805407,
+    "realized_pnl_total": 30741315.652805407,
+    "turnover": 1.0457691296155012,
+    "trades_per_year": 10.673972602739727,
+    "exit_reasons": {
+      "EXIT_POOL_DROP": {
+        "count": 8,
+        "pnl": -4767055.0,
+        "avg_days": 363.1,
+        "win_rate": 0.25
+      },
+      "EXIT_REBAL": {
+        "count": 86,
+        "pnl": 37530682.0,
+        "avg_days": 257.2,
+        "win_rate": 0.5233
+      },
+      "EXIT_PENDING": {
+        "count": 15,
+        "pnl": -2022311.0,
+        "avg_days": 1380.3,
+        "win_rate": 0.3333
+      }
+    },
+    "costs": {
+      "commission": 331796.0,
+      "tax": 2423128.0,
+      "slippage": 3634930.0,
+      "total_cost": 6389854.0,
+      "total_cost_pct_of_seed": 0.06389854,
+      "buy_turnover": 1168432550.0,
+      "sell_turnover": 1044174770.0,
+      "round_trips": 109,
+      "cost_per_round_trip": 58622.51376146789,
+      "realized_net": 30741315.63999999,
+      "net_pnl": 95446074.0,
+      "dividends_net": 23753848.0
+    },
+    "exposure": {
+      "rebalance_signals": 75,
+      "months_fully_cash": 1,
+      "months_total": 109,
+      "avg_positions": 10.023561395559582,
+      "avg_cash_weight": 0.03482590518272244,
+      "max_positions": 11,
+      "buy_fills": 107,
+      "sell_fills": 109,
+      "distinct_names_held": 37
+    },
+    "clustering": {
+      "best_month": 0.16564877004135536,
+      "worst_month": -0.15523537349718075
+    }
+  },
+  "practicality": {
+    "avg_cash_weight": 0.03482590518272244,
+    "avg_open_positions": 10.023561395559582,
+    "max_open_positions": 11,
+    "max_single_weight": 0.17681022501409138,
+    "avg_holding_days": 419.55045871559633,
+    "max_holding_days": 1441,
+    "difficulty": 1
+  },
+  "statistics": {
+    "bootstrap_cagr_ci": [
+      -0.051623695869087584,
+      0.2184366134045591
+    ],
+    "bootstrap_sharpe_ci": [
+      -0.23518957925162176,
+      1.2296021351005089
+    ],
+    "block_length": 441,
+    "bootstrap_cagr_ci_block20": [
+      -0.05491338347765338,
+      0.21652631483716273
+    ],
+    "monthly": {
+      "months": 108,
+      "t_stat": 1.496089770144351,
+      "mean": 0.007602490947148832,
+      "std": 0.052809266585415
+    },
+    "regime": {
+      "횡보장": {
+        "months": 49,
+        "mean": 0.009898789499142536,
+        "win": 0.5918367346938775
+      },
+      "상승장": {
+        "months": 31,
+        "mean": 0.0328177709826576,
+        "win": 0.7419354838709677
+      },
+      "하락장": {
+        "months": 28,
+        "mean": -0.024332948701010566,
+        "win": 0.32142857142857145
+      }
+    }
+  },
+  "verification": {
+    "cash_negative_count": 0,
+    "trade_equity_reconciled": true,
+    "equity_reconcile_max_abs": 0.0,
+    "price_range_violations": 0,
+    "fills": 216,
+    "execution_failures": 1,
+    "execution_failure_rate": 0.004608294930875576,
+    "day_expired": 48,
+    "order_fill_rate": 0.8150943396226416,
+    "liquidity_notes": 15,
+    "limit_up_rejects": 0,
+    "limit_down_exit_rejects": 1,
+    "suspended_misses": 0,
+    "lot_too_small": 0,
+    "strategy_skips": {
+      "entry_budget_below_one_share": 0,
+      "entry_orders": 107
+    }
+  }
+}
