@@ -491,6 +491,28 @@ def test_ensure_pool_build_adds_tickers_to_market(tmp_path, monkeypatch):
     assert refreshed == [(["999999"], date(2026, 12, 30), True, False)]
 
 
+def test_pool_build_flags_from_process_reach_data_flags(tmp_path, monkeypatch):
+    import build_pool as bp
+    new_pool = {"year": 2027, "screen_date": "2026-12-28", "candidates": 6, "picked": 1,
+                "picks": [{"rank": 1, "ticker": "000010", "name": NAMES["000010"], "market": "KOSPI",
+                           "marcap_eok": 1.0, "close": 1000.0, "stocks": 100}],
+                "substituted": [], "stale": True}
+
+    def fake_build(year, screen_date=None, refresh=False, allow_fetch=True):
+        (tmp_path / "universe_forward.json").write_text(json.dumps({"pools": [new_pool]}),
+                                                        encoding="utf-8")
+        return {"summary": new_pool, "picks": new_pool["picks"], "substituted": [], "audit": "x"}
+
+    monkeypatch.setattr(bp, "build_reference_pool", fake_build)
+    monkeypatch.setattr(fr, "refresh_data", lambda *a, **k: {"appended": 0, "revisions": 0, "failed": [], "events_added": 0, "events_failed": []})
+    monkeypatch.setattr(fr, "verify_day_close", lambda *a, **k: {"checked": 0, "corrected": [], "failed": []})
+    boot(tmp_path, monkeypatch, start=date(2026, 12, 30))
+    log = fr.read_csv(fr.FLAGS_CSV, fr.FLAG_COLS)
+    day = log[log["date"] == "2026-12-30"]
+    assert "POOL_BUILT" in set(day["kind"])
+    assert "POOL_SCREEN_DATE_STALE" in set(day["kind"])
+
+
 def test_build_reference_pool_checks_price_data_lazily(tmp_path, monkeypatch):
     import build_pool as bp
 

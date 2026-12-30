@@ -1241,6 +1241,8 @@ def cmd_run(args) -> int:
         return 0
     pools = load_pools()
     result = process(days, state, market, pools, dry=args.dry_run)
+    # process 안에서 만든 경고(풀 재선정·신호일 점프 등)도 data_flags.csv 에 남긴다
+    flags = list(flags) + list(result.get("flags", []))
     if args.dry_run:
         print(json.dumps({"days": result["days"], "rows": result["rows"],
                           "orders": result["orders"], "signals": result["signals"],
