@@ -1,8 +1,75 @@
 {
   "exp_id": "EXP-2026-005-1",
-  "as_of": "2026-12-29",
-  "signal_date": null,
-  "target": [],
-  "orders": [],
+  "as_of": "2026-12-30",
+  "signal_date": "2026-12-30",
+  "target": [
+    "053800",
+    "009150",
+    "031980",
+    "218410",
+    "034730"
+  ],
+  "orders": [
+    {
+      "ticker": "053800",
+      "side": "BUY",
+      "quantity": 1000000000,
+      "order_type": "MOO",
+      "reason": "ENTRY_MOMENTUM",
+      "signal_date": "2026-12-30",
+      "validity": "DAY",
+      "budget": 19900000.0,
+      "qty_pct": null,
+      "min_lot_value": 19900000.0
+    },
+    {
+      "ticker": "009150",
+      "side": "BUY",
+      "quantity": 1000000000,
+      "order_type": "MOO",
+      "reason": "ENTRY_MOMENTUM",
+      "signal_date": "2026-12-30",
+      "validity": "DAY",
+      "budget": 19900000.0,
+      "qty_pct": null,
+      "min_lot_value": 19900000.0
+    },
+    {
+      "ticker": "031980",
+      "side": "BUY",
+      "quantity": 1000000000,
+      "order_type": "MOO",
+      "reason": "ENTRY_MOMENTUM",
+      "signal_date": "2026-12-30",
+      "validity": "DAY",
+      "budget": 19900000.0,
+      "qty_pct": null,
+      "min_lot_value": 19900000.0
+    },
+    {
+      "ticker": "218410",
+      "side": "BUY",
+      "quantity": 1000000000,
+      "order_type": "MOO",
+      "reason": "ENTRY_MOMENTUM",
+      "signal_date": "2026-12-30",
+      "validity": "DAY",
+      "budget": 19900000.0,
+      "qty_pct": null,
+      "min_lot_value": 19900000.0
+    },
+    {
+      "ticker": "034730",
+      "side": "BUY",
+      "quantity": 1000000000,
+      "order_type": "MOO",
+      "reason": "ENTRY_MOMENTUM",
+      "signal_date": "2026-12-30",
+      "validity": "DAY",
+      "budget": 19900000.0,
+      "qty_pct": null,
+      "min_lot_value": 19900000.0
+    }
+  ],
   "note": "다음 거래일 09:00 시가(MOO) 체결 대기. DAY 주문 — 미체결 시 전략이 재발행."
 }

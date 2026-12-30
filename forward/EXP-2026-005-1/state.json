@@ -2,18 +2,85 @@
   "exp_id": "EXP-2026-005-1",
   "seed": 100000000.0,
   "start_date": "2026-12-08",
-  "last_processed_date": "2026-12-29",
-  "last_signal_date": null,
-  "last_signal_month": null,
+  "last_processed_date": "2026-12-30",
+  "last_signal_date": "2026-12-30",
+  "last_signal_month": "2026-12",
   "pool_year": 2026,
   "books": {
     "STRATEGY": {
       "cash": 100000000.0,
       "positions": {},
       "lots": {},
-      "pending": [],
+      "pending": [
+        {
+          "ticker": "053800",
+          "side": "BUY",
+          "quantity": 1000000000,
+          "order_type": "MOO",
+          "reason": "ENTRY_MOMENTUM",
+          "signal_date": "2026-12-30",
+          "validity": "DAY",
+          "budget": 19900000.0,
+          "qty_pct": null,
+          "min_lot_value": 19900000.0
+        },
+        {
+          "ticker": "009150",
+          "side": "BUY",
+          "quantity": 1000000000,
+          "order_type": "MOO",
+          "reason": "ENTRY_MOMENTUM",
+          "signal_date": "2026-12-30",
+          "validity": "DAY",
+          "budget": 19900000.0,
+          "qty_pct": null,
+          "min_lot_value": 19900000.0
+        },
+        {
+          "ticker": "031980",
+          "side": "BUY",
+          "quantity": 1000000000,
+          "order_type": "MOO",
+          "reason": "ENTRY_MOMENTUM",
+          "signal_date": "2026-12-30",
+          "validity": "DAY",
+          "budget": 19900000.0,
+          "qty_pct": null,
+          "min_lot_value": 19900000.0
+        },
+        {
+          "ticker": "218410",
+          "side": "BUY",
+          "quantity": 1000000000,
+          "order_type": "MOO",
+          "reason": "ENTRY_MOMENTUM",
+          "signal_date": "2026-12-30",
+          "validity": "DAY",
+          "budget": 19900000.0,
+          "qty_pct": null,
+          "min_lot_value": 19900000.0
+        },
+        {
+          "ticker": "034730",
+          "side": "BUY",
+          "quantity": 1000000000,
+          "order_type": "MOO",
+          "reason": "ENTRY_MOMENTUM",
+          "signal_date": "2026-12-30",
+          "validity": "DAY",
+          "budget": 19900000.0,
+          "qty_pct": null,
+          "min_lot_value": 19900000.0
+        }
+      ],
       "dividends": [],
-      "target": [],
+      "target": [
+        "053800",
+        "009150",
+        "031980",
+        "218410",
+        "034730"
+      ],
       "entry_done_for": {},
       "buy_year": null,
       "seq": 0
@@ -32,10 +99,10 @@
   },
   "bench": {
     "base_date": "2026-12-08",
-    "nav": 1003.4620926094648,
+    "nav": 1003.3184532377886,
     "prev": {
-      "KOSPI": 5238.44,
-      "KOSDAQ": 761.8
+      "KOSPI": 5177.8,
+      "KOSDAQ": 779.11
     }
   },
   "ots": {
