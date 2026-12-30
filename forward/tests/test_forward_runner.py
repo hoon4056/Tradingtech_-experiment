@@ -474,8 +474,52 @@ def test_ensure_pool_build_adds_tickers_to_market(tmp_path, monkeypatch):
         return {"summary": new_pool, "picks": new_pool["picks"], "substituted": [], "audit": "x"}
 
     monkeypatch.setattr(bp, "build_reference_pool", fake_build)
+    refreshed: list[tuple] = []
+
+    def fake_refresh(tickers, until, flags, fetch=True, events=True):
+        refreshed.append((list(tickers), until, fetch, events))
+        return {"appended": 0, "revisions": 0, "failed": [], "events_added": 0, "events_failed": []}
+
+    monkeypatch.setattr(fr, "refresh_data", fake_refresh)
+    monkeypatch.setattr(fr, "verify_day_close", lambda *a, **k: {"checked": 0, "corrected": [], "failed": []})
     flags: list[dict] = []
     pools = fr.ensure_pool(date(2026, 12, 30), fr.load_pools(), market, flags)
     assert pools[2027] == ["999999"]
     assert "999999" in market.tickers
     assert any(f["kind"] == "POOL_SCREEN_DATE_STALE" for f in flags)
+    # 새 풀 종목의 가격·종가 대조를 신호일까지 다시 맞춘다
+    assert refreshed == [(["999999"], date(2026, 12, 30), True, False)]
+
+
+def test_build_reference_pool_checks_price_data_lazily(tmp_path, monkeypatch):
+    import build_pool as bp
+
+    day = pd.Timestamp("2026-12-30")
+    rows = []
+    for i in range(1, 41):   # KOSPI 40종목(정원 20) — 21위 이하는 확인할 필요가 없다
+        rows.append({"Date": day, "Code": f"{i:06d}", "Name": f"종목{i}", "Close": 10_000,
+                     "Stocks": 100, "Marcap": 1_000_000 - i * 100, "Market": "KOSPI"})
+    for i in range(41, 56):  # KOSDAQ 15종목(정원 10)
+        rows.append({"Date": day, "Code": f"{i:06d}", "Name": f"종목{i}", "Close": 10_000,
+                     "Stocks": 100, "Marcap": 500_000 - i * 100, "Market": "KOSDAQ"})
+    cur = pd.DataFrame(rows)
+    prev = pd.DataFrame({"Date": [pd.Timestamp("2025-12-29")] * 60,
+                         "Code": [f"{i:06d}" for i in range(1, 61)]})
+
+    def fake_load(year, refresh):
+        return cur if year == 2026 else prev
+
+    checked: list[str] = []
+
+    def fake_usable(ticker, allow_fetch):
+        checked.append(ticker)
+        return True
+
+    monkeypatch.setattr(bp, "load_marcap", fake_load)
+    monkeypatch.setattr(bp, "price_usable", fake_usable)
+    monkeypatch.setattr(bp, "UNIVERSE_LOCAL", tmp_path / "universe_forward.json")
+    monkeypatch.setattr(bp, "EXP_DIR", tmp_path)
+    res = bp.build_reference_pool(2027, screen_date="2026-12-30", refresh=False, allow_fetch=True)
+    assert len(res["picks"]) == 30
+    assert len(checked) == 30                          # 정원이 찬 뒤로는 묻지 않는다
+    assert "000030" not in checked and "000056" not in checked

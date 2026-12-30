@@ -858,8 +858,8 @@ def run_one_day(state: dict, day: date, market: Market, pools: dict[int, list[st
         bench["nav"] *= (1 + (20 / 30) * rk + (10 / 30) * rq)
     bench["prev"] = {"KOSPI": k_last, "KOSDAQ": q_last}
 
-    # ---- 신호 로그(매일 랭킹 기록)
-    pool_now = pools.get(day.year, [])
+    # ---- 신호 로그(매일 랭킹 기록) — 신호일에는 실제로 점수 매긴 풀(12월이면 체결 연도 풀, A16)
+    pool_now = pool if signal_day else pools.get(day.year, [])
     signal_rows = log_signal(day, market, pool_now, target, signal_day)
 
     # ---- 미설명 점프 감시(분할 누락 조기 경보)
@@ -1169,6 +1169,16 @@ def ensure_pool(day: date, pools: dict[int, list[str]], market: Market,
                       "detail": f"marcap 이 {day} 스냅샷까지 갱신되지 않아 {summary['screen_date']} 기준으로 선정"})
     pools = load_pools()
     market.ensure_tickers(sorted({t for pool in pools.values() for t in pool}))
+    # 새 풀 종목의 가격도 신호일 종가까지 맞춘다 — 풀에 새로 들어온 종목의 포워드 가격 파일이
+    # 예전 날짜에서 멈춰 있으면 당일 12개월 모멘텀이 빠지거나 옛 종가로 계산된다(A16 풀 교체).
+    new_pool = sorted(set(pools.get(year, [])))
+    if new_pool:
+        pstats = refresh_data(new_pool, day, flags, fetch=True, events=False)
+        if pstats["appended"]:
+            verify_day_close(new_pool, day, flags)
+        for t in new_pool:
+            market.series[t] = load_prices(t)
+        market._tr = None
     return pools
 
 

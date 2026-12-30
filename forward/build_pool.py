@@ -150,9 +150,19 @@ def build_reference_pool(year: int, screen_date: str | None = None, refresh: boo
         frame = frame[frame["Date"] == used]
     prev = load_marcap(screen_year - 1, False)
 
-    codes = frame["Code"].astype(str).str.zfill(6).tolist()
-    usable = {c for c in codes if price_usable(c, allow_fetch)}
-    picks, subs, summary = select_pool(frame, year, prev, usable)
+    # 가격 계열 확인은 select_pool 이 순위대로 물을 때만 한다(시장별 정원이 차면 거기서 멈춘다).
+    # 스냅샷 전 종목(2,800여 개)을 미리 Daum 으로 확인하면 신호일 실행이 수십 분 걸려 멈춘다.
+    # 결과(선정·대체 목록)는 전 종목을 미리 확인했을 때와 같다.
+    checked: dict[str, bool] = {}
+
+    class _LazyUsable:
+        def __contains__(self, code: str) -> bool:
+            code = str(code).zfill(6)
+            if code not in checked:
+                checked[code] = price_usable(code, allow_fetch)
+            return checked[code]
+
+    picks, subs, summary = select_pool(frame, year, prev, _LazyUsable())
     summary["stale"] = stale
 
     store = json.loads(UNIVERSE_LOCAL.read_text(encoding="utf-8")) if UNIVERSE_LOCAL.exists() else {"pools": []}
