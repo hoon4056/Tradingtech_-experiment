@@ -1,0 +1,4 @@
+date,ticker,reason,order
+2018-07-02,090430,REJECTED_NO_CASH,"Order(side='BUY', quantity=1000000000, order_type='MOO', limit_price=None, reason='ENTRY_HIGH', created_on=datetime.date(2018, 6, 29), validity='DAY', budget=11192900.02125, qty_pct=None, min_lot_value=11192900.02125, range_factor=None, exit_at_close=False)"
+2018-09-03,207940,REJECTED_NO_CASH,"Order(side='BUY', quantity=1000000000, order_type='MOO', limit_price=None, reason='ENTRY_HIGH', created_on=datetime.date(2018, 8, 31), validity='DAY', budget=10443434.9275, qty_pct=None, min_lot_value=10443434.9275, range_factor=None, exit_at_close=False)"
+2021-11-29,017670,REJECTED_LIMIT_DOWN,"Order(side='SELL', quantity=1000000000, order_type='MOO', limit_price=None, reason='EXIT_PENDING', created_on=datetime.date(2021, 11, 26), validity='DAY', budget=None, qty_pct=1.0, min_lot_value=None, range_factor=None, exit_at_close=False)"
